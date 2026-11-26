@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10" />
+  <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Vladimir Alexiev, Ontotext Corp" />
   <meta name="dcterms.date" content="2025-01-22" />
@@ -43,7 +43,6 @@
       body {
         background-color: transparent;
         color: black;
-        font-size: 12pt;
       }
       p, h2, h3 {
         orphans: 3;
@@ -174,7 +173,71 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
 </head>
 <body>
@@ -196,6 +259,7 @@
 <li><a href="#ontotext-refine">Ontotext Refine</a></li>
 <li><a href="#tarql">TARQL</a></li>
 <li><a href="#sparql-anything">Sparql Anything</a></li>
+<li><a href="#sparql-anything-external-variables">Sparql Anything External Variables</a></li>
 </ul></li>
 <li><a href="#screenshot">Screenshot</a></li>
 <li><a href="#prerequisites">Prerequisites</a></li>
@@ -370,7 +434,7 @@ CONSTRUCT {
   }
 }</code></pre>
 <p>Where:
-- <code>$_location</code> allows you to pass the input file using <a href="https://sparql-anything.readthedocs.io/stable/CLI/#-v-values">–values</a> as a prebound query <a href="https://sparql-anything.readthedocs.io/stable/#query-templates-and-variable-bindings-cli-only">parameter</a>.
+- <code>$_location</code> allows you to pass the input file using <a href="https://sparql-anything.readthedocs.io/stable/CLI/#-v-values">–values</a> as a prebound variable <a href="https://sparql-anything.readthedocs.io/stable/#query-templates-and-variable-bindings-cli-only">parameter</a>.
 Eg to transform <code>file.csv</code> to <code>file.ttl</code> using <code>transform.fx</code>, use this:</p>
 <pre><code>java -jar sparql-anything-1.2.0.jar -q transform.fx -v location=file.csv &gt; file.ttl </code></pre>
 <ul>
@@ -404,9 +468,55 @@ see <a href="https://sparql-anything.readthedocs.io/stable/formats/CSV/#options"
 - Match RDF data in a repository using SPARQL Federation
 (TODO: not yet supported: ask me if you need it)
 - Use graphs (see <a href="https://github.com/w3c-cg/sparql-dev/issues/31#issuecomment-4708611114">this comment</a>).
-In that case ask Sparql Anything to produce Trig or NQuads using the <a href="https://sparql-anything.readthedocs.io/stable/CLI/#-f-format">–format</a> option.</p>
+In that case ask Sparql Anything to produce Trig or NQuads using <code>-f trig</code> (the <a href="https://sparql-anything.readthedocs.io/stable/CLI/#-f-format">–format</a> option.
+- Use externally specified (prebound) variables (see next subsection)</p>
 <p>You cannot make an UPDATE query.</p>
 <p>See some examples at <a href="../test/sparql-anything">test/sparql-anything</a>.</p>
+<h3 id="sparql-anything-external-variables">Sparql Anything External Variables</h3>
+<p>Sparql Anything has the <a href="https://sparql-anything.readthedocs.io/stable/CLI/#-v-values">–values</a> option to pass prebound variable <a href="https://sparql-anything.readthedocs.io/stable/#query-templates-and-variable-bindings-cli-only">parameters</a>.
+See this sample <code>Makefile</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dv">fx/%.fx:</span><span class="dt"> common.h fx/prefixes.rq model/%.ttl</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>perl -S rdf2sparql.pl -fx model/<span class="ch">$*</span>.ttl | cat common.h fx/prefixes.rq - | cpp -E -P -C -nostdinc - &gt; <span class="ch">$@</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="dv">ttl/%1.trig:</span><span class="dt"> fx/%.fx csv/%1.csv</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>sparql-anything -q fx/<span class="ch">$*</span>.fx -v location=csv/<span class="ch">$*</span>1.csv -v ONTO=asset          -f trig &gt; <span class="ch">$@</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="dv">ttl/%2.trig:</span><span class="dt"> fx/%.fx csv/%2.csv</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>sparql-anything -q fx/<span class="ch">$*</span>.fx -v location=csv/<span class="ch">$*</span>2.csv -v ONTO=instandhaltung -f trig &gt; <span class="ch">$@</span></span></code></pre></div>
+<p>It works on <code>model/obj-attr.ttl</code> like this:</p>
+<pre class="ttl"><code>  &lt;(_ONTO)/propShape/(iri)/(iriAttribut)&gt; a sh:PropertyShape;
+    sh:path          &lt;(_ONTO)/(iriAttribut)&gt;;
+    rdfs:isDefinedBy &lt;(_ONTO)&gt;;
+    sh:minCount      &quot;(minCount)&quot;^^xsd:integer;
+    sh:maxCount      &quot;(maxCount)&quot;^^xsd:integer.</code></pre>
+<p>This model expects CSVs with columns <code>iri,iriAttribut,minCount,maxCount</code>, which are denoted as parenthesized names (as usual).
+But in addition, we pass an external parameter <code>ONTO</code> (eg <code>asset</code> vs <code>instandhaltung</code>, which is the German word for “maintenance”),
+which is denoted with a parenthesized name <strong>starting with underscore</strong>
+(that’s the Basil Convention that Sparql Anything uses).</p>
+<p>The model generates the following query:</p>
+<pre class="sparql"><code>construct {
+    ?ONTO_propShape_iri_iriAttribut_URL a sh:PropertyShape;
+      sh:path ?ONTO_iriAttribut_URL;
+      rdfs:isDefinedBy ?PRIMARY_PROFILE_OR_ASSET_URL;
+      sh:minCount ?minCount_xsd_integer;
+      sh:maxCount ?maxCount_xsd_integer.
+} where {
+  service &lt;x-sparql-anything:&gt; {
+    ...
+    optional {?ROW xyz:_ONTO ?_ONTO}  ###
+    optional {?ROW xyz:iri ?iri}
+    optional {?ROW xyz:iriAttribut ?iriAttribut}
+    optional {?ROW xyz:minCount ?minCount}
+    optional {?ROW xyz:maxCount ?maxCount}
+    bind(iri(concat(?_ONTO,&quot;/&quot;,?iri)) as ?ONTO_iri_URL)
+    bind(iri(concat(?_ONTO,&quot;/propShape/&quot;,?iri,&quot;/&quot;,?iriAttribut)) as ?ONTO_propShape_iri_iriAttribut_URL)
+    bind(iri(concat(?_ONTO,&quot;/&quot;,?iriAttribut)) as ?ONTO_iriAttribut_URL)
+    bind(strdt(?minCount,xsd:integer) as ?minCount_xsd_integer)
+    bind(strdt(?maxCount,xsd:integer) as ?maxCount_xsd_integer)
+  }
+}</code></pre>
+<p>I thought the pattern marked <code>###</code> would break things because <code>?ROW</code> (the current CSV row) doesn’t have any <code>xyz:_ONTO</code> (no such column).
+But since the pattern is <code>optional</code> and <code>?_ONTO</code> is bound externally, this works out fine.</p>
 <h2 id="screenshot">Screenshot</h2>
 <p>To illustrate the benefits of the tool, here is a picture:
 declarative model (left) vs generated SPARQL Update for OntoRefine (right two).
@@ -624,7 +734,17 @@ so it’s omitted from <code>content-result.ttl</code>.</p>
 <li>You can use single or triple quotes to surround the content (filter).</li>
 <li>DO NOT use apostrophes to surround the content! But you can use them inside (as in the example above)</li>
 <li>The same field is used in <code>rdf2rml</code> with a completely different meaning: as a SQL table or query. I know, this is an ugly hack.</li>
+<li>For SparqlAnything, the filter variables also need to be mentioned parenthesized in some triples, to ensure that SparqlAnything fetches them.
+Say you have an association table <code>Object-Attribute</code> and you need to filter out rows
+with either Object or Attribute status being <code>'archived'</code>, but you don’t need to RDFize those fields.
+Then you need to mention them with some fake subject (assuming `(UNDEF)’ is not an actual column name):</li>
 </ul>
+<pre class="ttl"><code>## fake triples just to ensure that the two status fields are fetched
+&lt;(UNDEF)&gt; meta:status &quot;(status_object)&quot;, &quot;(status_attribute)&quot;;
+  ## The filter applies to the whole row, i.e. to all triples below
+  puml:label &quot;filter(?status_object != &#39;archived&#39; &amp;&amp; ?status_attribute != &#39;archived&#39;)&quot;.
+
+## ... real triples that don&#39;t happen to use (status_object), (status_attribute)</code></pre>
 <h3 id="global-filtering">Global Filtering</h3>
 <p>In addition to per-model filtering (see previous section), you can also use global filtering specified with command-line options.
 The best use of this feature is to generate transformation scripts that handle both initial loading and data updates,

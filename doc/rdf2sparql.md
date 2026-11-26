@@ -15,6 +15,7 @@ date: 2025-01-22
         - [Ontotext Refine](#ontotext-refine)
         - [TARQL](#tarql)
         - [Sparql Anything](#sparql-anything)
+        - [Sparql Anything External Variables](#sparql-anything-external-variables)
     - [Screenshot](#screenshot)
     - [Prerequisites](#prerequisites)
     - [Process](#process)
@@ -198,7 +199,7 @@ CONSTRUCT {
 ```
 
 Where:
-- `$_location` allows you to pass the input file using [--values](https://sparql-anything.readthedocs.io/stable/CLI/#-v-values) as a prebound query [parameter](https://sparql-anything.readthedocs.io/stable/#query-templates-and-variable-bindings-cli-only).
+- `$_location` allows you to pass the input file using [--values](https://sparql-anything.readthedocs.io/stable/CLI/#-v-values) as a prebound variable [parameter](https://sparql-anything.readthedocs.io/stable/#query-templates-and-variable-bindings-cli-only).
   Eg to transform `file.csv` to `file.ttl` using `transform.fx`, use this:
 ```
 java -jar sparql-anything-1.2.0.jar -q transform.fx -v location=file.csv > file.ttl 
@@ -230,11 +231,69 @@ You can:
 - Match RDF data in a repository using SPARQL Federation
   (TODO: not yet supported: ask me if you need it)
 - Use graphs (see [this comment](https://github.com/w3c-cg/sparql-dev/issues/31#issuecomment-4708611114)). 
-  In that case ask Sparql Anything to produce Trig or NQuads using the [--format](https://sparql-anything.readthedocs.io/stable/CLI/#-f-format) option.
+  In that case ask Sparql Anything to produce Trig or NQuads using `-f trig` (the [--format](https://sparql-anything.readthedocs.io/stable/CLI/#-f-format) option.
+- Use externally specified (prebound) variables (see next subsection)
 
 You cannot make an UPDATE query.
 
 See some examples at [test/sparql-anything](../test/sparql-anything).
+
+### Sparql Anything External Variables
+Sparql Anything has the [--values](https://sparql-anything.readthedocs.io/stable/CLI/#-v-values) option to pass prebound variable [parameters](https://sparql-anything.readthedocs.io/stable/#query-templates-and-variable-bindings-cli-only).
+See this sample `Makefile`:
+
+```Makefile
+fx/%.fx: common.h fx/prefixes.rq model/%.ttl
+	perl -S rdf2sparql.pl -fx model/$*.ttl | cat common.h fx/prefixes.rq - | cpp -E -P -C -nostdinc - > $@
+
+ttl/%1.trig: fx/%.fx csv/%1.csv
+	sparql-anything -q fx/$*.fx -v location=csv/$*1.csv -v ONTO=asset          -f trig > $@
+
+ttl/%2.trig: fx/%.fx csv/%2.csv
+	sparql-anything -q fx/$*.fx -v location=csv/$*2.csv -v ONTO=instandhaltung -f trig > $@
+```
+
+It works on `model/obj-attr.ttl` like this:
+```ttl
+  <(_ONTO)/propShape/(iri)/(iriAttribut)> a sh:PropertyShape;
+    sh:path          <(_ONTO)/(iriAttribut)>;
+    rdfs:isDefinedBy <(_ONTO)>;
+    sh:minCount      "(minCount)"^^xsd:integer;
+    sh:maxCount      "(maxCount)"^^xsd:integer.
+```
+
+This model expects CSVs with columns `iri,iriAttribut,minCount,maxCount`, which are denoted as parenthesized names (as usual).
+But in addition, we pass an external parameter `ONTO` (eg `asset` vs `instandhaltung`, which is the German word for "maintenance"),
+which is denoted with a parenthesized name **starting with underscore**
+(that's the Basil Convention that Sparql Anything uses).
+
+The model generates the following query:
+
+```sparql
+construct {
+    ?ONTO_propShape_iri_iriAttribut_URL a sh:PropertyShape;
+      sh:path ?ONTO_iriAttribut_URL;
+      rdfs:isDefinedBy ?PRIMARY_PROFILE_OR_ASSET_URL;
+      sh:minCount ?minCount_xsd_integer;
+      sh:maxCount ?maxCount_xsd_integer.
+} where {
+  service <x-sparql-anything:> {
+    ...
+    optional {?ROW xyz:_ONTO ?_ONTO}  ###
+    optional {?ROW xyz:iri ?iri}
+    optional {?ROW xyz:iriAttribut ?iriAttribut}
+    optional {?ROW xyz:minCount ?minCount}
+    optional {?ROW xyz:maxCount ?maxCount}
+    bind(iri(concat(?_ONTO,"/",?iri)) as ?ONTO_iri_URL)
+    bind(iri(concat(?_ONTO,"/propShape/",?iri,"/",?iriAttribut)) as ?ONTO_propShape_iri_iriAttribut_URL)
+    bind(iri(concat(?_ONTO,"/",?iriAttribut)) as ?ONTO_iriAttribut_URL)
+    bind(strdt(?minCount,xsd:integer) as ?minCount_xsd_integer)
+    bind(strdt(?maxCount,xsd:integer) as ?maxCount_xsd_integer)
+  }
+}
+```
+I thought the pattern marked `###` would break things because `?ROW` (the current CSV row) doesn't have any `xyz:_ONTO` (no such column).
+But since the pattern is `optional` and `?_ONTO` is bound externally, this works out fine.
 
 ## Screenshot
 To illustrate the benefits of the tool, here is a picture:
@@ -493,6 +552,19 @@ Notes:
 - You can use single or triple quotes to surround the content (filter).
 - DO NOT use apostrophes to surround the content! But you can use them inside (as in the example above)
 - The same field is used in `rdf2rml` with a completely different meaning: as a SQL table or query. I know, this is an ugly hack.
+- For SparqlAnything, the filter variables also need to be mentioned parenthesized in some triples, to ensure that SparqlAnything fetches them.
+  Say you have an association table `Object-Attribute` and you need to filter out rows 
+  with either Object or Attribute status being `'archived'`, but you don't need to RDFize those fields.
+  Then you need to mention them with some fake subject (assuming `(UNDEF)' is not an actual column name):  
+
+```ttl
+## fake triples just to ensure that the two status fields are fetched
+<(UNDEF)> meta:status "(status_object)", "(status_attribute)";
+  ## The filter applies to the whole row, i.e. to all triples below
+  puml:label "filter(?status_object != 'archived' && ?status_attribute != 'archived')".
+
+## ... real triples that don't happen to use (status_object), (status_attribute)
+```
 
 ### Global Filtering
 
