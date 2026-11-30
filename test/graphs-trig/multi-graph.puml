@@ -1,0 +1,26 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class _person_alice_ as "<person/alice>"
+_person_alice_ : {field} a <color:red>schema:Person</color>, <color:blue>schema:Employee</color>
+class _org_acme_ as "<org/acme>"
+_person_alice_ -down-> _org_acme_ : <color:red>schema:worksFor</color>\n<color:blue>schema:memberOf</color>\n<color:blue>schema:worksFor</color>\n<color:green>schema:founder</color>
+class _person_bob_ as "<person/bob>"
+_person_alice_ -down[#red]-> _person_bob_ : <color:red>schema:knows</color>
+_person_alice_ : {field} schema:jobTitle\n  <color:red>"Engineer"</color>,\n  <color:blue>"Tech Lead"</color>
+_person_alice_ : {field} <color:red>schema:name "Alice Smith"</color>
+_person_bob_ : {field} <color:red>a schema:Person</color>
+_person_bob_ -down[#blue]-> _org_acme_ : <color:blue>schema:worksFor</color>
+_person_bob_ : {field} <color:red>schema:name "Bob Jones"</color>
+_org_acme_ : {field} <color:red>a schema:Organization</color>
+_org_acme_ : {field} <color:green>schema:email "info@acme.example"</color>
+_org_acme_ : {field} <color:red>schema:name "Acme Corp"</color>
+
+legend bottom
+**Graph color**
+ <color:red><graph/hr></color>
+ <color:blue><graph/directory></color>
+ <color:green><graph/board></color>
+endlegend
+@enduml

@@ -1,4 +1,9 @@
 #+STARTUP: nonum
+** 2026-11-30 rdfpuml: support named graph coloring (~-graph-color~)
+- Implement https://github.com/VladimirAlexiev/rdf2rml/issues/52
+- Add ~-graph-color~ option with optional comma-separated PlantUML color list or automatic high-contrast colors
+- Color single-graph arrows/labels/attributes/types, keep multi-graph parallel arrows black with per-line colored labels, and emit a bottom legend
+- Update ~test/graphs-trig~ examples, docs, and rebuild ~bin/rdfpuml.exe~
 ** 2026-08-31 rdfpuml: support for named graphs
 - For now just partial: https://github.com/VladimirAlexiev/rdf2rml/issues/52
 ** 2026-07-20 rdf2sparql: prebind vars in multi-agument macros

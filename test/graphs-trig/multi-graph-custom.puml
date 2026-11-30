@@ -1,0 +1,26 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class _org_acme_ as "<org/acme>"
+_org_acme_ : {field} <color:#d62728>a schema:Organization</color>
+_org_acme_ : {field} <color:#2ca02c>schema:email "info@acme.example"</color>
+_org_acme_ : {field} <color:#d62728>schema:name "Acme Corp"</color>
+class _person_alice_ as "<person/alice>"
+_person_alice_ : {field} a <color:#d62728>schema:Person</color>, <color:#1f77b4>schema:Employee</color>
+class _person_bob_ as "<person/bob>"
+_person_alice_ -down[#d62728]-> _person_bob_ : <color:#d62728>schema:knows</color>
+_person_alice_ -down-> _org_acme_ : <color:#d62728>schema:worksFor</color>\n<color:#1f77b4>schema:memberOf</color>\n<color:#1f77b4>schema:worksFor</color>\n<color:#2ca02c>schema:founder</color>
+_person_alice_ : {field} schema:jobTitle\n  <color:#d62728>"Engineer"</color>,\n  <color:#1f77b4>"Tech Lead"</color>
+_person_alice_ : {field} <color:#d62728>schema:name "Alice Smith"</color>
+_person_bob_ : {field} <color:#d62728>a schema:Person</color>
+_person_bob_ -down[#1f77b4]-> _org_acme_ : <color:#1f77b4>schema:worksFor</color>
+_person_bob_ : {field} <color:#d62728>schema:name "Bob Jones"</color>
+
+legend bottom
+**Graph color**
+ <color:#d62728><graph/hr></color>
+ <color:#1f77b4><graph/directory></color>
+ <color:#2ca02c><graph/board></color>
+endlegend
+@enduml

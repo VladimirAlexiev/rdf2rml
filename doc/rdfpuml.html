@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10" />
+  <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Vladimir Alexiev, Ontotext Corp" />
   <meta name="dcterms.date" content="2023-06-02" />
@@ -43,7 +43,6 @@
       body {
         background-color: transparent;
         color: black;
-        font-size: 12pt;
       }
       p, h2, h3 {
         orphans: 3;
@@ -174,7 +173,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
 </head>
 <body>
@@ -195,7 +193,10 @@
 <ul>
 <li><a href="#predefined-prefixes">Predefined Prefixes</a></li>
 </ul></li>
-<li><a href="#trig-or-turtle">Trig or Turtle</a></li>
+<li><a href="#trig-or-turtle">Trig or Turtle</a>
+<ul>
+<li><a href="#coloring-named-graphs--graph-color">Coloring Named Graphs (<code>-graph-color</code>)</a></li>
+</ul></li>
 <li><a href="#parallel-arrows">Parallel Arrows</a></li>
 <li><a href="#reification">Reification</a>
 <ul>
@@ -222,8 +223,8 @@
 </ul>
 <!-- markdown-toc end -->
 <h1 id="synopsis">SYNOPSIS</h1>
-<pre><code>perl -S rdfpuml.pl file.trig|file.ttl            # makes file.puml
-java -jar plantuml.jar -charset UTF-8 file.puml  # makes file.png</code></pre>
+<pre><code>perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] file.trig|file.ttl  # makes file.puml
+java -jar plantuml.jar -charset UTF-8 file.puml                           # makes file.png</code></pre>
 <h1 id="description">DESCRIPTION</h1>
 <p>Converts an RDF Trig or Turtle file to a readable diagram using <a href="http://plantuml.com">PlantUML</a>.</p>
 <h2 id="motivation">Motivation</h2>
@@ -258,6 +259,7 @@ with a small amount of tweaking that can be done with <code>puml:</code> formatt
 <li>Allow arrow decorations such as head, dashed, colored</li>
 <li>Allow control of arrow directions</li>
 <li>Allow hidden arrows to tweak the layout</li>
+<li>Color statements by named graph in TriG datasets (<code>-graph-color</code>) with a legend</li>
 </ul>
 <h2 id="prefixes">Prefixes</h2>
 <p><strong>rdfpuml</strong> prepends <code>prefixes.ttl</code> if it finds such a fule,
@@ -324,18 +326,56 @@ This is a model with 4 graphs and complex conditional logic in <code>common.h</c
 &lt;profile/SYSREFSYS(SPLIT_SEMI(Attribut_System_Referenz))/graph&gt; {
   &lt;otl/(Attribut_IRI)&gt; meta:systemReferenz &quot;SYSREFID(SPLIT_SEMI(Attribut_System_Referenz))&quot;}</code></pre>
 <p>Check out the resulting <code>.fx</code> SparqlAnything script.</p>
-<p>For now everything is displayed as a single graph:</p>
+<p>By default (without <code>-graph-color</code>), all graphs are merged and displayed as a single graph:</p>
 <p><img src="../test/graphs-trig/attr-sysRefPref.png" /></p>
-<p><a href="https://github.com/VladimirAlexiev/rdf2rml/issues/52">#52</a> Displaying named graphs as packages is a future feature. Please ping me if you need it.
-- RDF graphs are containers of <strong>edges</strong> (statements) whereas PlantUML <a href="https://plantuml.com/class-diagram#27fe4eb3edbaff8f">packages</a> are containers of <strong>nodes</strong> (classes or objects),
-so it’s not quite clear how to show the graph information.
-- One way is to display the graph name next to each edge/literal in red:</p>
+<h3 id="coloring-named-graphs--graph-color">Coloring Named Graphs (<code>-graph-color</code>)</h3>
+<p>RDF named graphs are containers of <strong>statements</strong> (edges/attributes), whereas PlantUML <a href="https://plantuml.com/class-diagram#27fe4eb3edbaff8f">packages</a> are containers of <strong>nodes</strong>,
+so the same resource can participate in statements across multiple named graphs (see <a href="https://github.com/VladimirAlexiev/rdf2rml/issues/52">#52</a>).
+Annotating every edge/literal with its graph name adds too much textual clutter:</p>
 <p><img src="../test/graphs-trig/attr-sysRefPref-with-graph-labels.png" /></p>
+<p>Instead, use the <code>-graph-color</code> option to distinguish named graphs by color and add a legend at the bottom:</p>
+<pre><code>perl -S rdfpuml.pl -graph-color file.trig
+perl -S rdfpuml.pl -graph-color red,green,blue file.trig
+perl -S rdfpuml.pl -graph-color &quot;#ff0000,#008000,#0000ff&quot; file.trig</code></pre>
 <ul>
-<li>But if multiple quads are in the same graph, that will add a lot of textual information.
-So a better way is to distnguish the graphs by color:</li>
+<li>If a comma-separated list of PlantUML color names (e.g. <code>red,green,blue</code>) or hex codes (e.g. <code>#ff0000,#008000,#0000ff</code> or <code>ff0000,008000,0000ff</code>) is given, those colors are used in order of graph appearance (cycling with a warning if there are more graphs than colors).</li>
+<li>Otherwise, high-contrast primary/secondary colors are selected automatically (assuming a white background).</li>
+<li><strong>Single-graph relations</strong>: both the arrow and its predicate label(s) are colored in the graph’s color (unless an explicit <code>puml:</code> arrow color or <code>puml:hidden</code> is specified).</li>
+<li><strong>Parallel relations from multiple graphs</strong>: the arrow remains black and each predicate label line is colored in its graph’s color (even when the same predicate occurs in multiple named graphs).</li>
+<li><strong>Types and attributes</strong>: if all values of a property (or all inlined <code>rdf:type</code> classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or <code>a</code>) remains black and each value/class is colored individually. Inlined resources (<code>puml:Inline</code>) preserve their graph color.</li>
+<li><strong>Default graph</strong>: if a dataset mixes default-graph statements (<code>{ ... }</code>) with named graphs, default-graph statements remain black and <code>(default graph)</code> is included in the legend.</li>
 </ul>
+<p>Running <code>perl -S rdfpuml.pl -graph-color attr-sysRefPref.trig</code> produces:</p>
 <p><img src="../test/graphs-trig/attr-sysRefPref-with-graph-colors.png" /></p>
+<p>Here is a multi-graph example (<a href="../test/graphs-trig/multi-graph.trig">multi-graph.trig</a>) where three named graphs (<code>&lt;graph/hr&gt;</code>, <code>&lt;graph/directory&gt;</code>, <code>&lt;graph/board&gt;</code>) share resources, including parallel relations and the same predicate (<code>schema:worksFor</code>) asserted in two graphs:</p>
+<pre class="trig"><code>&lt;graph/hr&gt; {
+  &lt;person/alice&gt; a schema:Person;
+    schema:name &quot;Alice Smith&quot;;
+    schema:jobTitle &quot;Engineer&quot;;
+    schema:worksFor &lt;org/acme&gt;;
+    schema:knows &lt;person/bob&gt;.
+  &lt;org/acme&gt; a schema:Organization;
+    schema:name &quot;Acme Corp&quot;.
+  &lt;person/bob&gt; a schema:Person;
+    schema:name &quot;Bob Jones&quot;.
+}
+
+&lt;graph/directory&gt; {
+  &lt;person/alice&gt; a schema:Employee;
+    schema:jobTitle &quot;Tech Lead&quot;;
+    schema:worksFor &lt;org/acme&gt;;
+    schema:memberOf &lt;org/acme&gt;.
+  &lt;person/bob&gt; schema:worksFor &lt;org/acme&gt;.
+}
+
+&lt;graph/board&gt; {
+  &lt;person/alice&gt; schema:founder &lt;org/acme&gt;.
+  &lt;org/acme&gt; schema:email &quot;info@acme.example&quot;.
+}</code></pre>
+<p>With automatic colors (<code>perl -S rdfpuml.pl -graph-color multi-graph.trig</code>):</p>
+<p><img src="../test/graphs-trig/multi-graph.png" /></p>
+<p>With custom hex colors (<code>perl -S rdfpuml.pl -graph-color "#d62728,#1f77b4,#2ca02c" multi-graph.trig</code>):</p>
+<p><img src="../test/graphs-trig/multi-graph-custom.png" /></p>
 <h2 id="parallel-arrows">Parallel Arrows</h2>
 <p>Multiple property instances between nodes are collected in one arrow and shown as several labels.
 Inverse arrows work fine.</p>

@@ -12,6 +12,7 @@ use open ":std", ":utf8"; # instead of -C, see https://github.com/rschupp/PAR-Pa
   # stronger than $Carp::Verbose = 1;
 use RDF::Trine;
 use RDF::Query;
+use Getopt::Long qw(:config no_ignore_case auto_abbrev);
 use FindBin;
 use lib "$FindBin::Bin/../lib"; # Curie is my own module, not yet on CPAN
 use RDF::Prefixes::Curie;
@@ -43,6 +44,28 @@ my %OPPOSITE = (left => "right", right => "left", up => "down", down => "up");
 my %dir; # $dir{$s}{$о} = left|right|up|down: direction of the relation between $s and $o
 my %sanitized; # cona:700000166-thing -> cona_700000166_thing
 my %predicate_arrow;
+
+# High-contrast default colors on a white background
+my @DEFAULT_GRAPH_COLORS = (
+  'red',             # #FF0000
+  'blue',            # #0000FF
+  'green',           # #008000
+  '#B000B0',         # dark magenta
+  '#CC5500',         # burnt orange
+  'teal',            # #008080
+  'saddlebrown',     # #8B4513
+  'blueviolet',      # #8A2BE2
+  'darkolivegreen',  # #556B2F
+  '#0066CC',         # azure
+  'mediumvioletred', # #C71585
+  '#806000',         # dark ochre
+);
+my @user_graph_colors;
+my %graph_color_map; # $g_key -> color
+my %graph_label;     # $g_key -> display label
+my %graph_index;     # $g_key -> appearance index (0, 1, ...)
+my @graph_order;     # ordered list of $g_key
+my $has_default_graph = 0;
 
 use constant {RE_CLASS=>0, RE_SUBJ_PROP=>1, RE_SHORTCUT_PROP=>2, RE_OBJ_PROP=>3};
 my @RE =
@@ -84,7 +107,15 @@ filter not exists {?re a puml:NoReify}}
 SPARQL
 ## $RE_SPARQL;
 
-my $fname = shift or die "perl -S rdfpuml.pl <file>.(trig|ttl): make <file>.puml\n";
+my $graph_color;
+GetOptions('graph-color:s' => \$graph_color)
+  or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] <file>.(trig|ttl): make <file>.puml\n";
+# Handle `-graph-color file.trig` where Getopt::Long consumes the filename as optional value
+if (defined $graph_color && !@ARGV && $graph_color =~ m{\.(trig|ttl)$}) {
+  @ARGV = ($graph_color);
+  $graph_color = '';
+}
+my $fname = shift or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] <file>.(trig|ttl): make <file>.puml\n";
 my ($ext) = $fname =~ m{\.(trig|ttl)$} or die "$fname is not .(trig|ttl)";
 my $format = $ext eq 'ttl' ? 'turtle' : $ext;
 my $fname1 = $fname;
@@ -109,6 +140,7 @@ options();
 stereotypes();
 replace_inlines();
 collect_predicate_arrows();
+collect_graphs();
 
 for my $s ($model->subjects(undef,undef)) {
   my $s1 = puml_node($s);
@@ -117,6 +149,7 @@ for my $s ($model->subjects(undef,undef)) {
   print_attributes ($s, $s1); # literals and inline objects
 }
 reification();
+print_graph_legend();
 
 myprint ("\@enduml\n");
 
@@ -140,13 +173,34 @@ sub is_inline_type {
 sub print_types {
   my ($s, $s1) = @_;
   # Collect types that should be inlined (others handled in print_relations).
-  my @types = grep is_inline_type($_), $model->objects ($s, U("rdf:type"), undef, type=>'resource');
-  @types = map puml_qname($_), @types;
+  my @entries;
+  if (defined $graph_color) {
+    my $it = $model->get_statements ($s, U("rdf:type"), undef, undef);
+    while (my $st = $it->next) {
+      my $o = $st->object;
+      next unless $o->is_resource && is_inline_type($o);
+      push @entries, [puml_qname($o), graph_color($st->context), graph_idx($st->context)];
+    }
+    @entries = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @entries;
+  } else {
+    my @types = grep is_inline_type($_), $model->objects ($s, U("rdf:type"), undef, type=>'resource');
+    @entries = map [puml_qname($_), undef, -1], @types;
+  }
 
   # puml:NoReify is a marker class that shows the resource should not be reified. Omit from class list, return as boolean result
-  my $noReify = grep m{puml:NoReify}, @types;
-  my $types = join ", ", grep !m{puml:NoReify}, @types;
-  myprint (qq{$s1 : {field} a $types\n}) if $types; # See #21
+  my $noReify = grep $_->[0] =~ m{puml:NoReify}, @entries;
+  @entries = grep $_->[0] !~ m{puml:NoReify}, @entries;
+  if (@entries) {
+    my %colors = map { ($_->[1] // '') => 1 } @entries;
+    my $single_color = (keys %colors == 1) ? (keys %colors)[0] : '';
+    if ($single_color) {
+      my $types = join ", ", map $_->[0], @entries;
+      myprint (qq{$s1 : {field} } . colorize("a $types", $single_color) . "\n"); # See #21
+    } else {
+      my $types = join ", ", map { $_->[1] ? colorize($_->[0], $_->[1]) : $_->[0] } @entries;
+      myprint (qq{$s1 : {field} a $types\n}); # See #21
+    }
+  }
   return $noReify
 }
 
@@ -156,17 +210,37 @@ sub print_relations {
              $model->objects ($s, undef, undef, type=>'blank')) {
     # Collect relations between the nodes $s and $o.
     # If rdf:type, allow only $o that shouldn't be inlined (see print_types)
-    my @predicates = grep !m{rdf:type} || !is_inline_type($o),
-      map puml_predicate($_), $model->predicates ($s, $o);
-    # TODO: also collect inverse relations? Then be careful for reifications!
-    # TODO: remove actually reified predicates (see reification()), not potentially reifiable ($NOREL)
-    @predicates = grep !m{$NOREL}o, @predicates if !$noReify;
-    next unless @predicates;
-    my $arrow = find_predicate_arrow(@predicates);
-    my @pred1 = grep !m{puml:}, @predicates;
-    @pred1 = ("") if !@pred1; # allow a decorative arrow alone
+    my @entries;
+    if (defined $graph_color) {
+      my $it = $model->get_statements ($s, undef, $o, undef);
+      while (my $st = $it->next) {
+        my $p1 = puml_predicate($st->predicate);
+        next if $p1 eq 'rdf:type' && is_inline_type($o);
+        next if !$noReify && $p1 =~ m{$NOREL}o;
+        push @entries, [$p1, graph_color($st->context), graph_idx($st->context)];
+      }
+      @entries = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @entries;
+    } else {
+      my @predicates = grep !m{rdf:type} || !is_inline_type($o),
+        map puml_predicate($_), $model->predicates ($s, $o);
+      # TODO: also collect inverse relations? Then be careful for reifications!
+      # TODO: remove actually reified predicates (see reification()), not potentially reifiable ($NOREL)
+      @predicates = grep !m{$NOREL}o, @predicates if !$noReify;
+      @entries = map [$_, undef, -1], @predicates;
+    }
+    next unless @entries;
+    my $arrow = find_predicate_arrow(map $_->[0], @entries);
+    my @sem_entries = grep $_->[0] !~ m{puml:}, @entries;
+    my $single_color;
+    if (defined $graph_color && @sem_entries) {
+      my %colors = map { ($_->[1] // '') => 1 } @sem_entries;
+      $single_color = (keys %colors)[0] if keys %colors == 1;
+    }
+    my @pred1 = @sem_entries
+      ? map { $_->[1] ? colorize($_->[0], $_->[1]) : $_->[0] } @sem_entries
+      : (""); # allow a decorative arrow alone
     my $o1 = puml_node($o);
-    $arrow = puml_arrow ($arrow, $s1, $o1);
+    $arrow = puml_arrow ($arrow, $s1, $o1, $single_color);
     my $predicates = join '\n', @pred1; # each predicate label on new line, centered
     $predicates = " : $predicates" if $predicates;
     myprint (qq{$s1 $arrow $o1$predicates\n})
@@ -175,23 +249,45 @@ sub print_relations {
 
 sub print_attributes {
   my ($s, $s1) = @_;
-  my $it = $model->get_statements ($s, undef, undef);
+  my $it = defined $graph_color
+    ? $model->get_statements ($s, undef, undef, undef)
+    : $model->get_statements ($s, undef, undef);
   my %st;
   while (my $st = $it->next) {
     my $o = $st->object;
     next unless $o->is_literal;
     my $o1 = puml_literal($o);
     my $p = $st->predicate;
+    my $color = defined $graph_color ? graph_color($st->context) : undef;
     $o1 = "<color:red>$o1</color>" if
-      puml_qname($p) eq "puml:label" && $o1 !~ m{/n};
+      !$color && puml_qname($p) eq "puml:label" && $o1 !~ m{/n};
     my $p1 = puml_predicate($p);
-    push @{$st{$p1}}, $o1
+    push @{$st{$p1}}, [$o1, $color, defined $graph_color ? graph_idx($st->context) : -1];
   }
   for my $p1 (sort keys %st) {
-    my $os = scalar @{$st{$p1}} > 1 ?
-      "\\n  ".(join ",\\n  ", sort @{$st{$p1}}) :
-      " ".$st{$p1}->[0];
-    myprint ("$s1 : {field} $p1$os\n") # See #21
+    my @vals = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @{$st{$p1}};
+    my %colors = map { ($_->[1] // '') => 1 } @vals;
+    my $single_color = (keys %colors == 1) ? (keys %colors)[0] : '';
+    if (@vals == 1) {
+      my $text = $p1 ne '' ? "$p1 $vals[0]->[0]" : " $vals[0]->[0]";
+      $text = colorize($text, $single_color) if $single_color;
+      myprint ("$s1 : {field} $text\n"); # See #21
+    } else {
+      my $head = $single_color ? colorize($p1, $single_color) : $p1;
+      my @items;
+      for my $i (0 .. $#vals) {
+        my ($v, $c) = @{$vals[$i]};
+        my $is_last = ($i == $#vals);
+        if ($single_color) {
+          push @items, colorize($is_last ? $v : "$v,", $c);
+        } else {
+          my $cv = $c ? colorize($v, $c) : $v;
+          push @items, $is_last ? $cv : "$cv,";
+        }
+      }
+      my $os = "\\n  " . join("\\n  ", @items);
+      myprint ("$s1 : {field} $head$os\n"); # See #21
+    }
   }
 }
 
@@ -215,13 +311,15 @@ sub replace_inlines {
   # For puml:NoReify nodes, inline the property pointed by SHORTCUT_PROP
   for my $sp (map U(@$_[RE_SHORTCUT_PROP]), @RE) {
     for my $noReify ($model->subjects (U("rdf:type"), U("puml:NoReify"))) {
-      my $it = $model->get_statements ($noReify, $sp);
-      while (my $st = $it->next) {
-        next unless $st->object->is_resource; # $repl_st is returned by the iterator :-(
+      my @sts = $model->get_statements ($noReify, $sp, undef, undef)->get_all;
+      for my $st (@sts) {
+        next unless $st->object->is_resource;
         # print STDERR $st->as_string;
         my $repl = $map->get_qname($st->object->uri_value);
         $repl = RDF::Trine::Node::Literal->new ($repl, undef, U("puml:noquote"));
-        my $repl_st = RDF::Trine::Statement->new ($st->subject, $st->predicate, $repl);
+        my $repl_st = $st->context->is_nil
+          ? RDF::Trine::Statement->new ($st->subject, $st->predicate, $repl)
+          : RDF::Trine::Statement::Quad->new ($st->subject, $st->predicate, $repl, $st->context);
         $model->remove_statement ($st);
         $model->add_statement ($repl_st);
       }
@@ -237,10 +335,12 @@ sub replace_inline {
   $label or ($label) = $model->objects ($inline, U("skos:prefLabel"));
   $repl .= " # " . $label->value if $label;
   $repl = RDF::Trine::Node::Literal->new ($repl, undef, U("puml:noquote")); # use as datatype
-  my $it = $model->get_statements (undef, undef, $inline);
-  while (my $st = $it->next) {
+  my @sts = $model->get_statements (undef, undef, $inline, undef)->get_all;
+  for my $st (@sts) {
     next if $st->predicate->uri_value eq U("rdf:type")->uri_value; # avoid nasty BUG1, see at bottom
-    my $repl_st = RDF::Trine::Statement->new ($st->subject, $st->predicate, $repl);
+    my $repl_st = $st->context->is_nil
+      ? RDF::Trine::Statement->new ($st->subject, $st->predicate, $repl)
+      : RDF::Trine::Statement::Quad->new ($st->subject, $st->predicate, $repl, $st->context);
     $model->remove_statement ($st);
     $model->add_statement ($repl_st);
   }
@@ -340,7 +440,7 @@ sub puml_arrow {
   # puml:(left|right|up|down)-(none|tri|star|o)-(dotted|dashed|hidden)-bold-COLOR
   # Where color is hex (eg 0000FF) or name (eg red, blue, green...)
   local $_ = shift || '';
-  my ($s,$o) = @_;
+  my ($s,$o,$graph_col) = @_;
   s{puml:}{};
   # we remove matched parts from the arrow name, so the remaining thing is the COLOR
   my $dir = 'down'; m{\b(left|right|up|down)\b} and ($dir=$1, s{}{});
@@ -352,7 +452,11 @@ sub puml_arrow {
   my $len = 1; m{\b(\d{1,2})\b} and ($len=$1, s{}{});
   my $arrow = '-' x $len;
   # color: https://stackoverflow.com/questions/38451956/how-do-i-color-a-single-arrow-in-a-plant-uml-component-diagram
-  while (m{\b(\w+)\b}g) {push @line, "#".$1; s{}{}} ;
+  my $has_color = 0;
+  while (m{\b(\w+)\b}g) {push @line, "#".$1; $has_color = 1; s{}{}} ;
+  if ($graph_col && !$has_color && !grep { $_ eq 'hidden' } @line) {
+    push @line, ($graph_col =~ m{^#} ? $graph_col : "#$graph_col");
+  }
   my $line = @line ? "[".(join",",@line)."]" : '';
   ##print STDERR "puml_arrow LINE: $_: @line\n" if @line;
   "-$dir$line$arrow$head"
@@ -423,4 +527,118 @@ skinparam classAttributeIconSize 0
 EOF
   };
   myprint $options
+}
+
+sub normalize_color {
+  my $c = shift;
+  $c =~ s/^\s+|\s+$//g;
+  $c = "#$c" if $c =~ m{^[0-9A-Fa-f]{6}$};
+  $c
+}
+
+sub hsl_to_rgb {
+  my ($h, $s, $l) = @_;
+  my $c = (1 - abs(2 * $l - 1)) * $s;
+  my $h6 = $h / 60;
+  my $hmod = $h6 - 2 * int($h6 / 2);
+  my $x = $c * (1 - abs($hmod - 1));
+  my $m = $l - $c / 2;
+  my ($r1, $g1, $b1) =
+    $h < 60  ? ($c, $x, 0) :
+    $h < 120 ? ($x, $c, 0) :
+    $h < 180 ? (0, $c, $x) :
+    $h < 240 ? (0, $x, $c) :
+    $h < 300 ? ($x, 0, $c) :
+               ($c, 0, $x);
+  ($r1 + $m, $g1 + $m, $b1 + $m)
+}
+
+sub rel_luminance {
+  my @lin = map { $_ <= 0.03928 ? $_ / 12.92 : (($_ + 0.055) / 1.055) ** 2.4 } @_;
+  0.2126 * $lin[0] + 0.7152 * $lin[1] + 0.0722 * $lin[2]
+}
+
+sub auto_graph_color {
+  my $idx = shift;
+  return $DEFAULT_GRAPH_COLORS[$idx] if $idx < @DEFAULT_GRAPH_COLORS;
+  # Golden-angle hue stepping with lightness capped for high contrast against white
+  my $h = ($idx * 137.508) + 25;
+  $h -= 360 * int($h / 360);
+  my $s = 0.78;
+  my $l = 0.36;
+  my ($r, $g, $b) = hsl_to_rgb($h, $s, $l);
+  while (rel_luminance($r, $g, $b) > 0.16 && $l > 0.15) {
+    $l -= 0.03;
+    ($r, $g, $b) = hsl_to_rgb($h, $s, $l);
+  }
+  sprintf("#%02X%02X%02X", int($r * 255 + 0.5), int($g * 255 + 0.5), int($b * 255 + 0.5))
+}
+
+sub collect_graphs {
+  return unless defined $graph_color;
+  @user_graph_colors = map { normalize_color($_) } grep { length } split /\s*,\s*/, $graph_color
+    if length $graph_color;
+  my $it = $model->get_statements(undef, undef, undef, undef);
+  my $warned_cycle = 0;
+  while (my $st = $it->next) {
+    my $p = puml_qname($st->predicate);
+    my $o = $st->object;
+    # Skip puml: formatting directives (except puml:label which is rendered)
+    next if $p =~ m{^puml:} && $p ne 'puml:label';
+    next if $p eq 'rdf:type' && $o->is_resource && puml_qname($o) eq 'puml:NoReify';
+    my $g = $st->context;
+    if (!$g || $g->is_nil) {
+      $has_default_graph = 1;
+      next;
+    }
+    my $g_key = $g->as_string;
+    next if exists $graph_color_map{$g_key};
+    my $idx = scalar @graph_order;
+    my $c;
+    if (@user_graph_colors) {
+      if ($idx >= @user_graph_colors && !$warned_cycle) {
+        warn "Warning: more named graphs than specified -graph-color colors; cycling colors\n";
+        $warned_cycle = 1;
+      }
+      $c = $user_graph_colors[$idx % @user_graph_colors];
+    } else {
+      $c = auto_graph_color($idx);
+    }
+    $graph_color_map{$g_key} = $c;
+    $graph_label{$g_key} = $g->is_blank ? $g->as_string : puml_qname($g);
+    $graph_index{$g_key} = $idx;
+    push @graph_order, $g_key;
+  }
+}
+
+sub graph_color {
+  my $g = shift;
+  return undef unless defined $graph_color && $g && !$g->is_nil;
+  $graph_color_map{$g->as_string}
+}
+
+sub graph_idx {
+  my $g = shift;
+  return -1 unless defined $graph_color && $g && !$g->is_nil;
+  $graph_index{$g->as_string} // -1
+}
+
+sub colorize {
+  my ($text, $color) = @_;
+  return $text unless defined($color) && length($color) && length($text);
+  # PlantUML <color:...> does not span \n inside {field}, so wrap each line separately
+  join '\n', map { "<color:$color>$_</color>" } split /\\n/, $text, -1
+}
+
+sub print_graph_legend {
+  return unless defined $graph_color && @graph_order;
+  myprint ("\nlegend bottom\n");
+  myprint ("**Graph color**\n");
+  for my $g_key (@graph_order) {
+    my $color = $graph_color_map{$g_key};
+    my $label = $graph_label{$g_key};
+    myprint (" <color:$color>$label</color>\n");
+  }
+  myprint (" (default graph)\n") if $has_default_graph;
+  myprint ("endlegend\n");
 }
