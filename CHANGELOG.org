@@ -1,4 +1,7 @@
 #+STARTUP: nonum
+** 2026-12-01 rdfpuml: ~-graph-color~ improvements
+- Automatic colors start with black (unless there's a default graph, which is shown in black), then red, blue, green...
+- If fewer colors are specified than there are named graphs, use automatic colors for the rest (instead of cycling)
 ** 2026-11-30 rdfpuml: support named graph coloring (~-graph-color~)
 - Implement https://github.com/VladimirAlexiev/rdf2rml/issues/52
 - Add ~-graph-color~ option with optional comma-separated PlantUML color list or automatic high-contrast colors

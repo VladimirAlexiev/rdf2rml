@@ -187,8 +187,10 @@ perl -S rdfpuml.pl -graph-color red,green,blue file.trig
 perl -S rdfpuml.pl -graph-color "#ff0000,#008000,#0000ff" file.trig
 ```
 
-- If a comma-separated list of PlantUML color names (e.g. `red,green,blue`) or hex codes (e.g. `#ff0000,#008000,#0000ff` or `ff0000,008000,0000ff`) is given, those colors are used in order of graph appearance (cycling with a warning if there are more graphs than colors).
-- Otherwise, high-contrast primary/secondary colors are selected automatically (assuming a white background).
+- If a comma-separated list of PlantUML color names (e.g. `red,green,blue`) or hex codes (e.g. `#ff0000,#008000,#0000ff` or `ff0000,008000,0000ff`) is given, those colors are used in order of graph appearance.
+  If there are more graphs than colors, the remaining graphs get automatic colors (see next), skipping any that you already specified.
+- Otherwise, high-contrast colors are selected automatically (assuming a white background): black, red, blue, green, then further secondary colors.
+  Black is skipped if the dataset also has default-graph statements, since those are shown in black.
 - **Single-graph relations**: both the arrow and its predicate label(s) are colored in the graph's color (unless an explicit `puml:` arrow color or `puml:hidden` is specified).
 - **Parallel relations from multiple graphs**: the arrow remains black and each predicate label line is colored in its graph's color (even when the same predicate occurs in multiple named graphs).
 - **Types and attributes**: if all values of a property (or all inlined `rdf:type` classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or `a`) remains black and each value/class is colored individually. Inlined resources (`puml:Inline`) preserve their graph color.

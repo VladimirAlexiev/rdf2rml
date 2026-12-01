@@ -338,8 +338,10 @@ Annotating every edge/literal with its graph name adds too much textual clutter:
 perl -S rdfpuml.pl -graph-color red,green,blue file.trig
 perl -S rdfpuml.pl -graph-color &quot;#ff0000,#008000,#0000ff&quot; file.trig</code></pre>
 <ul>
-<li>If a comma-separated list of PlantUML color names (e.g. <code>red,green,blue</code>) or hex codes (e.g. <code>#ff0000,#008000,#0000ff</code> or <code>ff0000,008000,0000ff</code>) is given, those colors are used in order of graph appearance (cycling with a warning if there are more graphs than colors).</li>
-<li>Otherwise, high-contrast primary/secondary colors are selected automatically (assuming a white background).</li>
+<li>If a comma-separated list of PlantUML color names (e.g. <code>red,green,blue</code>) or hex codes (e.g. <code>#ff0000,#008000,#0000ff</code> or <code>ff0000,008000,0000ff</code>) is given, those colors are used in order of graph appearance.
+If there are more graphs than colors, the remaining graphs get automatic colors (see next), skipping any that you already specified.</li>
+<li>Otherwise, high-contrast colors are selected automatically (assuming a white background): black, red, blue, green, then further secondary colors.
+Black is skipped if the dataset also has default-graph statements, since those are shown in black.</li>
 <li><strong>Single-graph relations</strong>: both the arrow and its predicate label(s) are colored in the graph’s color (unless an explicit <code>puml:</code> arrow color or <code>puml:hidden</code> is specified).</li>
 <li><strong>Parallel relations from multiple graphs</strong>: the arrow remains black and each predicate label line is colored in its graph’s color (even when the same predicate occurs in multiple named graphs).</li>
 <li><strong>Types and attributes</strong>: if all values of a property (or all inlined <code>rdf:type</code> classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or <code>a</code>) remains black and each value/class is colored individually. Inlined resources (<code>puml:Inline</code>) preserve their graph color.</li>

@@ -45,20 +45,21 @@ my %dir; # $dir{$s}{$о} = left|right|up|down: direction of the relation between
 my %sanitized; # cona:700000166-thing -> cona_700000166_thing
 my %predicate_arrow;
 
-# High-contrast default colors on a white background
+# High-contrast default colors on a white background: [PlantUML color, hex]
 my @DEFAULT_GRAPH_COLORS = (
-  'red',             # #FF0000
-  'blue',            # #0000FF
-  'green',           # #008000
-  '#B000B0',         # dark magenta
-  '#CC5500',         # burnt orange
-  'teal',            # #008080
-  'saddlebrown',     # #8B4513
-  'blueviolet',      # #8A2BE2
-  'darkolivegreen',  # #556B2F
-  '#0066CC',         # azure
-  'mediumvioletred', # #C71585
-  '#806000',         # dark ochre
+  ['black',           '#000000'], # skipped if the dataset also has a default graph (shown in black)
+  ['red',             '#FF0000'],
+  ['blue',            '#0000FF'],
+  ['green',           '#008000'],
+  ['#B000B0',         '#B000B0'], # dark magenta
+  ['#CC5500',         '#CC5500'], # burnt orange
+  ['teal',            '#008080'],
+  ['saddlebrown',     '#8B4513'],
+  ['blueviolet',      '#8A2BE2'],
+  ['darkolivegreen',  '#556B2F'],
+  ['#0066CC',         '#0066CC'], # azure
+  ['mediumvioletred', '#C71585'],
+  ['#806000',         '#806000'], # dark ochre
 );
 my @user_graph_colors;
 my %graph_color_map; # $g_key -> color
@@ -558,10 +559,10 @@ sub rel_luminance {
   0.2126 * $lin[0] + 0.7152 * $lin[1] + 0.0722 * $lin[2]
 }
 
-sub auto_graph_color {
+# Generate the $n-th extra color beyond the default palette:
+# golden-angle hue stepping with lightness capped for high contrast against white
+sub generated_graph_color {
   my $idx = shift;
-  return $DEFAULT_GRAPH_COLORS[$idx] if $idx < @DEFAULT_GRAPH_COLORS;
-  # Golden-angle hue stepping with lightness capped for high contrast against white
   my $h = ($idx * 137.508) + 25;
   $h -= 360 * int($h / 360);
   my $s = 0.78;
@@ -574,12 +575,35 @@ sub auto_graph_color {
   sprintf("#%02X%02X%02X", int($r * 255 + 0.5), int($g * 255 + 0.5), int($b * 255 + 0.5))
 }
 
+# Return $n colors: first the user-specified ones (if any),
+# then default palette colors not already used, then generated colors.
+# Black is not used automatically if there's a default graph, since that is shown in black.
+sub assign_graph_colors {
+  my $n = shift;
+  my @colors = @user_graph_colors[0 .. ($n < @user_graph_colors ? $n : scalar @user_graph_colors) - 1];
+  my %used = map { lc($_) => 1 } @colors;
+  $used{'black'} = $used{'#000000'} = 1 if $has_default_graph;
+  for my $dc (@DEFAULT_GRAPH_COLORS) {
+    last if @colors >= $n;
+    my ($name, $hex) = @$dc;
+    next if $used{lc $name} || $used{lc $hex};
+    push @colors, $name;
+    $used{lc $name} = $used{lc $hex} = 1;
+  }
+  my $i = 0;
+  while (@colors < $n) {
+    my $c = generated_graph_color($i++);
+    next if $used{lc $c}++;
+    push @colors, $c;
+  }
+  @colors
+}
+
 sub collect_graphs {
   return unless defined $graph_color;
   @user_graph_colors = map { normalize_color($_) } grep { length } split /\s*,\s*/, $graph_color
     if length $graph_color;
   my $it = $model->get_statements(undef, undef, undef, undef);
-  my $warned_cycle = 0;
   while (my $st = $it->next) {
     my $p = puml_qname($st->predicate);
     my $o = $st->object;
@@ -592,23 +616,13 @@ sub collect_graphs {
       next;
     }
     my $g_key = $g->as_string;
-    next if exists $graph_color_map{$g_key};
-    my $idx = scalar @graph_order;
-    my $c;
-    if (@user_graph_colors) {
-      if ($idx >= @user_graph_colors && !$warned_cycle) {
-        warn "Warning: more named graphs than specified -graph-color colors; cycling colors\n";
-        $warned_cycle = 1;
-      }
-      $c = $user_graph_colors[$idx % @user_graph_colors];
-    } else {
-      $c = auto_graph_color($idx);
-    }
-    $graph_color_map{$g_key} = $c;
+    next if exists $graph_index{$g_key};
     $graph_label{$g_key} = $g->is_blank ? $g->as_string : puml_qname($g);
-    $graph_index{$g_key} = $idx;
+    $graph_index{$g_key} = scalar @graph_order;
     push @graph_order, $g_key;
   }
+  my @colors = assign_graph_colors(scalar @graph_order);
+  @graph_color_map{@graph_order} = @colors;
 }
 
 sub graph_color {
