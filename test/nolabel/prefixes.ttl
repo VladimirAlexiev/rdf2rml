@@ -1,0 +1,6 @@
+@base <https://graph.swissgrid.ch/> .
+@prefix onto: <https://graph.swissgrid.ch/onto/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix puml: <http://plantuml.com/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix qudt-unit: <http://qudt.org/vocab/> .

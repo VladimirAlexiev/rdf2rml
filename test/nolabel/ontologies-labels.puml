@@ -1,0 +1,129 @@
+@startuml
+
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI, Helvetica, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam class {
+  BackgroundColor<<Ontology>>    #F3F4F6
+  BorderColor<<Ontology>>        #6B7280
+  BackgroundColor<<Meta>>        #DBEAFE
+  BorderColor<<Meta>>            #1D4ED8
+  BackgroundColor<<MetaProfile>> #EDE9FE
+  BorderColor<<MetaProfile>>     #6D28D9
+  BackgroundColor<<Otl>>         #DCFCE7
+  BorderColor<<Otl>>             #15803D
+  BackgroundColor<<OtlProfile>>  #FEF3C7
+  BorderColor<<OtlProfile>>      #B45309
+}
+legend bottom
+  |= Node type |= Color |= Relation |= Arrow |
+  | owl:Ontology | <#F3F4F6> | onto:extends | <color:#C62828><b>solid red bold (up)</b></color> |
+  | onto:Meta | <#DBEAFE> | onto:usesMeta | <color:#1D4ED8>dashed blue (up)</color> |
+  | onto:MetaProfile | <#EDE9FE> | onto:references | <color:#4ADE80><b>light green (up)</b></color> |
+  | onto:Otl | <#DCFCE7> | | |
+  | onto:OtlProfile | <#FEF3C7> | | |
+endlegend
+class qudt_unit_unit as "qudt-unit:unit"
+class qudt_unit_unit <<Ontology>>
+class onto_1_0 as "onto:1.0"
+class onto_1_0 <<Ontology>>
+class _meta_1_0_ as "<meta/1.0>"
+class _meta_1_0_ <<Meta>>
+class _asset_meta_1_0_ as "<asset/meta/1.0>"
+class _asset_meta_1_0_ <<Meta>>
+class _sys_1_0_ as "<sys/1.0>"
+class _sys_1_0_ <<Meta>>
+class _asset_sappm_meta_1_0_ as "<asset/sappm/meta/1.0>"
+class _asset_sappm_meta_1_0_ <<MetaProfile>>
+class _asset_bim_meta_1_0_ as "<asset/bim/meta/1.0>"
+class _asset_bim_meta_1_0_ <<MetaProfile>>
+class _asset_1_0_ as "<asset/1.0>"
+class _asset_1_0_ <<Otl>>
+class _instandhaltung_1_0_ as "<instandhaltung/1.0>"
+class _instandhaltung_1_0_ <<Otl>>
+class _asset_inventar_profile_1_0_ as "<asset/inventar/profile/1.0>"
+class _asset_inventar_profile_1_0_ <<OtlProfile>>
+class _asset_bim_profile_1_0_ as "<asset/bim/profile/1.0>"
+class _asset_bim_profile_1_0_ <<OtlProfile>>
+class _asset_sappm_profile_1_0_ as "<asset/sappm/profile/1.0>"
+class _asset_sappm_profile_1_0_ <<OtlProfile>>
+class _asset_engineeringbase_profile_1_0_ as "<asset/engineeringbase/profile/1.0>"
+class _asset_engineeringbase_profile_1_0_ <<OtlProfile>>
+class _asset_plscadd_profile_1_0_ as "<asset/plscadd/profile/1.0>"
+class _asset_plscadd_profile_1_0_ <<OtlProfile>>
+class _asset_gis_profile_1_0_ as "<asset/gis/profile/1.0>"
+class _asset_gis_profile_1_0_ <<OtlProfile>>
+class _asset_salesforcegrid_profile_1_0_ as "<asset/salesforcegrid/profile/1.0>"
+class _asset_salesforcegrid_profile_1_0_ <<OtlProfile>>
+class _asset_dms_profile_1_0_ as "<asset/dms/profile/1.0>"
+class _asset_dms_profile_1_0_ <<OtlProfile>>
+class _asset_cmdb_profile_1_0_ as "<asset/cmdb/profile/1.0>"
+class _asset_cmdb_profile_1_0_ <<OtlProfile>>
+class _asset_sharepoint_profile_1_0_ as "<asset/sharepoint/profile/1.0>"
+class _asset_sharepoint_profile_1_0_ <<OtlProfile>>
+onto_1_0 : {field} a owl:Ontology
+_asset_sharepoint_profile_1_0_ : {field} a onto:OtlProfile
+_asset_sharepoint_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+_asset_sharepoint_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_sharepoint_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_sappm_meta_1_0_ : {field} a onto:MetaProfile
+_asset_sappm_meta_1_0_ -up[bold,#C62828]-> _asset_meta_1_0_ : onto:extends
+_asset_sappm_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0 : onto:usesMeta
+_asset_sappm_meta_1_0_ -up[bold,#C62828]-> _sys_1_0_ : onto:extends
+_sys_1_0_ : {field} a onto:Meta
+_sys_1_0_ -up[dashed,#1D4ED8]-> onto_1_0 : onto:usesMeta
+_sys_1_0_ -up[bold,#C62828]-> _meta_1_0_ : onto:extends
+_asset_1_0_ : {field} a onto:Otl
+_asset_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_meta_1_0_ : {field} a onto:Meta
+_meta_1_0_ -up[bold,#4ADE80]-> qudt_unit_unit : onto:references
+_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0 : onto:usesMeta
+_asset_salesforcegrid_profile_1_0_ : {field} a onto:OtlProfile
+_asset_salesforcegrid_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+_asset_salesforcegrid_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_salesforcegrid_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_engineeringbase_profile_1_0_ : {field} a onto:OtlProfile
+_asset_engineeringbase_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+_asset_engineeringbase_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_engineeringbase_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_sappm_profile_1_0_ : {field} a onto:OtlProfile
+_asset_sappm_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_sappm_meta_1_0_ : onto:usesMeta
+_asset_sappm_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_inventar_profile_1_0_ : {field} a onto:OtlProfile
+_asset_inventar_profile_1_0_ -up[bold,#C62828]-> _asset_1_0_ : onto:extends
+_asset_inventar_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_bim_meta_1_0_ : {field} a onto:MetaProfile
+_asset_bim_meta_1_0_ -up[bold,#C62828]-> _sys_1_0_ : onto:extends
+_asset_bim_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0 : onto:usesMeta
+_asset_bim_meta_1_0_ -up[bold,#C62828]-> _asset_meta_1_0_ : onto:extends
+_asset_dms_profile_1_0_ : {field} a onto:OtlProfile
+_asset_dms_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_dms_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_dms_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+qudt_unit_unit : {field} a owl:Ontology
+_asset_bim_profile_1_0_ : {field} a onto:OtlProfile
+_asset_bim_profile_1_0_ -up[bold,#C62828]-> _asset_1_0_ : onto:extends
+_asset_bim_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_bim_meta_1_0_ : onto:usesMeta
+_asset_plscadd_profile_1_0_ : {field} a onto:OtlProfile
+_asset_plscadd_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+_asset_plscadd_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_plscadd_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_gis_profile_1_0_ : {field} a onto:OtlProfile
+_asset_gis_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+_asset_gis_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_gis_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_instandhaltung_1_0_ : {field} a onto:Otl
+_instandhaltung_1_0_ -up[bold,#4ADE80]-> _asset_1_0_ : onto:references
+_instandhaltung_1_0_ -up[dashed,#1D4ED8]-> _meta_1_0_ : onto:usesMeta
+_asset_cmdb_profile_1_0_ : {field} a onto:OtlProfile
+_asset_cmdb_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_ : onto:usesMeta
+_asset_cmdb_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_ : onto:extends
+_asset_cmdb_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_ : onto:usesMeta
+_asset_meta_1_0_ : {field} a onto:Meta
+_asset_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0 : onto:usesMeta
+_asset_meta_1_0_ -up[bold,#C62828]-> _meta_1_0_ : onto:extends
+@enduml

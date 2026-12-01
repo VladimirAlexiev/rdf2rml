@@ -1,4 +1,8 @@
 #+STARTUP: nonum
+** 2026-12-01 rdfpuml: arrow option ~nolabel~
+- Implement https://github.com/VladimirAlexiev/rdf2rml/issues/55
+- ~puml:...-nolabel~ omits the arrow label (per property: only that property's label; per edge: all labels of the arrow)
+- Add ~test/nolabel~ and document it
 ** 2026-12-01 rdfpuml: ~-graph-color~ improvements
 - Automatic colors start with black (unless there's a default graph, which is shown in black), then red, blue, green...
 - If fewer colors are specified than there are named graphs, use automatic colors for the rest (instead of cycling)

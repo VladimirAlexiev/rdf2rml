@@ -259,6 +259,7 @@ with a small amount of tweaking that can be done with <code>puml:</code> formatt
 <li>Allow arrow decorations such as head, dashed, colored</li>
 <li>Allow control of arrow directions</li>
 <li>Allow hidden arrows to tweak the layout</li>
+<li>Allow omitting arrow labels (<code>nolabel</code>) to declutter diagrams with many edges</li>
 <li>Color statements by named graph in TriG datasets (<code>-graph-color</code>) with a legend</li>
 </ul>
 <h2 id="prefixes">Prefixes</h2>
@@ -475,7 +476,7 @@ This is used quite often for lookup values, e.g.</p>
 <li><code>puml:label</code> is used to give a label without any predicate (attribute) name. It’s printed in red (but only if single-line). It’s used with completely different meanings in <strong>rdf2rml</strong> (to specify a SQL table or join) and in <strong>rdf2sparql</strong> (to specify a row filter): I know this is a hack.</li>
 </ul>
 <h2 id="arrow-customization">Arrow Customization</h2>
-<p><strong>rdfpuml</strong> allows you to customize arrows by using properties like <code>puml:DIR-HEAD-LINE-COLOR-LEN</code>.
+<p><strong>rdfpuml</strong> allows you to customize arrows by using properties like <code>puml:DIR-HEAD-LINE-NOLABEL-COLOR-LEN</code>.
 You can combine the different parts freely (each is optional) and even write them in different order.</p>
 <ul>
 <li><p>DIR</p>
@@ -496,39 +497,50 @@ and in the empty namespace (to show an arrow label).</p>
    &lt;x&gt; puml:dotted-bold &lt;y3&gt;. &lt;x&gt; :dotted-bold &lt;y3&gt;.
    &lt;x&gt; puml:up-black    &lt;y4&gt;. &lt;x&gt; :up-black    &lt;y4&gt;.
    &lt;x&gt; puml:tri-up      &lt;y5&gt;. &lt;x&gt; :tri-up      &lt;y5&gt;.
-   &lt;x&gt; puml:left-blue   &lt;y6&gt;. &lt;x&gt; :left-blue   &lt;y6&gt;.</code></pre></li>
+   &lt;x&gt; puml:left-blue   &lt;y6&gt;. &lt;x&gt; :left-blue   &lt;y6&gt;.</code></pre>
+<p><img src="img/arrowStyles.png" /></p></li>
+<li><p>COLOR</p>
+<p>Line color: name (e.g. <code>red</code>) or hex-code (e.g. <code>FF0000</code>)
+To see the full list of color names supported by PlantUML, use this command and search for <code>;color</code></p>
+<pre><code>  java -jar plantuml.jar -language</code></pre>
+<p>For example, 4 of the arrows on this diagram are colored (1 green, 3 red):</p>
+<p><img src="img/colorArrow-ciq-cropped.png" /></p></li>
+<li><p>NOLABEL</p>
+<p><code>nolabel</code> omits the arrow label (the property name).
+For a diagram with a lot of edges, distinguishing relations by color and line style (explained in a legend) instead of labels makes it a lot less cluttered.
+See <a href="../test/nolabel">test/nolabel</a>, where three relations are styled per property (<a href="#arrow-per-property">Arrow Per Property</a>):</p>
+<pre><code>   onto:extends    puml:arrow puml:up-bold-nolabel-C62828 .
+   onto:usesMeta   puml:arrow puml:up-dashed-nolabel-1D4ED8 .
+   onto:references puml:arrow puml:up-bold-nolabel-4ADE80 .</code></pre>
+<p>With labels it would look like this:</p>
+<p><img src="../test/nolabel/ontologies-labels.png" /></p>
+<p>With <code>nolabel</code> it looks like this:</p>
+<p><img src="../test/nolabel/ontologies.png" /></p>
+<p>If several relations are collected in one arrow (see <a href="#parallel-arrows">Parallel Arrows</a>),
+a per-property <code>nolabel</code> omits only the label of that property,
+whereas a per-edge <code>nolabel</code> (see <a href="#arrow-per-edge">Arrow Per Edge</a>) omits all labels of the arrow.</p></li>
+<li><p>LEN</p>
+<p>Length: a number of 1 or 2 digits. This applies only to vertical arrows (<code>up,down</code>).
+You can use this to adjust the layout and in some cases avoid the need for parasitic <code>hidden</code> arrows.</p>
+<p>See <a href="http://www.plantuml.com/plantuml/uml/JOvB3iCW30NtFeKlm2B_NPMhq80A4YGH6DMvVLCtZM0tCvOUSoQTgCG0pXkBDkvqe2PA_bd8vjf6IsupbrfyMiBPbw1pHcw06rHcUw_gWST9BQgogo-qmDsLX3lW_XS5U-3Xpc86u54E_c84dgeJSPDC9FzofEft3zH9VZ7RrPGOFW00">this example</a>
+and its remake in rdfpuml below.</p>
+<pre><code>   &lt;x1&gt; puml:down     &lt;y1&gt;.
+   &lt;x2&gt; puml:up-2     &lt;y2&gt;.
+   &lt;x3&gt; puml:down-3   &lt;y3&gt;.
+   &lt;x4&gt; puml:up-4     &lt;y4&gt;.
+   &lt;x5&gt; puml:down-5   &lt;y5&gt;.
+   &lt;x6&gt; puml:up-6     &lt;y6&gt;.
+   &lt;x7&gt; puml:down-7   &lt;y7&gt;.
+   &lt;x2&gt; puml:right-9  &lt;y3&gt;.
+   &lt;x4&gt; puml:right-7  &lt;y2&gt;.</code></pre>
+<p><img src="img/arrowLen.png" /></p></li>
 </ul>
-<p><img src="img/arrowStyles.png" />
-- COLOR</p>
-<pre><code>Line color: name (e.g. `red`) or hex-code (e.g. `FF0000`)
-To see the full list of color names supported by PlantUML, use this command and search for `;color`
-
-    java -jar plantuml.jar -language
-
-For example, 4 of the arrows on this diagram are colored (1 green, 3 red):</code></pre>
-<p><img src="img/colorArrow-ciq-cropped.png" />
-- LEN</p>
-<pre><code>Length: a number of 1 or 2 digits. This applies only to vertical arrows (`up,down`).
-You can use this to adjust the layout and in some cases avoid the need for parasitic `hidden` arrows.
-
-See [this example](http://www.plantuml.com/plantuml/uml/JOvB3iCW30NtFeKlm2B_NPMhq80A4YGH6DMvVLCtZM0tCvOUSoQTgCG0pXkBDkvqe2PA_bd8vjf6IsupbrfyMiBPbw1pHcw06rHcUw_gWST9BQgogo-qmDsLX3lW_XS5U-3Xpc86u54E_c84dgeJSPDC9FzofEft3zH9VZ7RrPGOFW00)
-and its remake in rdfpuml below.
-
-     &lt;x1&gt; puml:down     &lt;y1&gt;.
-     &lt;x2&gt; puml:up-2     &lt;y2&gt;.
-     &lt;x3&gt; puml:down-3   &lt;y3&gt;.
-     &lt;x4&gt; puml:up-4     &lt;y4&gt;.
-     &lt;x5&gt; puml:down-5   &lt;y5&gt;.
-     &lt;x6&gt; puml:up-6     &lt;y6&gt;.
-     &lt;x7&gt; puml:down-7   &lt;y7&gt;.
-     &lt;x2&gt; puml:right-9  &lt;y3&gt;.
-     &lt;x4&gt; puml:right-7  &lt;y2&gt;.</code></pre>
-<p><img src="img/arrowLen.png" /></p>
 <h3 id="arrow-per-edge">Arrow Per Edge</h3>
 <p>To customize the arrow of one relation connecting two nodes, use:</p>
 <pre><code>&lt;node1&gt; &lt;prop&gt; &lt;node2&gt;
 &lt;node1&gt; puml:DIR-HEAD-LINE-COLOR &lt;node2&gt;</code></pre>
-<p>The arrow will show the label <code>prop</code> but the style specified with <code>puml:DIR-HEAD-LINE-COLOR</code></p>
+<p>The arrow will show the label <code>prop</code> but the style specified with <code>puml:DIR-HEAD-LINE-COLOR</code>
+(unless you add <code>nolabel</code>, which omits all labels of that arrow).</p>
 <h3 id="arrow-per-property">Arrow Per Property</h3>
 <p>To customize the arrow for all relations with the same property, use:</p>
 <pre><code>&lt;prop&gt; puml:arrow puml:DIR-HEAD-LINE-COLOR.</code></pre>

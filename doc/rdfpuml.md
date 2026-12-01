@@ -81,6 +81,7 @@ Diagram readability is a prime concern. **rdfpuml** implements the following fea
 - Allow arrow decorations such as head, dashed, colored
 - Allow control of arrow directions
 - Allow hidden arrows to tweak the layout
+- Allow omitting arrow labels (`nolabel`) to declutter diagrams with many edges
 - Color statements by named graph in TriG datasets (`-graph-color`) with a legend
 
 ## Prefixes
@@ -368,7 +369,7 @@ Nodes can have labels: `puml:label, rdfs:label, skos:prefLabel`.
 
 ## Arrow Customization
 
-**rdfpuml** allows you to customize arrows by using properties like `puml:DIR-HEAD-LINE-COLOR-LEN`.
+**rdfpuml** allows you to customize arrows by using properties like `puml:DIR-HEAD-LINE-NOLABEL-COLOR-LEN`.
 You can combine the different parts freely (each is optional) and even write them in different order.
 
 - DIR
@@ -401,7 +402,8 @@ You can combine the different parts freely (each is optional) and even write the
          <x> puml:tri-up      <y5>. <x> :tri-up      <y5>.
          <x> puml:left-blue   <y6>. <x> :left-blue   <y6>.
 
-![](img/arrowStyles.png)
+    ![](img/arrowStyles.png)
+
 - COLOR
 
     Line color: name (e.g. `red`) or hex-code (e.g. `FF0000`)
@@ -411,7 +413,30 @@ You can combine the different parts freely (each is optional) and even write the
 
     For example, 4 of the arrows on this diagram are colored (1 green, 3 red):
 
-![](img/colorArrow-ciq-cropped.png)
+    ![](img/colorArrow-ciq-cropped.png)
+
+- NOLABEL
+
+    `nolabel` omits the arrow label (the property name).
+    For a diagram with a lot of edges, distinguishing relations by color and line style (explained in a legend) instead of labels makes it a lot less cluttered.
+    See [test/nolabel](../test/nolabel), where three relations are styled per property ([Arrow Per Property](#arrow-per-property)):
+
+         onto:extends    puml:arrow puml:up-bold-nolabel-C62828 .
+         onto:usesMeta   puml:arrow puml:up-dashed-nolabel-1D4ED8 .
+         onto:references puml:arrow puml:up-bold-nolabel-4ADE80 .
+
+    With labels it would look like this:
+
+    ![](../test/nolabel/ontologies-labels.png)
+
+    With `nolabel` it looks like this:
+
+    ![](../test/nolabel/ontologies.png)
+
+    If several relations are collected in one arrow (see [Parallel Arrows](#parallel-arrows)),
+    a per-property `nolabel` omits only the label of that property,
+    whereas a per-edge `nolabel` (see [Arrow Per Edge](#arrow-per-edge)) omits all labels of the arrow.
+
 - LEN
 
     Length: a number of 1 or 2 digits. This applies only to vertical arrows (`up,down`).
@@ -430,7 +455,7 @@ You can combine the different parts freely (each is optional) and even write the
          <x2> puml:right-9  <y3>.
          <x4> puml:right-7  <y2>.
 
-![](img/arrowLen.png)
+    ![](img/arrowLen.png)
 
 ### Arrow Per Edge
 
@@ -440,6 +465,7 @@ To customize the arrow of one relation connecting two nodes, use:
     <node1> puml:DIR-HEAD-LINE-COLOR <node2>
 
 The arrow will show the label `prop` but the style specified with `puml:DIR-HEAD-LINE-COLOR`
+(unless you add `nolabel`, which omits all labels of that arrow).
 
 ### Arrow Per Property
 

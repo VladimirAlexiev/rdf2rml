@@ -232,13 +232,18 @@ sub print_relations {
     next unless @entries;
     my $arrow = find_predicate_arrow(map $_->[0], @entries);
     my @sem_entries = grep $_->[0] !~ m{puml:}, @entries;
+    # nolabel (#55): a per-edge arrow (puml:...-nolabel) hides all labels of that edge;
+    # a per-property arrow (<prop> puml:arrow puml:...-nolabel) hides the label of that property only
+    my $nolabel_edge = grep $_->[0] =~ m{^puml:.*\bnolabel\b}, @entries;
+    my @label_entries = $nolabel_edge ? () :
+      grep { ($predicate_arrow{$_->[0]} // '') !~ m{\bnolabel\b} } @sem_entries;
     my $single_color;
     if (defined $graph_color && @sem_entries) {
       my %colors = map { ($_->[1] // '') => 1 } @sem_entries;
       $single_color = (keys %colors)[0] if keys %colors == 1;
     }
-    my @pred1 = @sem_entries
-      ? map { $_->[1] ? colorize($_->[0], $_->[1]) : $_->[0] } @sem_entries
+    my @pred1 = @label_entries
+      ? map { $_->[1] ? colorize($_->[0], $_->[1]) : $_->[0] } @label_entries
       : (""); # allow a decorative arrow alone
     my $o1 = puml_node($o);
     $arrow = puml_arrow ($arrow, $s1, $o1, $single_color);
@@ -438,11 +443,12 @@ sub puml_literal {
 
 sub puml_arrow {
   # puml:$dir-$head-$line-$COLOR
-  # puml:(left|right|up|down)-(none|tri|star|o)-(dotted|dashed|hidden)-bold-COLOR
+  # puml:(left|right|up|down)-(none|tri|star|o)-(dotted|dashed|hidden)-bold-nolabel-COLOR
   # Where color is hex (eg 0000FF) or name (eg red, blue, green...)
   local $_ = shift || '';
   my ($s,$o,$graph_col) = @_;
   s{puml:}{};
+  s{\bnolabel\b}{}g; # handled in print_relations
   # we remove matched parts from the arrow name, so the remaining thing is the COLOR
   my $dir = 'down'; m{\b(left|right|up|down)\b} and ($dir=$1, s{}{});
   $dir{$s}{$o} = $dir;
