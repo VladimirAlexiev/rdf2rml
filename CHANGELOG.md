@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 rdfpuml gallery
+
+- Implement https://github.com/VladimirAlexiev/rdf2rml/issues/56
+- `gallery/` is a tagged, searchable card view of the diagrams in `test`, `doc/img`, `ideas`, and the Metaphactory AAS shot
+- GitHub Pages already publishes this repo from `master`, so the gallery is at `/gallery/` once this is on `master`
+
 ## 2026-12-03 rdf2sparql: expand macros in `# GRAPH`
 
 - Fix https://github.com/VladimirAlexiev/rdf2rml/issues/53

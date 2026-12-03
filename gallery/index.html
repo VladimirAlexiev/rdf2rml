@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rdfpuml gallery</title>
+  <meta name="description" content="Searchable gallery of rdfpuml diagrams: tests, documentation figures, ideas, and one external shot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">RDF by example</p>
+      <h1>rdfpuml gallery</h1>
+      <p class="lede">Every diagram in this repository: Turtle and TriG tests, figures cited in the docs, PlantUML ideas that are not generated from RDF, and one external shot. Filter by feature, source, or topic.</p>
+      <p class="header-links">
+        <a href="https://github.com/VladimirAlexiev/rdf2rml">Repository</a>
+        <a href="https://vladimiralexiev.github.io/rdf2rml/doc/rdfpuml.html">rdfpuml docs</a>
+        <a href="https://github.com/VladimirAlexiev/rdf2rml/issues/56">Issue 56</a>
+      </p>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="search-row">
+        <input id="q" type="search" placeholder="Search titles, descriptions, tags, sources" aria-label="Search diagrams">
+        <button id="clear" type="button" hidden>Clear</button>
+      </div>
+      <p id="status" class="status"></p>
+      <div id="cats" class="cats"></div>
+      <div id="tag-groups" class="tag-groups"></div>
+    </div>
+  </div>
+  <main id="gallery" class="wrap"></main>
+  <footer class="site-footer wrap">
+    <p>Images stay next to their Turtle, TriG, or PlantUML sources. Identical copies (a test render also stored under <code>doc/img</code>) are one card with both links. Add a diagram by dropping the file in the repo and appending an entry to <code>gallery/catalog.json</code>. <code>test/swissgrid</code> is not in the tree yet; the Swissgrid shots that are already here live under <code>test/graphs-trig</code> and <code>test/nolabel</code>.</p>
+  </footer>
+  <dialog id="lightbox">
+    <div class="lb-bar">
+      <h3 id="lb-title"></h3>
+      <div class="lb-actions">
+        <button id="lb-prev" type="button">Previous</button>
+        <button id="lb-next" type="button">Next</button>
+        <button id="lb-close" type="button">Close</button>
+      </div>
+    </div>
+    <img id="lb-img" alt="">
+    <p id="lb-caption"></p>
+  </dialog>
+  <script src="gallery.js"></script>
+</body>
+</html>

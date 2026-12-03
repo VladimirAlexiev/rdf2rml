@@ -118,9 +118,9 @@ If you use this software, please cite it as shown above.
 Everyone likes screenshots!
 - There are some shots that illustrate each feature in the documentation ([[https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md][rdfpuml.md]] or [[https://github.io/VladimirAlexiev/rdf2rml/doc/rdfpuml.html][rdfpuml.html]]).
 - There are more shots in individual tests in folder [[./test][test]].
-- I'm planning to create a Gallery of all shots in tests
+- The [[https://vladimiralexiev.github.io/rdf2rml/gallery/][rdfpuml gallery]] collects every diagram from ~test~, ~doc/img~, ~ideas~, and one external shot, with source and feature tags and a search box.
 
-But until I do it, here are a couple of shots.
+A few of those shots:
 
 **** Shot: Company and Person Info
 Information about Sirma Group and Atanas Kiryakov from Refinitiv PermID:
