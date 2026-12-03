@@ -617,9 +617,13 @@ I include two simple files to invoke the script: `bin/rdfpuml.bat` (CMD batch) a
 - [PlantUML](http://plantuml.com/download), see in particular [plantuml class diagrams](http://plantuml.com/class-diagram).
 - Perl. Tested with version 5.22 on Windows (cygwin and Strawberry).
 - Perl modules:
-  - `RDF::Trine`, `RDF::Query`, `FindBin`. Install them with `cpan`, `cpanm` (works best on Strawberry) or `cpanp`.
-  - `RDF::Prefixes::Curie`. This is my own module located in `../lib`, and **rdfpuml** needs `FindBin` to locate it.
+  - `Getopt::Long` and `FindBin` are in core
+  - `RDF::Trine`, `RDF::Query`. Install them with `cpan`, `cpanm` (works best on Strawberry) or `cpanp`.
+  - `RDF::Prefixes::Curie`. This is my own module located in `../lib`, and **rdfpuml** and loaded via `FindBin`.
 
+```
+cpanm Getopt::Long FindBin cpanm RDF::Trine RDF::Query
+```
 
 
 ## Installation
