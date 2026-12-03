@@ -25,5 +25,5 @@ rdf:Property    puml:stereotype "(P,orange)".
 owl:Restriction puml:stereotype "(R,red)".
 ex:jahoda       puml:stereotype "(I,lightgreen)". # Instance
 rdfs:subClassOf puml:arrow puml:tri-up.
-rdfs:domain     puml:arrow puml:up.
-rdfs:range      puml:arrow puml:up.
+rdfs:domain     puml:arrow puml:down.
+rdfs:range      puml:arrow puml:down.

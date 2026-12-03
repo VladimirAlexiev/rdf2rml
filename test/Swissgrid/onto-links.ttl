@@ -1,0 +1,116 @@
+
+# Styling options: color ontology nodes by type (stereotype colors, but stereotype labels hidden), arrows by relation kind, all going upward, and nolabel
+[] puml:options """
+left to right direction
+hide empty members
+hide circle
+hide stereotype
+skinparam roundcorner 8
+skinparam class {
+  BackgroundColor<<Ontology>>    #F3F4F6
+  BorderColor<<Ontology>>        #6B7280
+  BackgroundColor<<Meta>>        #DBEAFE
+  BorderColor<<Meta>>            #1D4ED8
+  BackgroundColor<<MetaProfile>> #EDE9FE
+  BorderColor<<MetaProfile>>     #6D28D9
+  BackgroundColor<<Otl>>         #DCFCE7
+  BorderColor<<Otl>>             #15803D
+  BackgroundColor<<OtlProfile>>  #FEF3C7
+  BorderColor<<OtlProfile>>      #B45309
+}
+legend bottom
+  |= Ontology type |= Relation |
+  |<#F3F4F6> owl:Ontology     | <color:#C62828><b>onto:extends</b></color> |
+  |<#DBEAFE> onto:Meta        | <color:#1D4ED8><b>onto:usesMeta</b></color> |
+  |<#EDE9FE> onto:MetaProfile | <color:#4ADE80><b>onto:references</b></color> |
+  |<#DCFCE7> onto:Otl         |  |
+  |<#FEF3C7> onto:OtlProfile  |  |
+endlegend
+""" .
+
+owl:Ontology     puml:stereotype "Ontology" .
+onto:Meta        puml:stereotype "Meta" .
+onto:MetaProfile puml:stereotype "MetaProfile" .
+onto:Otl         puml:stereotype "Otl" .
+onto:OtlProfile  puml:stereotype "OtlProfile" .
+
+onto:extends    puml:arrow puml:up-bold-nolabel-C62828 .
+onto:usesMeta   puml:arrow puml:up-bold-nolabel-1D4ED8 .
+onto:references puml:arrow puml:up-bold-nolabel-4ADE80 .
+
+# External vocabulary referenced by meta/1.0
+qudt-unit:unit a owl:Ontology .
+
+# M3 / Ontology vocabulary
+<onto/1.0> a owl:Ontology .
+
+# M2: Meta ontologies
+<meta/1.0> a onto:Meta ;
+  onto:usesMeta <onto/1.0> ;
+  onto:references qudt-unit:unit .
+
+<asset/meta/1.0> a onto:Meta ;
+  onto:usesMeta <onto/1.0> ;
+  onto:extends <meta/1.0> .
+
+<sys/1.0> a onto:Meta ;
+  onto:usesMeta <onto/1.0> ;
+  onto:extends <meta/1.0> .
+
+# M2: Meta profiles
+<asset/sappm/meta/1.0> a onto:MetaProfile ;
+  onto:usesMeta <onto/1.0> ;
+  onto:extends <asset/meta/1.0>, <sys/1.0> .
+
+<asset/bim/meta/1.0> a onto:MetaProfile ;
+  onto:usesMeta <onto/1.0> ;
+  onto:extends <asset/meta/1.0>, <sys/1.0> .
+
+# M1: OTL ontologies
+<asset/1.0> a onto:Otl ;
+  onto:usesMeta <asset/meta/1.0> .
+
+<instandhaltung/1.0> a onto:Otl ;
+  onto:usesMeta <meta/1.0> ;
+  onto:references <asset/1.0> .
+
+# M1: OTL profiles
+<asset/inventar/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0> ;
+  onto:extends <asset/1.0> .
+
+<asset/bim/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/bim/meta/1.0> ;
+  onto:extends <asset/1.0> .
+
+<asset/sappm/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/sappm/meta/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/engineeringbase/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/plscadd/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/gis/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/salesforcegrid/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/dms/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/cmdb/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .
+
+<asset/sharepoint/profile/1.0> a onto:OtlProfile ;
+  onto:usesMeta <asset/meta/1.0>, <sys/1.0> ;
+  onto:extends <asset/inventar/profile/1.0> .

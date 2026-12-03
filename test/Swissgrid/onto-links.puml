@@ -1,0 +1,127 @@
+@startuml
+
+left to right direction
+hide empty members
+hide circle
+hide stereotype
+skinparam roundcorner 8
+skinparam class {
+  BackgroundColor<<Ontology>>    #F3F4F6
+  BorderColor<<Ontology>>        #6B7280
+  BackgroundColor<<Meta>>        #DBEAFE
+  BorderColor<<Meta>>            #1D4ED8
+  BackgroundColor<<MetaProfile>> #EDE9FE
+  BorderColor<<MetaProfile>>     #6D28D9
+  BackgroundColor<<Otl>>         #DCFCE7
+  BorderColor<<Otl>>             #15803D
+  BackgroundColor<<OtlProfile>>  #FEF3C7
+  BorderColor<<OtlProfile>>      #B45309
+}
+legend bottom
+  |= Ontology type |= Relation |
+  |<#F3F4F6> owl:Ontology     | <color:#C62828><b>onto:extends</b></color> |
+  |<#DBEAFE> onto:Meta        | <color:#1D4ED8><b>onto:usesMeta</b></color> |
+  |<#EDE9FE> onto:MetaProfile | <color:#4ADE80><b>onto:references</b></color> |
+  |<#DCFCE7> onto:Otl         |  |
+  |<#FEF3C7> onto:OtlProfile  |  |
+endlegend
+class qudt_unit_unit as "qudt-unit:unit"
+class qudt_unit_unit <<Ontology>>
+class onto_1_0 as "onto:1.0"
+class onto_1_0 <<Ontology>>
+class meta_1_0 as "meta:1.0"
+class meta_1_0 <<Meta>>
+class asset_meta_1_0 as "asset-meta:1.0"
+class asset_meta_1_0 <<Meta>>
+class sys_1_0 as "sys:1.0"
+class sys_1_0 <<Meta>>
+class sappm_meta_1_0 as "sappm-meta:1.0"
+class sappm_meta_1_0 <<MetaProfile>>
+class bim_meta_1_0 as "bim-meta:1.0"
+class bim_meta_1_0 <<MetaProfile>>
+class asset_1_0 as "asset:1.0"
+class asset_1_0 <<Otl>>
+class ih_1_0 as "ih:1.0"
+class ih_1_0 <<Otl>>
+class inventar_profile_1_0 as "inventar-profile:1.0"
+class inventar_profile_1_0 <<OtlProfile>>
+class bim_profile_1_0 as "bim-profile:1.0"
+class bim_profile_1_0 <<OtlProfile>>
+class sappm_profile_1_0 as "sappm-profile:1.0"
+class sappm_profile_1_0 <<OtlProfile>>
+class engineeringbase_profile_1_0 as "engineeringbase-profile:1.0"
+class engineeringbase_profile_1_0 <<OtlProfile>>
+class plscadd_profile_1_0 as "plscadd-profile:1.0"
+class plscadd_profile_1_0 <<OtlProfile>>
+class gis_profile_1_0 as "gis-profile:1.0"
+class gis_profile_1_0 <<OtlProfile>>
+class sales_profile_1_0 as "sales-profile:1.0"
+class sales_profile_1_0 <<OtlProfile>>
+class dms_profile_1_0 as "dms-profile:1.0"
+class dms_profile_1_0 <<OtlProfile>>
+class cmdb_profile_1_0 as "cmdb-profile:1.0"
+class cmdb_profile_1_0 <<OtlProfile>>
+class sharepoint_profile_1_0 as "sharepoint-profile:1.0"
+class sharepoint_profile_1_0 <<OtlProfile>>
+qudt_unit_unit : {field} a owl:Ontology
+onto_1_0 : {field} a owl:Ontology
+meta_1_0 : {field} a onto:Meta
+meta_1_0 -up[bold,#1D4ED8]-> onto_1_0
+meta_1_0 -up[bold,#4ADE80]-> qudt_unit_unit
+asset_meta_1_0 : {field} a onto:Meta
+asset_meta_1_0 -up[bold,#C62828]-> meta_1_0
+asset_meta_1_0 -up[bold,#1D4ED8]-> onto_1_0
+sys_1_0 : {field} a onto:Meta
+sys_1_0 -up[bold,#C62828]-> meta_1_0
+sys_1_0 -up[bold,#1D4ED8]-> onto_1_0
+sappm_meta_1_0 : {field} a onto:MetaProfile
+sappm_meta_1_0 -up[bold,#C62828]-> asset_meta_1_0
+sappm_meta_1_0 -up[bold,#C62828]-> sys_1_0
+sappm_meta_1_0 -up[bold,#1D4ED8]-> onto_1_0
+bim_meta_1_0 : {field} a onto:MetaProfile
+bim_meta_1_0 -up[bold,#C62828]-> asset_meta_1_0
+bim_meta_1_0 -up[bold,#C62828]-> sys_1_0
+bim_meta_1_0 -up[bold,#1D4ED8]-> onto_1_0
+asset_1_0 : {field} a onto:Otl
+asset_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+ih_1_0 : {field} a onto:Otl
+ih_1_0 -up[bold,#1D4ED8]-> meta_1_0
+ih_1_0 -up[bold,#4ADE80]-> asset_1_0
+inventar_profile_1_0 : {field} a onto:OtlProfile
+inventar_profile_1_0 -up[bold,#C62828]-> asset_1_0
+inventar_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+bim_profile_1_0 : {field} a onto:OtlProfile
+bim_profile_1_0 -up[bold,#C62828]-> asset_1_0
+bim_profile_1_0 -up[bold,#1D4ED8]-> bim_meta_1_0
+sappm_profile_1_0 : {field} a onto:OtlProfile
+sappm_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+sappm_profile_1_0 -up[bold,#1D4ED8]-> sappm_meta_1_0
+engineeringbase_profile_1_0 : {field} a onto:OtlProfile
+engineeringbase_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+engineeringbase_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+engineeringbase_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+plscadd_profile_1_0 : {field} a onto:OtlProfile
+plscadd_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+plscadd_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+plscadd_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+gis_profile_1_0 : {field} a onto:OtlProfile
+gis_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+gis_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+gis_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+sales_profile_1_0 : {field} a onto:OtlProfile
+sales_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+sales_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+sales_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+dms_profile_1_0 : {field} a onto:OtlProfile
+dms_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+dms_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+dms_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+cmdb_profile_1_0 : {field} a onto:OtlProfile
+cmdb_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+cmdb_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+cmdb_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+sharepoint_profile_1_0 : {field} a onto:OtlProfile
+sharepoint_profile_1_0 -up[bold,#C62828]-> inventar_profile_1_0
+sharepoint_profile_1_0 -up[bold,#1D4ED8]-> asset_meta_1_0
+sharepoint_profile_1_0 -up[bold,#1D4ED8]-> sys_1_0
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+
+hide empty members
+hide circle
+skinparam roundcorner 6
+class _inst_Antrieb_2_ as "<inst/Antrieb/2>"
+class asset_Antrieb as "asset:Antrieb"
+_inst_Antrieb_2_ -down-> asset_Antrieb : rdf:type
+class _inst_Leistungsschalter_1_ as "<inst/Leistungsschalter/1>"
+_inst_Antrieb_2_ -down-> _inst_Leistungsschalter_1_ : asset:einbauort
+_inst_Antrieb_2_ : {field} asset:antriebsart enum:antriebsart/Druckluft
+_inst_Antrieb_2_ : {field} asset:baujahr "2010"^^xsd:gYear
+_inst_Antrieb_2_ : {field} asset:hersteller "Siemens"
+class asset_Leistungsschalter as "asset:Leistungsschalter"
+_inst_Leistungsschalter_1_ -down-> asset_Leistungsschalter : rdf:type
+class asset_propShape_Antrieb_baujahr as "asset:propShape/Antrieb/baujahr"
+asset_Antrieb -down-> asset_propShape_Antrieb_baujahr : sh:property
+class asset_propShape_Antrieb_antriebsart as "asset:propShape/Antrieb/antriebsart"
+asset_Antrieb -down-> asset_propShape_Antrieb_antriebsart : sh:property
+asset_propShape_Antrieb_baujahr : {field} sh:datatype xsd:gYear
+asset_propShape_Antrieb_baujahr : {field} sh:maxCount 1
+asset_propShape_Antrieb_baujahr : {field} sh:minCount 1
+asset_propShape_Antrieb_baujahr : {field} sh:path asset:baujahr
+asset_propShape_Antrieb_baujahr : {field} sh:pattern "^\d{4}$"
+asset_propShape_Antrieb_baujahr : {field} sys:praeferenz enum:systemPraeferenz/primaer
+asset_propShape_Antrieb_antriebsart : {field} sh:maxCount 1
+asset_propShape_Antrieb_antriebsart : {field} sh:minCount 1
+asset_propShape_Antrieb_antriebsart : {field} sh:node\n  <nodeShape/antriebsart/inScheme>,\n  <nodeShape/antriebsart/inScheme>
+asset_propShape_Antrieb_antriebsart : {field} sh:path\n  asset:antriebsart,\n  asset:antriebsart
+asset_propShape_Antrieb_antriebsart : {field} sys:praeferenz\n  enum:systemPraeferenz/initial,\n  enum:systemPraeferenz/primaer
+class asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb as "asset:sappm/implementation/hatZulaessigesUnterelement/Leistungsschalter/Antrieb"
+asset_Leistungsschalter -down-> asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb : sh:property
+class asset_sappm_implementation_hatZulaessigesUnterelement_class_Antrieb as "asset:sappm/implementation/hatZulaessigesUnterelement/class/Antrieb"
+asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb -down-> asset_sappm_implementation_hatZulaessigesUnterelement_class_Antrieb : sh:qualifiedValueShape
+class __baaaf8525ef1711f19aded6e73d55257a as " "
+asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb -down-> __baaaf8525ef1711f19aded6e73d55257a : sh:path
+asset_sappm_implementation_hatZulaessigesUnterelement_class_Antrieb -down-> asset_Antrieb : sh:class
+__baaaf8525ef1711f19aded6e73d55257a : {field} sh:inversePath asset:einbauort
+@enduml

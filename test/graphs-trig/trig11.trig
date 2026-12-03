@@ -1,0 +1,10 @@
+@prefix schema: <http://schema.org/> .
+
+# Trig 1.1: triples outside any graph are the default graph.
+# `graph` is the keyword RDF::Trine rejects.
+schema:Alice a schema:Person ;
+  schema:name "Alice" .
+
+graph schema:HR {
+  schema:Alice schema:jobTitle "Engineer" .
+}

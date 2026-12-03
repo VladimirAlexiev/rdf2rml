@@ -1,0 +1,57 @@
+{
+  [] puml:options """
+hide empty members
+hide circle
+skinparam roundcorner 6
+""" .
+}
+
+<instances> {
+  <inst/Antrieb/2> a asset:Antrieb ;
+    asset:antriebsart <enum/antriebsart/Druckluft> ;
+    asset:baujahr "2010"^^xsd:gYear ;
+    asset:hersteller "Siemens" ;
+    asset:einbauort <inst/Leistungsschalter/1> .
+  <inst/Leistungsschalter/1> a asset:Leistungsschalter .
+}
+
+<asset/sappm/profile/1.0/graph> {
+  asset:Antrieb sh:property <asset/propShape/Antrieb/baujahr>, <asset/propShape/Antrieb/antriebsart> .
+  <asset/propShape/Antrieb/baujahr> sh:path asset:baujahr ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:gYear ;
+    sh:pattern "^\\d{4}$" ;
+    sys:praeferenz <enum/systemPraeferenz/primaer> .
+  <asset/propShape/Antrieb/antriebsart> sh:path asset:antriebsart ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node <nodeShape/antriebsart/inScheme> ;
+    sys:praeferenz <enum/systemPraeferenz/primaer> .
+}
+
+<asset/bim/profile/1.0/graph> {
+  asset:Antrieb sh:property <asset/propShape/Antrieb/antriebsart> .
+  <asset/propShape/Antrieb/antriebsart> sh:path asset:antriebsart ;
+    sh:node <nodeShape/antriebsart/inScheme> ;
+    sys:praeferenz <enum/systemPraeferenz/initial> .
+}
+
+<asset/sappm/implementation/1.0/graph> {
+  asset:Leistungsschalter sh:property <asset/sappm/implementation/hatZulaessigesUnterelement/Leistungsschalter/Antrieb> .
+  <asset/sappm/implementation/hatZulaessigesUnterelement/Leistungsschalter/Antrieb>
+    sh:path [ sh:inversePath asset:einbauort ] ;
+    sh:qualifiedValueShape <asset/sappm/implementation/hatZulaessigesUnterelement/class/Antrieb> .
+  <asset/sappm/implementation/hatZulaessigesUnterelement/class/Antrieb> sh:class asset:Antrieb .
+}
+
+{
+  asset:baujahr a puml:Inline .
+  asset:antriebsart a puml:Inline .
+  asset:einbauort a puml:Inline .
+  xsd:gYear a puml:Inline .
+  <enum/antriebsart/Druckluft> a puml:Inline .
+  <enum/systemPraeferenz/primaer> a puml:Inline .
+  <enum/systemPraeferenz/initial> a puml:Inline .
+  <nodeShape/antriebsart/inScheme> a puml:Inline .
+}

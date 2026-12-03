@@ -118,34 +118,9 @@ If you use this software, please cite it as shown above.
 Everyone likes screenshots!
 - There are some shots that illustrate each feature in the documentation ([[https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md][rdfpuml.md]] or [[https://github.io/VladimirAlexiev/rdf2rml/doc/rdfpuml.html][rdfpuml.html]]).
 - There are more shots in individual tests in folder [[./test][test]].
-- I'm planning to create a Gallery of all shots in tests
+- The [[https://vladimiralexiev.github.io/rdf2rml/gallery/][rdfpuml gallery]] collects every diagram from ~test~, ~doc/img~, ~ideas~, and one external shot, with source and feature tags and a search box.
 
-But until I do it, here are a couple of shots.
-
-**** Shot: Company and Person Info
-Information about Sirma Group and Atanas Kiryakov from Refinitiv PermID:
-
-[[./test/permid/sample-SirmaGroup-AtanasKiryakov.png]]
-
-**** Shot: Complex Class Expressions
-Intersections and restrictions, represented using blank nodes and ~rdf:List~:
-
-[[./test/complex-types/example2.png]]
-
-**** Shot: CIDOC CRM and Reification
-The tool can depict reification using ~rdf:Statement~ and various other constructs, in this case ~crm:E17_Type_Assignment~:
-
-[[./doc/img/CONA-types-reification.png]]
-
-**** Shot: Arrow Styles
-
-[[./doc/img/arrowStyles.png]]
-
-**** Shot: Unicode and Links
-Unicode (actual) and semantic URL links for each node and property (idea).
-"Zmrzlina" is Czech for "icecream" and may have the highest concentration of consonants in the world:
-
-[[./test/unicode/svg-links.png]]
+[[./doc/img/rdfpuml-gallery.png]]
 
 *** rdf2sparql shots
 

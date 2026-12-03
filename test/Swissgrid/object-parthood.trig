@@ -1,0 +1,38 @@
+{
+  [] puml:options """
+hide empty members
+hide circle
+skinparam roundcorner 6
+""" .
+}
+
+<asset/sappm/profile/1.0/graph> {
+  asset:Leistungsschalter sh:property <asset/sappm/hatZulaessigesUnterelement/Leistungsschalter/LeistungsschalterGasisoliert> .
+  <asset/sappm/hatZulaessigesUnterelement/Leistungsschalter/LeistungsschalterGasisoliert>
+    a sappm-meta:HatZulaessigesUnterelement, sh:PropertyShape ;
+    sh:class asset:LeistungsschalterGasisoliert ;
+    sh:minCount 0 ;
+    sh:maxCount 3 ;
+    sh:path asset:hatUnterelement ;
+    sh:deactivated true .
+}
+
+<asset/sappm/implementation/1.0/graph> {
+  asset:Leistungsschalter sh:targetClass asset:Leistungsschalter ;
+    sh:property <asset/sappm/implementation/hatZulaessigesUnterelement/Leistungsschalter/LeistungsschalterGasisoliert> .
+  <asset/sappm/implementation/hatZulaessigesUnterelement/Leistungsschalter/LeistungsschalterGasisoliert>
+    a sh:PropertyShape ;
+    sh:path [ sh:inversePath asset:einbauort ] ;
+    sh:qualifiedValueShape <asset/sappm/implementation/hatZulaessigesUnterelement/class/LeistungsschalterGasisoliert> ;
+    sh:qualifiedMinCount 0 ;
+    sh:qualifiedMaxCount 3 .
+  <asset/sappm/implementation/hatZulaessigesUnterelement/class/LeistungsschalterGasisoliert>
+    a sh:NodeShape ;
+    sh:class asset:LeistungsschalterGasisoliert .
+}
+
+{
+  asset:LeistungsschalterGasisoliert a puml:Inline .
+  asset:hatUnterelement a puml:Inline .
+  asset:einbauort a puml:Inline .
+}

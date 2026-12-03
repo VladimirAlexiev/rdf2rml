@@ -1,0 +1,15 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class schema_Alice as "schema:Alice"
+schema_Alice : {field} a schema:Person
+schema_Alice : {field} <color:red>schema:jobTitle "Engineer"</color>
+schema_Alice : {field} schema:name "Alice"
+
+legend bottom
+**Graph color**
+ <color:red>schema:HR</color>
+ (default graph)
+endlegend
+@enduml

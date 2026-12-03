@@ -1,0 +1,39 @@
+{
+  [] puml:options """
+hide empty members
+hide circle
+skinparam roundcorner 6
+""" .
+}
+
+<meta/1.0/graph> {
+  meta:ObjektDefinition a rdfs:Class, owl:Class, sh:NodeShape ;
+    rdfs:subClassOf meta:CommonDefinition, rdfs:Class, owl:Class ;
+    sh:property <propShape/ObjektAttributRelation-or-sappm-meta:HatZulaessigesUnterelement> .
+  <propShape/ObjektAttributRelation-or-sappm-meta:HatZulaessigesUnterelement>
+    sh:path sh:property ;
+    sh:or ( [ sh:class meta:ObjektAttributRelation ]
+            [ sh:class sappm-meta:HatZulaessigesUnterelement ] ) .
+}
+
+<asset/meta/1.0/graph> {
+  asset-meta:ObjektDefinition a rdfs:Class, owl:Class, sh:NodeShape ;
+    rdfs:subClassOf meta:ObjektDefinition ;
+    sh:property <propShape/objektSubClassOf> .
+  <propShape/objektSubClassOf>
+    sh:path rdfs:subClassOf ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( asset:Asset asset:AssetContainer ) .
+}
+
+{
+  meta:CommonDefinition a puml:Inline .
+  rdfs:Class a puml:Inline .
+  owl:Class a puml:Inline .
+  meta:ObjektAttributRelation a puml:Inline .
+  sappm-meta:HatZulaessigesUnterelement a puml:Inline .
+  asset:Asset a puml:Inline .
+  asset:AssetContainer a puml:Inline .
+  rdf:nil a puml:Inline .
+}

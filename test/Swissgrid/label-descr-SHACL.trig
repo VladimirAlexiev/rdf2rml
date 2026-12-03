@@ -1,0 +1,24 @@
+{
+  [] puml:options """
+hide empty members
+hide circle
+skinparam roundcorner 6
+""" .
+}
+
+<meta/1.0/graph> {
+  meta:CommonDefinition sh:property <propShape/nameDE>, <propShape/name> .
+  <propShape/nameDE>
+    sh:path rdfs:label ;
+    sh:qualifiedValueShape [ sh:languageIn ("de") ] ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 .
+  <propShape/name>
+    sh:path rdfs:label ;
+    sh:languageIn ("de" "fr" "it" "en") .
+}
+
+{
+  rdfs:label a puml:Inline .
+  rdf:nil a puml:Inline .
+}

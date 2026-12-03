@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI, Helvetica, Arial, sans-serif"
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 11
+
+rectangle "meta/1.0\n(Meta)" as META #DBEAFE;line:1D4ED8
+rectangle "asset/meta/1.0\n(Meta)" as AM #DBEAFE;line:1D4ED8
+rectangle "sys/1.0\n(Meta)" as SYS #DBEAFE;line:1D4ED8
+rectangle "asset/sappm/meta/1.0\n(MetaProfile)" as SM #EDE9FE;line:6D28D9
+rectangle "asset/bim/meta/1.0\n(MetaProfile)" as BM #EDE9FE;line:6D28D9
+rectangle "asset/1.0\n(Otl)" as OTL #DCFCE7;line:15803D
+rectangle "instandhaltung/1.0\n(Otl)" as IH #DCFCE7;line:15803D
+rectangle "asset/inventar/profile/1.0\n(OtlProfile)" as INV #FEF3C7;line:B45309
+rectangle "asset/sappm/profile/1.0\n(OtlProfile)" as SAP #FEF3C7;line:B45309
+rectangle "cmdb, dms, engineeringbase, gis,\nplscadd, salesforcegrid, sharepoint\n(OtlProfile)" as SYSP #FEF3C7;line:B45309
+rectangle "asset/bim/profile/1.0\n(OtlProfile)" as BIM #FEF3C7;line:B45309
+rectangle "asset/sappm/implementation/1.0\n(derived, not an ontology)" as IMPL #F3F4F6;line:6B7280;line.dashed
+
+AM -[#C62828,bold]up-> META
+SYS -[#C62828,bold]up-> META
+SM -[#C62828,bold]up-> AM
+SM -[#C62828,bold]up-> SYS
+BM -[#C62828,bold]up-> AM
+BM -[#C62828,bold]up-> SYS
+INV -[#C62828,bold]up-> OTL
+SAP -[#C62828,bold]up-> INV
+SYSP -[#C62828,bold]up-> INV
+BIM -[#C62828,bold]up-> OTL
+
+OTL -[#1D4ED8,bold]up-> AM
+IH -[#1D4ED8,bold]up-> META
+INV -[#1D4ED8,bold]up-> AM
+SAP -[#1D4ED8,bold]up-> SM
+SYSP -[#1D4ED8,bold]up-> AM
+SYSP -[#1D4ED8,bold]up-> SYS
+BIM -[#1D4ED8,bold]up-> BM
+
+IH -[#4ADE80,bold]right-> OTL
+IMPL .[#6B7280]up.> SAP : written by\ninference from
+
+legend bottom
+  |= Ontology type |= Relation |
+  |<#DBEAFE> onto:Meta        | <color:#C62828><b>onto:extends</b></color> |
+  |<#EDE9FE> onto:MetaProfile | <color:#1D4ED8><b>onto:usesMeta</b></color> |
+  |<#DCFCE7> onto:Otl         | <color:#4ADE80><b>onto:references</b></color> |
+  |<#FEF3C7> onto:OtlProfile  | <color:#6B7280>dotted: derived by inference</color> |
+endlegend
+@enduml

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rdfpuml gallery</title>
+  <meta name="description" content="Every rdfpuml diagram in this repository: Turtle and TriG tests, figures cited in the docs, and PlantUML ideas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">RDF by example</p>
+      <h1>rdfpuml gallery</h1>
+      <p class="lede">Every diagram in this repository: Turtle and TriG tests, figures cited in the docs, PlantUML ideas.</p>
+      <div class="header-links">
+        <a href="https://github.com/VladimirAlexiev/rdf2rml" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/VladimirAlexiev/rdf2rml/tree/master/gallery" target="_blank" rel="noopener">gallery source</a>
+        <a href="https://vladimiralexiev.github.io/rdf2rml/doc/rdfpuml.html" target="_blank" rel="noopener">rdfpuml docs</a>
+        <span class="feedback">Feedback: <a href="https://github.com/VladimirAlexiev/rdf2rml/issues/56" target="_blank" rel="noopener">Issue 56</a></span>
+        <details class="more">
+          <summary>more...</summary>
+          <div class="more-body">
+            <p>Images stay next to their Turtle, TriG, or PlantUML sources. An identical copy under <code>doc/img</code> is the same card, with both links. Add a diagram by appending an entry to <code>gallery/catalog.yaml</code>. Hover a label to read what it means. A label can imply others; selecting <code>mapping</code> also matches <code>Sparql-Anything</code>.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="search-row">
+        <input id="q" type="search" placeholder="Search" aria-label="Search diagrams">
+        <p id="status" class="status"><button id="show-all" type="button">All</button>: <span id="n-all"></span> diagrams, selected: <span id="n-sel"></span></p>
+      </div>
+      <div id="tag-groups" class="tag-groups"></div>
+    </div>
+  </div>
+  <main id="gallery" class="wrap"></main>
+  <dialog id="lightbox">
+    <div class="lb-bar">
+      <h3 id="lb-title"></h3>
+      <div class="lb-actions">
+        <button id="lb-prev" type="button">Previous</button>
+        <button id="lb-next" type="button">Next</button>
+        <button id="lb-close" type="button">Close</button>
+      </div>
+    </div>
+    <img id="lb-img" alt="">
+    <div id="lb-body" class="card-body"></div>
+  </dialog>
+  <script src="js-yaml.min.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

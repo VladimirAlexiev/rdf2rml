@@ -1,0 +1,69 @@
+@startuml
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI, Helvetica, Arial, sans-serif"
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 11
+skinparam ArrowColor #4B5563
+skinparam rectangle {
+  BorderColor #6B7280
+}
+
+rectangle "**M0: instances**" as M0 #FFF7ED {
+  rectangle "inst/Antrieb/2" as I2 #FED7AA
+  rectangle "inst/Leistungsschalter/1" as I1 #FED7AA
+  rectangle "enum/isolationsmedium/SF6_Gas" as V #FED7AA
+}
+
+rectangle "**M1: OTL, plus one profile per system**" as M1 #F0FDF4 {
+  rectangle "asset:Leistungsschalter" as LS #BBF7D0
+  rectangle "hatZulaessigesUnterelement/\nLeistungsschalter/Antrieb" as HZ1 #BBF7D0
+  rectangle "asset:Antrieb" as AN #BBF7D0
+  rectangle "propShape/Leistungsschalter/\nisolationsmedium" as PS #BBF7D0
+  rectangle "asset:isolationsmedium" as IM #BBF7D0
+}
+
+rectangle "**M2: Meta, Asset Meta and Sys, plus the sappm and bim meta-profiles**" as M2 #EFF6FF {
+  rectangle "sappm-meta:\nHatZulaessigesUnterelement" as HZ #BFDBFE
+  rectangle "asset-meta:ObjektDefinition" as OD #BFDBFE
+  rectangle "meta:ObjektAttributRelation" as OAR #BFDBFE
+  rectangle "asset-meta:AttributDefinition" as AD #BFDBFE
+}
+
+rectangle "**M3: RDFS, OWL and SHACL**" as M3 #F5F3FF {
+  rectangle "sh:PropertyShape" as SPS #DDD6FE
+  rectangle "rdfs:Class, owl:Class,\nsh:NodeShape" as RC #DDD6FE
+  rectangle "rdf:Property" as RP #DDD6FE
+}
+
+I2 -right-> I1 : asset:einbauort
+I1 -right-> V : asset:isolationsmedium
+LS -down-> HZ1 : sh:property
+LS -down-> PS : sh:property
+HZ1 -down-> AN : sh:class
+PS -down-> IM : sh:path
+
+I2 .down.> AN : a
+I1 .down.> LS : a
+AN .down.> OD : a
+HZ1 .down.> HZ : a
+LS .down.> OD : a
+PS .down.> OAR : a
+IM .down.> AD : a
+
+HZ -down-> SPS : rdfs:subClassOf
+OAR -down-> SPS : rdfs:subClassOf
+OD -down-> RC : rdfs:subClassOf,\na
+AD -down-> RP : rdfs:subClassOf
+
+M3 -[#6D28D9,bold]up-> M2 : defines the\nconstructs of
+M2 -[#1D4ED8,bold]up-> M1 : validates OTL\nand profiles
+M1 -[#15803D,bold]up-> M0 : validates\ninstances
+
+legend bottom
+  |= Arrow |= Meaning |
+  | dotted | <b>a</b>: instance-of, across levels |
+  | thin solid | ordinary triple (within a level) or <b>rdfs:subClassOf</b> (M2 to M3) |
+  | <color:#15803D><b>thick</b></color> | SHACL validation: each level's classes are the shapes over the level above |
+endlegend
+@enduml

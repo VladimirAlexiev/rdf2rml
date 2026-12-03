@@ -658,6 +658,7 @@ Big thanks to `@rschupp` who helped me fix this issue: https://github.com/rschup
 
 # SEE ALSO
 
+- [rdfpuml gallery](https://vladimiralexiev.github.io/rdf2rml/gallery/): every diagram in this repo, tagged and searchable.
 - **rdf2rml**: a tool to generate R2RML transformations from RDF examples.
 - If you use **rdfpuml** or **rdf2rml**, please cite them as follows. See this presentation for numerous examples.
 - RDF by Example: rdfpuml for True RDF Diagrams, rdf2rml for R2RML Generation

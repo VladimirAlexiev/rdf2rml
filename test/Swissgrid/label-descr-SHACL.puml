@@ -1,0 +1,34 @@
+@startuml
+
+hide empty members
+hide circle
+skinparam roundcorner 6
+class meta_CommonDefinition as "meta:CommonDefinition"
+class _propShape_nameDE_ as "<propShape/nameDE>"
+meta_CommonDefinition -down-> _propShape_nameDE_ : sh:property
+class _propShape_name_ as "<propShape/name>"
+meta_CommonDefinition -down-> _propShape_name_ : sh:property
+class __ba76b32ddef1711f1a8d3b3c804b7a255 as " "
+__ba76b32ddef1711f1a8d3b3c804b7a255 : {field} rdf:first "de"
+__ba76b32ddef1711f1a8d3b3c804b7a255 : {field} rdf:rest rdf:nil
+class __ba76b2be1ef1711f1a8d3a6d5142d3e2d as " "
+__ba76b2be1ef1711f1a8d3a6d5142d3e2d -down-> __ba76b32ddef1711f1a8d3b3c804b7a255 : sh:languageIn
+_propShape_nameDE_ -down-> __ba76b2be1ef1711f1a8d3a6d5142d3e2d : sh:qualifiedValueShape
+_propShape_nameDE_ : {field} sh:path rdfs:label
+_propShape_nameDE_ : {field} sh:qualifiedMaxCount 1
+_propShape_nameDE_ : {field} sh:qualifiedMinCount 1
+class __ba76bafcbef1711f1a8d3efc8b5323c8d as " "
+class __ba76bbb31ef1711f1a8d3eed8ac28fb05 as " "
+__ba76bafcbef1711f1a8d3efc8b5323c8d -down-> __ba76bbb31ef1711f1a8d3eed8ac28fb05 : rdf:rest
+__ba76bafcbef1711f1a8d3efc8b5323c8d : {field} rdf:first "de"
+class __ba76bbe7bef1711f1a8d3d6f56551ae99 as " "
+__ba76bbb31ef1711f1a8d3eed8ac28fb05 -down-> __ba76bbe7bef1711f1a8d3d6f56551ae99 : rdf:rest
+__ba76bbb31ef1711f1a8d3eed8ac28fb05 : {field} rdf:first "fr"
+class __ba76bc141ef1711f1a8d3846cf39da0fd as " "
+__ba76bbe7bef1711f1a8d3d6f56551ae99 -down-> __ba76bc141ef1711f1a8d3846cf39da0fd : rdf:rest
+__ba76bbe7bef1711f1a8d3d6f56551ae99 : {field} rdf:first "it"
+__ba76bc141ef1711f1a8d3846cf39da0fd : {field} rdf:first "en"
+__ba76bc141ef1711f1a8d3846cf39da0fd : {field} rdf:rest rdf:nil
+_propShape_name_ -down-> __ba76bafcbef1711f1a8d3efc8b5323c8d : sh:languageIn
+_propShape_name_ : {field} sh:path rdfs:label
+@enduml

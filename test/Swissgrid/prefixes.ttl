@@ -1,0 +1,56 @@
+@base                            <https://graph.swissgrid.ch/>.
+@prefix bim-profile:             <https://graph.swissgrid.ch/asset/bim/profile/> .
+@prefix bim-meta:                <https://graph.swissgrid.ch/asset/bim/meta/> .
+@prefix cmdb-profile:            <https://graph.swissgrid.ch/asset/cmdb/profile/> .
+@prefix dms-profile:             <https://graph.swissgrid.ch/asset/dms/profile/> .
+@prefix engineeringbase-profile: <https://graph.swissgrid.ch/asset/engineeringbase/profile/> .
+@prefix enum:                    <https://graph.swissgrid.ch/enum/>.
+@prefix gis-profile:             <https://graph.swissgrid.ch/asset/gis/profile/> .
+@prefix ih:                      <https://graph.swissgrid.ch/instandhaltung/> .
+@prefix image:                   <https://aim.swissgrid.ch/images/>.
+@prefix inventar-profile:        <https://graph.swissgrid.ch/asset/inventar/profile/> .
+@prefix meta:                    <https://graph.swissgrid.ch/meta/>.
+@prefix onto:                    <https://graph.swissgrid.ch/onto/>.
+@prefix asset:                   <https://graph.swissgrid.ch/asset/>.
+@prefix asset-meta:              <https://graph.swissgrid.ch/asset/meta/>.
+@prefix plscadd-profile:         <https://graph.swissgrid.ch/asset/plscadd/profile/> .
+@prefix sales-profile:           <https://graph.swissgrid.ch/asset/salesforcegrid/profile/> .
+@prefix sappm-profile:           <https://graph.swissgrid.ch/asset/sappm/profile/> .
+@prefix sappm-meta:              <https://graph.swissgrid.ch/asset/sappm/meta/> .
+@prefix sys:                     <https://graph.swissgrid.ch/sys/> .
+@prefix sharepoint-profile:      <https://graph.swissgrid.ch/asset/sharepoint/profile/> .
+@prefix val:                     <https://graph.swissgrid.ch/validation/> .
+
+@prefix apf:                     <http://jena.apache.org/ARQ/property#> .
+@prefix bibo:                    <http://purl.org/ontology/bibo/> .
+@prefix cur:                     <https://qudt.org/vocab/currency/> .
+@prefix dct:                     <http://purl.org/dc/terms/> .
+@prefix fx:                      <http://sparql.xyz/facade-x/ns/> .
+@prefix geo:                     <http://www.opengis.net/ont/geosparql#> .
+@prefix owl:                     <http://www.w3.org/2002/07/owl#> .
+@prefix mph:                     <http://www.metaphacts.com/ontologies/platform#> .
+@prefix mph-asset:               <http://www.metaphacts.com/ontologies/assets/> .
+@prefix mphsh:                   <http://www.metaphacts.com/shacl/> .
+@prefix prov:                    <http://www.w3.org/ns/prov#> .
+@prefix pso:                     <http://purl.org/spar/pso/> .
+@prefix puml:                    <http://plantuml.com/ontology#> .
+@prefix qudt:                    <http://qudt.org/schema/qudt/> .
+@prefix rdf:                     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdf4j:                   <http://rdf4j.org/schema/rdf4j#> .
+@prefix rdfs:                    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsx:                     <http://rdf4j.org/shacl-extensions#> .
+@prefix schema:                  <http://schema.org/> .
+@prefix sf:                      <http://www.opengis.net/ont/sf#> .
+@prefix sh:                      <http://www.w3.org/ns/shacl#> .
+@prefix skos:                    <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx:                    <http://spdx.org/rdf/terms#> .
+@prefix sysont:                  <http://ns.ontowiki.net/SysOnt/> .
+@prefix unit:                    <http://qudt.org/vocab/unit/> .
+@prefix vann:                    <http://purl.org/vocab/vann/> .
+# Temporary: metaphactory only reads vaem:namespace in the VAEM 1.2 namespace (Kiara, SwissGrid-project/swissgrid-data#734).
+@prefix vaem:                    <http://www.linkedmodel.org/1.2/schema/vaem#> .
+@prefix vs:                      <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix xsd:                     <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz:                     <http://sparql.xyz/facade-x/data/> .
+
+@prefix qudt-unit:               <http://qudt.org/vocab/> .

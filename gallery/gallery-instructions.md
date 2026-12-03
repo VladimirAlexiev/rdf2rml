@@ -1,0 +1,62 @@
+general:
+- DONE convert the json to yaml (I don't like json)
+- DONE reread the folders and regen the yaml. I've added test/Swissgrid and moved AAS to test/external.
+- DONE remove the instruction "that are not generated from RDF, and one external shot. Filter by feature, source, or topic."
+- DONE move the instruction at the bottom, to the top header, hidden behind "more..."
+- DONE add link "gallery source" right after "Repository"
+- DONE On the "full image view", show the same info as on the card, including decsription font, links, labels...
+- DONE remove "The same PNG is stored under doc/img" from picture description because the link says the same
+
+labels:
+- DONE merge the Source and Topics labels to just Topics
+- DONE capitalize all Topics
+- DONE don't use spaces in labels, use dashes
+- DONE show labels always, no need to expand
+- DONE use 33% smaller font and no extra line spacing
+- DONE move the count outside of the label "chip". Leave almost no space between the chip and the count
+- DONE merge the 3 "Getty" labels into one
+- DONE ensure you've extracted all labels, eg "Title as a CIDOC CRM appellation" doesn't have label "CIDOC-CRM"
+- DONE add Sparql-Anything topic and imply "mapping"
+- DONE merge "no-reify" into "reification"
+- DONE add a section to describe the labels: "label, kind, description", and "implies" (list of implied labels)
+- DONE show label description on hover
+- DONE decode Topic abbreviations eg "IOF" -> "Industrial-Ontology-Foundry"
+- DONE remove "repository", too ambiguous
+- DONE selecting a label should clear any previous search criterion
+- DONE entering a search string should clear any previous search criterion
+- DONE replace "2 of 78 diagrams" with "All: 78 diagrams, selected: 2" where "All" is a button to clear any previous search criterion
+- DONE make the search box one word long, and remove the "Clear" button (since "All" does the same)
+
+More:
+- DONE regen Swissgrid PNGs, I've added prefixes
+- DONE increase label font by 15%
+- DONE make "All" a black button (chip), not a link
+- DONE YAML: merge "categories" into "labels" because they have the same structure
+- DONE REMOVE "categories" that duplicate "labels", eg Named graphs, Reification, Inlines, Arrows
+- DONE "hand-crafted", "ideas" and "external" should have "kind: prototype" and use pink color. Display them at the end of "Features:"
+- DONE if something is "ideas", it should not also be "hand-crafted"
+- DONE move "More" right after "Issue 56"
+- DONE prepend the word "Feedback:" before the link "Issue 56"
+- DONE why did you dump the Labels table in the instructions? Remove it!
+- DONE "Electricity" finds 9 but "electricity" and "elec" find nothing. Use case-insensitive prefix search
+- DONE decode "TRR" as "Tracking-Research-Results": a project to track all participants and results (papers, patents etc) of EU FP7
+- DONE links to svg should be to raw (eg https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/ideas/tooltips.svg ) so the SVG functionality can work.
+- DONE all links should open in a new tab
+- DONE keep "More" at the end of the same line
+- DONE there's a bit of visual overlap between the "Features" and "Topics" paragraphs
+- DONE why is "Exhibition with transfer and catalog" in "reification"?
+- DONE a lot of the Swissgrid diagrams have "(...)" so mark them "macro"
+- DONE all figures without ttl/trig should be "hand-crafted" or "ideas". For example, "PermID, simplified model" is "hand-crafted" 
+- DONE maybe more should have "legend"?
+- DONE add Makefiles for "gallery" and "test/swissgrid"
+- DONE simplify the YAML:
+  - DONE remove needless punctuation
+  - DONE remove empty "implies"
+  - DONE render implies with inline syntax, eg: "implies: [Electricity, Industry]"
+- DONE use white background for the cards, not this checkered thing
+- DONE Have you read README.org sec "rdfpuml shots"?
+  - DONE Ensure that each shot is in the Gallery, and its descr is incorporated, eg "Company and Person Info: Information about Sirma Group and Atanas Kiryakov from Refinitiv PermID"
+  - DONE Add a screenshot of the gallery itself (can you take screenshots?)
+  - DONE Then remove the text "A few of those shots: ..." until the end of the section
+  - I will regenerate README.html with emacs, and rename it to index.html
+- I'll commit directly to main, don't bother with PRs and branches
