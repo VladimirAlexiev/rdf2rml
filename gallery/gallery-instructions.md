@@ -58,5 +58,9 @@ More:
   - DONE Ensure that each shot is in the Gallery, and its descr is incorporated, eg "Company and Person Info: Information about Sirma Group and Atanas Kiryakov from Refinitiv PermID"
   - DONE Add a screenshot of the gallery itself (can you take screenshots?)
   - DONE Then remove the text "A few of those shots: ..." until the end of the section
-  - I will regenerate README.html with emacs, and rename it to index.html
-- I'll commit directly to main, don't bother with PRs and branches
+  - DONE I will regenerate README.html with emacs, and rename it to index.html
+- DONE I'll commit directly to main, don't bother with PRs and branches
+- DONE let's use the full screen!
+  - DONE show the cards grid in full-width
+  - DONE fit again 4 cards per row, but each card should be wider
+  - DONE when a card is open, it should display nearly full-width because some diagrams are very detailed and hard to read
