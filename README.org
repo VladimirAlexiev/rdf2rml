@@ -239,7 +239,7 @@ To adopt changes, do something like this.
   #+end_src
 
 * ToDo Tasks
-See [[./CHANGELOG.org][CHANGELOG.org]] for implemented features and fixes.
+See [[./CHANGELOG.md][CHANGELOG.md]] for implemented features and fixes.
 
 Help needed for the following tasks.
 Post bugs and enhancement requests to this repo!

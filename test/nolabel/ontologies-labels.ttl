@@ -1,8 +1,9 @@
 
-# Styling options: color ontology nodes by type, arrows by relation kind, all going upward
+# Styling options: color ontology nodes by type (stereotype colors, but stereotype labels hidden), arrows by relation kind, all going upward
 [] puml:options """
 hide empty members
 hide circle
+hide stereotype
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam roundcorner 8
@@ -21,12 +22,12 @@ skinparam class {
   BorderColor<<OtlProfile>>      #B45309
 }
 legend bottom
-  |= Node type |= Color |= Relation |= Arrow |
-  | owl:Ontology | <#F3F4F6> | onto:extends | <color:#C62828><b>solid red bold (up)</b></color> |
-  | onto:Meta | <#DBEAFE> | onto:usesMeta | <color:#1D4ED8>dashed blue (up)</color> |
-  | onto:MetaProfile | <#EDE9FE> | onto:references | <color:#4ADE80><b>light green (up)</b></color> |
-  | onto:Otl | <#DCFCE7> | | |
-  | onto:OtlProfile | <#FEF3C7> | | |
+  |= Ontology type |= Relation |
+  |<#F3F4F6> owl:Ontology     | <color:#C62828><b>onto:extends</b></color> |
+  |<#DBEAFE> onto:Meta        | <color:#1D4ED8><b>onto:usesMeta</b></color> |
+  |<#EDE9FE> onto:MetaProfile | <color:#4ADE80><b>onto:references</b></color> |
+  |<#DCFCE7> onto:Otl         |  |
+  |<#FEF3C7> onto:OtlProfile  |  |
 endlegend
 """ .
 
@@ -37,7 +38,7 @@ onto:Otl         puml:stereotype "Otl" .
 onto:OtlProfile  puml:stereotype "OtlProfile" .
 
 onto:extends    puml:arrow puml:up-bold-C62828 .
-onto:usesMeta   puml:arrow puml:up-dashed-1D4ED8 .
+onto:usesMeta   puml:arrow puml:up-bold-1D4ED8 .
 onto:references puml:arrow puml:up-bold-4ADE80 .
 
 # External vocabulary referenced by meta/1.0

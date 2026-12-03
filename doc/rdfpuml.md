@@ -418,11 +418,11 @@ You can combine the different parts freely (each is optional) and even write the
 - NOLABEL
 
     `nolabel` omits the arrow label (the property name).
-    For a diagram with a lot of edges, distinguishing relations by color and line style (explained in a legend) instead of labels makes it a lot less cluttered.
+    For a diagram with a lot of edges, distinguishing relations by color (explained in a legend) instead of labels makes it a lot less cluttered.
     See [test/nolabel](../test/nolabel), where three relations are styled per property ([Arrow Per Property](#arrow-per-property)):
 
          onto:extends    puml:arrow puml:up-bold-nolabel-C62828 .
-         onto:usesMeta   puml:arrow puml:up-dashed-nolabel-1D4ED8 .
+         onto:usesMeta   puml:arrow puml:up-bold-nolabel-1D4ED8 .
          onto:references puml:arrow puml:up-bold-nolabel-4ADE80 .
 
     With labels it would look like this:

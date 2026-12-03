@@ -2,6 +2,7 @@
 
 hide empty members
 hide circle
+hide stereotype
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam roundcorner 8
@@ -20,12 +21,12 @@ skinparam class {
   BorderColor<<OtlProfile>>      #B45309
 }
 legend bottom
-  |= Node type |= Color |= Relation |= Arrow |
-  | owl:Ontology | <#F3F4F6> | onto:extends | <color:#C62828><b>solid red bold (up)</b></color> |
-  | onto:Meta | <#DBEAFE> | onto:usesMeta | <color:#1D4ED8>dashed blue (up)</color> |
-  | onto:MetaProfile | <#EDE9FE> | onto:references | <color:#4ADE80><b>light green (up)</b></color> |
-  | onto:Otl | <#DCFCE7> | | |
-  | onto:OtlProfile | <#FEF3C7> | | |
+  |= Ontology type |= Relation |
+  |<#F3F4F6> owl:Ontology     | <color:#C62828><b>onto:extends</b></color> |
+  |<#DBEAFE> onto:Meta        | <color:#1D4ED8><b>onto:usesMeta</b></color> |
+  |<#EDE9FE> onto:MetaProfile | <color:#4ADE80><b>onto:references</b></color> |
+  |<#DCFCE7> onto:Otl         |  |
+  |<#FEF3C7> onto:OtlProfile  |  |
 endlegend
 class qudt_unit_unit as "qudt-unit:unit"
 class qudt_unit_unit <<Ontology>>
@@ -65,65 +66,65 @@ class _asset_cmdb_profile_1_0_ as "<asset/cmdb/profile/1.0>"
 class _asset_cmdb_profile_1_0_ <<OtlProfile>>
 class _asset_sharepoint_profile_1_0_ as "<asset/sharepoint/profile/1.0>"
 class _asset_sharepoint_profile_1_0_ <<OtlProfile>>
-_asset_inventar_profile_1_0_ : {field} a onto:OtlProfile
-_asset_inventar_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_asset_inventar_profile_1_0_ -up[bold,#C62828]-> _asset_1_0_
-_asset_sappm_meta_1_0_ : {field} a onto:MetaProfile
-_asset_sappm_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0
-_asset_sappm_meta_1_0_ -up[bold,#C62828]-> _sys_1_0_
-_asset_sappm_meta_1_0_ -up[bold,#C62828]-> _asset_meta_1_0_
-_asset_salesforcegrid_profile_1_0_ : {field} a onto:OtlProfile
-_asset_salesforcegrid_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_asset_salesforcegrid_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_salesforcegrid_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
 _asset_bim_meta_1_0_ : {field} a onto:MetaProfile
+_asset_bim_meta_1_0_ -up[bold,#1D4ED8]-> onto_1_0
 _asset_bim_meta_1_0_ -up[bold,#C62828]-> _asset_meta_1_0_
 _asset_bim_meta_1_0_ -up[bold,#C62828]-> _sys_1_0_
-_asset_bim_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0
-qudt_unit_unit : {field} a owl:Ontology
-_asset_gis_profile_1_0_ : {field} a onto:OtlProfile
-_asset_gis_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_asset_gis_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
-_asset_gis_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_1_0_ : {field} a onto:Otl
-_asset_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_asset_plscadd_profile_1_0_ : {field} a onto:OtlProfile
-_asset_plscadd_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
-_asset_plscadd_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_plscadd_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_asset_meta_1_0_ : {field} a onto:Meta
-_asset_meta_1_0_ -up[bold,#C62828]-> _meta_1_0_
-_asset_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0
-_sys_1_0_ : {field} a onto:Meta
-_sys_1_0_ -up[bold,#C62828]-> _meta_1_0_
-_sys_1_0_ -up[dashed,#1D4ED8]-> onto_1_0
-_asset_dms_profile_1_0_ : {field} a onto:OtlProfile
-_asset_dms_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_asset_dms_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
-_asset_dms_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+onto_1_0 : {field} a owl:Ontology
 _meta_1_0_ : {field} a onto:Meta
 _meta_1_0_ -up[bold,#4ADE80]-> qudt_unit_unit
-_meta_1_0_ -up[dashed,#1D4ED8]-> onto_1_0
-_asset_sharepoint_profile_1_0_ : {field} a onto:OtlProfile
-_asset_sharepoint_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_sharepoint_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
-_asset_sharepoint_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
+_meta_1_0_ -up[bold,#1D4ED8]-> onto_1_0
+_instandhaltung_1_0_ : {field} a onto:Otl
+_instandhaltung_1_0_ -up[bold,#1D4ED8]-> _meta_1_0_
+_instandhaltung_1_0_ -up[bold,#4ADE80]-> _asset_1_0_
+_asset_sappm_meta_1_0_ : {field} a onto:MetaProfile
+_asset_sappm_meta_1_0_ -up[bold,#1D4ED8]-> onto_1_0
+_asset_sappm_meta_1_0_ -up[bold,#C62828]-> _sys_1_0_
+_asset_sappm_meta_1_0_ -up[bold,#C62828]-> _asset_meta_1_0_
+_asset_bim_profile_1_0_ : {field} a onto:OtlProfile
+_asset_bim_profile_1_0_ -up[bold,#C62828]-> _asset_1_0_
+_asset_bim_profile_1_0_ -up[bold,#1D4ED8]-> _asset_bim_meta_1_0_
+_asset_1_0_ : {field} a onto:Otl
+_asset_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_plscadd_profile_1_0_ : {field} a onto:OtlProfile
+_asset_plscadd_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+_asset_plscadd_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+_asset_plscadd_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_dms_profile_1_0_ : {field} a onto:OtlProfile
+_asset_dms_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+_asset_dms_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+_asset_dms_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_salesforcegrid_profile_1_0_ : {field} a onto:OtlProfile
+_asset_salesforcegrid_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+_asset_salesforcegrid_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+_asset_salesforcegrid_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
 _asset_sappm_profile_1_0_ : {field} a onto:OtlProfile
 _asset_sappm_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_sappm_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_sappm_meta_1_0_
-_asset_cmdb_profile_1_0_ : {field} a onto:OtlProfile
-_asset_cmdb_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
-_asset_cmdb_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_cmdb_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
-_instandhaltung_1_0_ : {field} a onto:Otl
-_instandhaltung_1_0_ -up[bold,#4ADE80]-> _asset_1_0_
-_instandhaltung_1_0_ -up[dashed,#1D4ED8]-> _meta_1_0_
-onto_1_0 : {field} a owl:Ontology
+_asset_sappm_profile_1_0_ -up[bold,#1D4ED8]-> _asset_sappm_meta_1_0_
 _asset_engineeringbase_profile_1_0_ : {field} a onto:OtlProfile
-_asset_engineeringbase_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_meta_1_0_
 _asset_engineeringbase_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
-_asset_engineeringbase_profile_1_0_ -up[dashed,#1D4ED8]-> _sys_1_0_
-_asset_bim_profile_1_0_ : {field} a onto:OtlProfile
-_asset_bim_profile_1_0_ -up[dashed,#1D4ED8]-> _asset_bim_meta_1_0_
-_asset_bim_profile_1_0_ -up[bold,#C62828]-> _asset_1_0_
+_asset_engineeringbase_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_engineeringbase_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+qudt_unit_unit : {field} a owl:Ontology
+_asset_cmdb_profile_1_0_ : {field} a onto:OtlProfile
+_asset_cmdb_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+_asset_cmdb_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+_asset_cmdb_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_sys_1_0_ : {field} a onto:Meta
+_sys_1_0_ -up[bold,#1D4ED8]-> onto_1_0
+_sys_1_0_ -up[bold,#C62828]-> _meta_1_0_
+_asset_sharepoint_profile_1_0_ : {field} a onto:OtlProfile
+_asset_sharepoint_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+_asset_sharepoint_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+_asset_sharepoint_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_inventar_profile_1_0_ : {field} a onto:OtlProfile
+_asset_inventar_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_inventar_profile_1_0_ -up[bold,#C62828]-> _asset_1_0_
+_asset_gis_profile_1_0_ : {field} a onto:OtlProfile
+_asset_gis_profile_1_0_ -up[bold,#1D4ED8]-> _sys_1_0_
+_asset_gis_profile_1_0_ -up[bold,#1D4ED8]-> _asset_meta_1_0_
+_asset_gis_profile_1_0_ -up[bold,#C62828]-> _asset_inventar_profile_1_0_
+_asset_meta_1_0_ : {field} a onto:Meta
+_asset_meta_1_0_ -up[bold,#1D4ED8]-> onto_1_0
+_asset_meta_1_0_ -up[bold,#C62828]-> _meta_1_0_
 @enduml

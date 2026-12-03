@@ -85,7 +85,9 @@ You can express graphs in the model using two ways:
 # GRAPH <constant_graph>
 # GRAPH <graph/organizations/(uuid)>
 # GRAPH <graph/organization_descriptions/(uuid)>
+# GRAPH <PROFILE(profile)/graph>
 ```
+  `(field)` is a column. `MACRO(field)` is a macro call, expanded the same way as in the model body (nested calls too), not a literal string. The column binds and the macro calls are emitted in the DELETE clause as well, because the graph IRI depends on them. See [test/graph-macro](../test/graph-macro) and [#53](https://github.com/VladimirAlexiev/rdf2rml/issues/53).
 - If you need multiple graphs, use a `trig` file with the standard keyword `graph <...> { ... }`.
   This is not supported for UPDATE but only for CONSTRUCT; and `CONSTRUCT graph` currently works only with SparqlAnything.
 

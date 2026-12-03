@@ -1,0 +1,4 @@
+# GRAPH <PROFILE(profile)/graph>
+
+<thing/(id)> a ex:Thing;
+  ex:name '(name)'.

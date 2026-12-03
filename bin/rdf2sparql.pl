@@ -37,21 +37,40 @@ sub addWhere($$) {
   $where[$index] .= $clause;
 }
 
-sub prebind($) {
-  # ontorefine and fx require some prebinds in Where
+sub prebind($;$) {
+  # ontorefine and fx require some prebinds in Where.
+  # $index defaults to 1 (INSERT only). Pass 0 to include the bind in DELETE as well
+  # (constituent variables and macro arguments of a # GRAPH URL).
   my $var = shift;
-  my $index = 1; # prebinds always go in a fixed addWhere slot
+  my $index = @_ ? shift : 1;
   $tool eq "ontorefine" and ontorefine($index,$var);
   $tool eq "fx" and fx($index,$var);
   undef
 }
 
-sub prebind_all($$) {
+sub prebind_all($$;$) {
   # prebind all arguments of n-ary macro
   my $fun = shift;
   my @args = split(/,/,shift);
+  my $index = shift; # undef → prebind's default slot
   shift @args if $fun =~ m{^_}; # macros starting with "_" leave their first arg alone
-  map {prebind($_)} @args
+  map { defined $index ? prebind($_, $index) : prebind($_) } @args
+}
+
+sub expand_calls($$$) {
+  # Expand fun(arg) the same way the model body does, but into the given WHERE slots.
+  # Prebinds are emitted before the calls, so a # GRAPH URL can use the results.
+  # Nested calls expand inside-out: URLIFY(SPLIT(foo)) → (foo_SPLIT_URLIFY).
+  my ($text, $prebindIndex, $funIndex) = @_;
+  prebind($_, $prebindIndex) for ($text =~ m{\((\w+)\)}g);
+  my @calls = $text =~ m{(\w+)\(([\w,]+)\)}g;
+  while (my ($fun, $args) = splice @calls, 0, 2) {
+    prebind_all($fun, $args, $prebindIndex)
+  }
+  while ($text =~ s{(\w+)\((\w+)([,?\w]*)\)}{function($funIndex,$1,$2,$3)}ge) {
+    $text =~ s{\(\((\w+)\)}{($1}g; # reduce double parens from nested calls
+  }
+  $text
 }
 
 sub ontorefine($$) {
@@ -199,7 +218,16 @@ my ($graph) = m{#+ GRAPH <(.*)>};
 $form eq "update" && !$graph and die "Update requires # GRAPH <...>, got $_";
 $form eq "construct" && $tool ne "fx" && $graph and die "$tool $form does not support GRAPH\n";
 my $first_line = $graph ? undef : $_;
-$GRAPH = templated_url ($tool eq "fx" ? 2 : 0, $graph) if $graph;
+if ($graph) {
+  # Same slots as templated_url below. For UPDATE both go in slot 0 so DELETE can
+  # compute the graph; for fx, prebinds stay in slot 1 and calls in slot 2 (as in the body).
+  my $graphIndex = $tool eq "fx" ? 2 : 0;
+  my $preIndex   = $tool eq "fx" ? 1 : 0;
+  # Expand PROFILE(profile) before templated_url, which would otherwise quote PROFILE
+  # as a literal string. https://github.com/VladimirAlexiev/rdf2rml/issues/53
+  $graph = expand_calls($graph, $preIndex, $graphIndex);
+  $GRAPH = templated_url($graphIndex, $graph);
+}
 
 die "--filterColumn and --filter must be used together\n" if $filter xor $filterColumn;
 if ($filterColumn) {

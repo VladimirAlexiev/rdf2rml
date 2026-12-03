@@ -330,11 +330,11 @@ Options:
 - If you need SPARQL UPDATE, the tool supports only a single graph per model, where the graph is specified with a comment on the first line:</p>
 <pre><code># GRAPH &lt;constant_graph&gt;
 # GRAPH &lt;graph/organizations/(uuid)&gt;
-# GRAPH &lt;graph/organization_descriptions/(uuid)&gt;</code></pre>
-<ul>
-<li>If you need multiple graphs, use a <code>trig</code> file with the standard keyword <code>graph &lt;...&gt; { ... }</code>.
-This is not supported for UPDATE but only for CONSTRUCT; and <code>CONSTRUCT graph</code> currently works only with SparqlAnything.</li>
-</ul>
+# GRAPH &lt;graph/organization_descriptions/(uuid)&gt;
+# GRAPH &lt;PROFILE(profile)/graph&gt;</code></pre>
+<p><code>(field)</code> is a column. <code>MACRO(field)</code> is a macro call, expanded the same way as in the model body (nested calls too), not a literal string. The column binds and the macro calls are emitted in the DELETE clause as well, because the graph IRI depends on them. See <a href="../test/graph-macro">test/graph-macro</a> and <a href="https://github.com/VladimirAlexiev/rdf2rml/issues/53">#53</a>.
+- If you need multiple graphs, use a <code>trig</code> file with the standard keyword <code>graph &lt;...&gt; { ... }</code>.
+This is not supported for UPDATE but only for CONSTRUCT; and <code>CONSTRUCT graph</code> currently works only with SparqlAnything.</p>
 <p>With either way, you can use static or dynamic (computed) graph URLs.</p>
 <h2 id="supported-systems">Supported Systems</h2>
 <p>This section describes the RDF transformation systems that <code>rdf2sparql</code> has been tested with</p>
