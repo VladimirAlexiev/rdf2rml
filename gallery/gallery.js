@@ -188,20 +188,65 @@ function buildTagCloud() {
   }
 }
 
+function fitLightbox() {
+  const dlg = $("lightbox");
+  const img = $("lb-img");
+  if (!dlg.open || !img.naturalWidth) return;
+  const bar = dlg.querySelector(".lb-bar");
+  const body = $("lb-body");
+  const style = getComputedStyle(dlg);
+  const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+  const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+  const maxW = Math.max(280, window.innerWidth - 32 - padX);
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const slack = 6;
+
+  function size(limitW) {
+    body.style.maxWidth = Math.max(280, limitW) + "px";
+    const chrome = bar.offsetHeight + body.offsetHeight + padY + slack;
+    const maxH = Math.max(80, window.innerHeight - 32 - chrome);
+    let w = Math.min(limitW, img.naturalWidth);
+    let h = w / ratio;
+    if (h > maxH) {
+      h = maxH;
+      w = h * ratio;
+    }
+    return { w, h };
+  }
+
+  let limit = maxW;
+  let fit = size(limit);
+  for (let i = 0; i < 3; i++) {
+    fit = size(fit.w);
+    if (Math.abs(fit.w - limit) < 1) break;
+    limit = fit.w;
+  }
+  img.style.width = Math.floor(fit.w) + "px";
+  img.style.height = Math.floor(fit.h) + "px";
+  body.style.maxWidth = Math.max(280, Math.floor(fit.w)) + "px";
+}
+
 function fillLightbox(item) {
   if (!item) return;
   $("lb-title").textContent = item.title;
-  $("lb-img").src = imgUrl(item.image);
-  $("lb-img").alt = item.title;
+  const img = $("lb-img");
+  img.style.width = "";
+  img.style.height = "";
+  img.alt = item.title;
+  img.onload = () => fitLightbox();
+  img.src = imgUrl(item.image);
   const body = $("lb-body");
   body.replaceChildren();
+  body.style.maxWidth = "";
   fillDetails(body, item);
+  if (img.complete) fitLightbox();
 }
 
 function openLightbox(index) {
   lbIndex = index;
   fillLightbox(filtered[index]);
   if (!$("lightbox").open) $("lightbox").showModal();
+  fitLightbox();
 }
 
 function step(delta) {
@@ -225,6 +270,7 @@ async function main() {
   $("lb-prev").addEventListener("click", () => step(-1));
   $("lb-next").addEventListener("click", () => step(1));
   $("lb-close").addEventListener("click", () => $("lightbox").close());
+  window.addEventListener("resize", () => fitLightbox());
   document.addEventListener("keydown", (ev) => {
     if (!$("lightbox").open) return;
     if (ev.key === "ArrowLeft") step(-1);

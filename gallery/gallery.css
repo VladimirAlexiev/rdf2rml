@@ -191,10 +191,12 @@ button, input { font: inherit; }
 }
 
 dialog {
-  width: calc(100vw - 2rem);
+  display: flex;
+  flex-direction: column;
+  width: max-content;
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 2rem);
-  overflow: auto;
+  overflow: hidden;
   border: 0;
   border-radius: 18px;
   padding: 0.8rem 1rem 1rem;
@@ -211,8 +213,17 @@ dialog::backdrop { background: rgba(20, 32, 43, 0.72); }
   padding: 0.35rem 0.7rem;
   cursor: pointer;
 }
-#lb-img { width: 100%; max-height: calc(100vh - 8rem); object-fit: contain; background: white; }
-#lb-body { padding: 0.7rem 0.15rem 0.2rem; }
+#lb-img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+  background: white;
+}
+#lb-body { flex: none; padding: 0.7rem 0.15rem 0.2rem; max-width: calc(100vw - 4rem); }
 
 @media (max-width: 1100px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
