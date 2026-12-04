@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-04 rdfpuml: RDF::Trine replaced by Attean
+
+- Fix https://github.com/VladimirAlexiev/rdf2rml/issues/36
+- Parse with Attean. `.ttl` is Turtle, `.trig` is Trig 1.1 (`graph <iri> { ... }` and a bare default graph)
+- Store quads in `AtteanX::Store::DBI->temporary_store()` (SQLite `:memory:`).
+  - The reification query runs one pattern at a time on an in-memory copy, because Attean 0.041 does not finish the old 11-arm UNION
+- Add `test/graphs-trig/trig11.trig`
+- See https://github.com/VladimirAlexiev/rdf2rml/tree/master/attean for a benchmark comparing several variants
+
+## 2026-12-04 rdfpuml: `prefixes.ttl` is optional; logo
+- `@prefix` and `@base` in the data file are used for parsing and for URL shortening. `prefixes.ttl` is optional and is the shared block for a directory. Inline `rdf:type` lists are sorted by CURIE
+- added logo ([rdfpuml.png](rdfpuml.png), [rdfpuml-large.png](rdfpuml-large.png)) and favicon, which should show at https://vladimiralexiev.github.io/rdf2rml/ and https://vladimiralexiev.github.io/rdf2rml/gallery
+- clarified the license: https://spdx.org/licenses/Artistic-2.0.html (https://github.com/VladimirAlexiev/rdf2rml/issues/31)
+
 ## 2026-12-03 rdfpuml gallery
 
 - Implement https://github.com/VladimirAlexiev/rdf2rml/issues/56

@@ -1,0 +1,79 @@
+prefix crm: <http://www.cidoc-crm.org/cidoc-crm/>
+prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/>
+prefix crmsci: <http://www.ics.forth.gr/isl/crmsci/>
+prefix crmx: <http://purl.org/NET/cidoc-crm/ext#>
+prefix frbroo: <http://example.com/frbroo/>
+prefix leak: <http://data.ontotext.com/resource/leak/>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix puml: <http://plantuml.com/ontology#>
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+select ?re ?sp ?pp ?op ?s ?p ?o {
+  {bind(rdf:subject as ?sp)
+   bind(rdf:predicate as ?pp)
+   bind(rdf:object as ?op)
+   ?re a rdf:Statement; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(owl:annotatedSource as ?sp)
+   bind(owl:annotatedProperty as ?pp)
+   bind(owl:annotatedTarget as ?op)
+   ?re a owl:Axiom; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crm:P140_assigned_attribute_to as ?sp)
+   bind(crmx:property as ?pp)
+   bind(crm:P141_assigned as ?op)
+   ?re a crm:E13_Attribute_Assignment; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crm:P34_concerned as ?sp)
+   bind(crmx:property as ?pp)
+   bind(crm:P35_has_identified as ?op)
+   ?re a crm:E14_Condition_Assessment; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crm:P140_assigned_attribute_to as ?sp)
+   bind(crmx:property as ?pp)
+   bind(crm:P37_assigned as ?op)
+   ?re a crm:E15_Identifier_Assignment; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crm:P140_assigned_attribute_to as ?sp)
+   bind(crmx:property as ?pp)
+   bind(crm:P38_deassigned as ?op)
+   ?re a crm:E15_Identifier_Assignment; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crm:P39_measured as ?sp)
+   bind(crmx:property as ?pp)
+   bind(crm:P40_observed_dimension as ?op)
+   ?re a crm:E16_Measurement; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crm:P41_classified as ?sp)
+   bind(crmx:property as ?pp)
+   bind(crm:P42_assigned as ?op)
+   ?re a crm:E17_Type_Assignment; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(frbroo:R63_named as ?sp)
+   bind(crmx:property as ?pp)
+   bind(frbroo:R64_used_name as ?op)
+   ?re a frbroo:F52_Name_Use_Activity; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(crmsci:O8_observed as ?sp)
+   bind(crmsci:O9_observed_property_type as ?pp)
+   bind(crmsci:O16_observed_value as ?op)
+   ?re a crmsci:S4_Observation; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+ union
+  {bind(leak:hasSource as ?sp)
+   bind(rdf:nil as ?pp)
+   bind(leak:hasTarget as ?op)
+   ?re a leak:Edge; ?sp ?s; ?op ?o.
+   optional {?re ?pp ?p}}
+
+filter not exists {?re a puml:NoReify}}

@@ -1,314 +1,103 @@
-<agent/address/(conaddressid)!label!(address)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{address}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  rdfs:label .
+PREFIX aat:             <http://vocab.getty.edu/aat/>
+PREFIX aat_contrib:     <http://vocab.getty.edu/aat/contrib/>
+PREFIX aat_rel:         <http://vocab.getty.edu/aat/rel/>
+PREFIX aat_rev:         <http://vocab.getty.edu/aat/rev/>
+PREFIX aat_scopeNote:   <http://vocab.getty.edu/aat/scopeNote/>
+PREFIX aat_source:      <http://vocab.getty.edu/aat/source/>
+PREFIX aat_source_rev:  <http://vocab.getty.edu/aat/source/rev/>
+PREFIX aat_term:        <http://vocab.getty.edu/aat/term/>
+PREFIX adms:            <http://www.w3.org/ns/adms#>
+PREFIX bibo:            <http://purl.org/ontology/bibo/>
+PREFIX bio:             <http://purl.org/vocab/bio/0.1/>
+PREFIX cc:              <http://creativecommons.org/ns#>
+PREFIX cona:            <http://vocab.getty.edu/cona/>
+PREFIX cona_contrib:    <http://vocab.getty.edu/cona/contrib/>
+PREFIX cona_rel:        <http://vocab.getty.edu/cona/rel/>
+PREFIX cona_rev:        <http://vocab.getty.edu/cona/rev/>
+PREFIX cona_scopeNote:  <http://vocab.getty.edu/cona/scopeNote/>
+PREFIX cona_source:     <http://vocab.getty.edu/cona/source/>
+PREFIX cona_source_rev: <http://vocab.getty.edu/cona/source/rev/>
+PREFIX cona_term:       <http://vocab.getty.edu/cona/term/>
+PREFIX crm:             <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig:          <http://www.ics.forth.gr/isl/CRMdig/>
+PREFIX crminf:          <http://www.ics.forth.gr/isl/CRMinf/>
+PREFIX crmsci:          <http://www.ics.forth.gr/isl/crmsci/>
+PREFIX crmx:            <http://purl.org/NET/cidoc-crm/ext#>
+PREFIX dc:              <http://purl.org/dc/elements/1.1/>
+PREFIX dcat:            <http://www.w3.org/ns/dcat#>
+PREFIX dct:             <http://purl.org/dc/terms/>
+PREFIX dctype:          <http://purl.org/dc/dcmitype/>
+PREFIX doap:            <http://usefulinc.com/ns/doap#>
+PREFIX ex:              <http://vocab.getty.edu/cona/example/>
+PREFIX exif:            <http://www.w3.org/2003/12/exif/ns#>
+PREFIX fmt:             <http://www.w3.org/ns/formats/>
+PREFIX foaf:            <http://xmlns.com/foaf/0.1/>
+PREFIX frbroo:          <http://example.com/frbroo/>
+PREFIX gvp:             <http://vocab.getty.edu/ontology#>
+PREFIX gvp_lang:        <http://vocab.getty.edu/language/>
+PREFIX ia:              <http://vocab.getty.edu/ia/>
+PREFIX ia_rel:          <http://vocab.getty.edu/ia/rel/>
+PREFIX ia_term:         <http://vocab.getty.edu/ia/term/>
+PREFIX iiif:            <http://iiif.io/api/image/2#>
+PREFIX iso:             <http://purl.org/iso25964/skos-thes#>
+PREFIX luc:             <http://www.ontotext.com/owlim/lucene#>
+PREFIX ontogeo:         <http://www.ontotext.com/owlim/geo#>
+PREFIX owl:             <http://www.w3.org/2002/07/owl#>
+PREFIX prov:            <http://www.w3.org/ns/prov#>
+PREFIX ptop:            <http://www.ontotext.com/proton/protontop#>
+PREFIX puml:            <http://plantuml.com/ontology#>
+PREFIX rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rr:              <http://www.w3.org/ns/r2rml#>
+PREFIX rrx:             <http://purl.org/r2rml-ext/>
+PREFIX schema:          <http://schema.org/>
+PREFIX sd:              <http://www.w3.org/ns/sparql-service-description#>
+PREFIX sesame:          <http://www.openrdf.org/schema/sesame#>
+PREFIX skos:            <http://www.w3.org/2004/02/skos/core#>
+PREFIX svcs:            <http://rdfs.org/sioc/services#>
+PREFIX tgn:             <http://vocab.getty.edu/tgn/>
+PREFIX tgn_contrib:     <http://vocab.getty.edu/tgn/contrib/>
+PREFIX tgn_rel:         <http://vocab.getty.edu/tgn/rel/>
+PREFIX tgn_rev:         <http://vocab.getty.edu/tgn/rev/>
+PREFIX tgn_scopeNote:   <http://vocab.getty.edu/tgn/scopeNote/>
+PREFIX tgn_source:      <http://vocab.getty.edu/tgn/source/>
+PREFIX tgn_source_rev:  <http://vocab.getty.edu/tgn/source/rev/>
+PREFIX tgn_term:        <http://vocab.getty.edu/tgn/term/>
+PREFIX ulan:            <http://vocab.getty.edu/ulan/>
+PREFIX ulan_bio:        <http://vocab.getty.edu/ulan/bio/>
+PREFIX ulan_contrib:    <http://vocab.getty.edu/ulan/contrib/>
+PREFIX ulan_event:      <http://vocab.getty.edu/ulan/event/>
+PREFIX ulan_rel:        <http://vocab.getty.edu/ulan/rel/>
+PREFIX ulan_rev:        <http://vocab.getty.edu/ulan/rev/>
+PREFIX ulan_scopeNote:  <http://vocab.getty.edu/ulan/scopeNote/>
+PREFIX ulan_source:     <http://vocab.getty.edu/ulan/source/>
+PREFIX ulan_source_rev: <http://vocab.getty.edu/ulan/source/rev/>
+PREFIX ulan_term:       <http://vocab.getty.edu/ulan/term/>
+PREFIX unit:            <http://qudt.org/vocab/unit#>
+PREFIX vaem:            <http://www.linkedmodel.org/schema/vaem#>
+PREFIX vann:            <http://purl.org/vocab/vann/>
+PREFIX vcard:           <http://www.w3.org/2006/vcard/ns#>
+PREFIX vdpp:            <http://data.lirmm.fr/ontologies/vdpp#>
+PREFIX voaf:            <http://purl.org/vocommons/voaf#>
+PREFIX voag:            <http://voag.linkedmodel.org/voag#>
+PREFIX void:            <http://rdfs.org/ns/void#>
+PREFIX wdrs:            <http://www.w3.org/2007/05/powder-s#>
+PREFIX wgs:             <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX wv:              <http://vocab.org/waiver/terms/>
+PREFIX xl:              <http://www.w3.org/2008/05/skos-xl#>
+PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
 
-<agent/address/(conaddressid)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n" ] ;
-        rr:predicateObjectMap  <agent/address/(conaddressid)!label!(address)> ;
-        rr:subjectMap          <agent/address/(conaddressid)!subj> .
+rr:class  rdf:type  puml:InlineProperty .
 
-<agent/address/(conaddressid)!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E53_Place ;
-        rr:template  "agent/address/{conaddressid}" .
+rr:constant  rdf:type  puml:InlineProperty .
 
-<exhibition/(exhibitionid)!P14_carried_out_by!(constituentid)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "agent/{constituentid}" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P14_carried_out_by .
+rr:datatype  rdf:type  puml:InlineProperty .
 
-<exhibition/(exhibitionid)!P1_is_identified_by!title>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibition/{exhibitionid}/title" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P1_is_identified_by .
+rr:object  rdf:type  puml:InlineProperty .
 
-<exhibition/(exhibitionid)!P2_has_type!300054766>
-        a             rr:PredicateObjectMap ;
-        rr:object     aat:300054766 ;
-        rr:predicate  crm:P2_has_type .
-<exhibition/(exhibitionid)!P4_has_time-span!date>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibition/{exhibitionid}/date" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P4_has_time-span .
+rr:predicate  rdf:type  puml:InlineProperty .
 
-<exhibition/(exhibitionid)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" ] ;
-        rr:predicateObjectMap  <exhibition/(exhibitionid)!P1_is_identified_by!title> , <exhibition/(exhibitionid)!P4_has_time-span!date> , <exhibition/(exhibitionid)!P14_carried_out_by!(constituentid)> , <exhibition/(exhibitionid)!P2_has_type!300054766> ;
-        rr:subjectMap          <exhibition/(exhibitionid)!subj> .
+rr:subject  rdf:type  puml:InlineProperty .
 
-<exhibition/(exhibitionid)!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E7_Activity ;
-        rr:template  "exhibition/{exhibitionid}" .
 
-<exhibition/(exhibitionid)/date!P3_has_note!(displaydate)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{displaydate}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P3_has_note .
-
-<exhibition/(exhibitionid)/date!P82a_begin_of_the_begin!(beginisodate)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:date ;
-                        rr:template  "{beginisodate}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P82a_begin_of_the_begin .
-
-<exhibition/(exhibitionid)/date!P82b_end_of_the_end!(endisodate)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:date ;
-                        rr:template  "{endisodate}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P82b_end_of_the_end .
-
-<exhibition/(exhibitionid)/date!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" ] ;
-        rr:predicateObjectMap  <exhibition/(exhibitionid)/date!P82b_end_of_the_end!(endisodate)> , <exhibition/(exhibitionid)/date!P3_has_note!(displaydate)> , <exhibition/(exhibitionid)/date!P82a_begin_of_the_begin!(beginisodate)> ;
-        rr:subjectMap          <exhibition/(exhibitionid)/date!subj> .
-
-<exhibition/(exhibitionid)/date!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E52_Time-Span ;
-        rr:template  "exhibition/{exhibitionid}/date" .
-
-<exhibition/(exhibitionid)/title!P3_has_note!(exhtitle)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{exhtitle}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P3_has_note .
-
-<exhibition/(exhibitionid)/title!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" ] ;
-        rr:predicateObjectMap  <exhibition/(exhibitionid)/title!P3_has_note!(exhtitle)> ;
-        rr:subjectMap          <exhibition/(exhibitionid)/title!subj> .
-
-<exhibition/(exhibitionid)/title!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E41_Appellation ;
-        rr:template  "exhibition/{exhibitionid}/title" .
-
-<exhibitionVenue/(exhvenuexrefid)!P14_carried_out_by!(constituentid)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "agent/{constituentid}" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P14_carried_out_by .
-
-<exhibitionVenue/(exhvenuexrefid)!P2_has_type!exhibition_at_venue>
-        a             rr:PredicateObjectMap ;
-        rr:object     <event/exhibition-at-venue> ;
-        rr:predicate  crm:P2_has_type .
-
-<exhibitionVenue/(exhvenuexrefid)!P4_has_time-span!date>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibitionVenue/{exhvenuexrefid}/date" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P4_has_time-span .
-
-<exhibitionVenue/(exhvenuexrefid)!P7_took_place_at!(conaddressid)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "agent/address/{conaddressid}" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P7_took_place_at .
-
-<exhibitionVenue/(exhvenuexrefid)!P9i_forms_part_of!(exhibitionid)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibition/{exhibitionid}" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P9i_forms_part_of .
-
-<exhibitionVenue/(exhvenuexrefid)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n" ] ;
-        rr:predicateObjectMap  <exhibitionVenue/(exhvenuexrefid)!P4_has_time-span!date> , <exhibitionVenue/(exhvenuexrefid)!P7_took_place_at!(conaddressid)> , <exhibitionVenue/(exhvenuexrefid)!P2_has_type!exhibition_at_venue> , <exhibitionVenue/(exhvenuexrefid)!P14_carried_out_by!(constituentid)> , <exhibitionVenue/(exhvenuexrefid)!P9i_forms_part_of!(exhibitionid)> , <exhibitionVenue/(exhvenuexrefid)!sort_order!(displayorder)> ;
-        rr:subjectMap          <exhibitionVenue/(exhvenuexrefid)!subj> .
-
-<exhibitionVenue/(exhvenuexrefid)!sort_order!(displayorder)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{displayorder}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crmx:sort_order .
-
-<exhibitionVenue/(exhvenuexrefid)!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E7_Activity ;
-        rr:template  "exhibitionVenue/{exhvenuexrefid}" .
-
-<exhibitionVenue/(exhvenuexrefid)/date!P82a_begin_of_the_begin!(beginisodate)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:date ;
-                        rr:template  "{beginisodate}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P82a_begin_of_the_begin .
-
-<exhibitionVenue/(exhvenuexrefid)/date!P82b_end_of_the_end!(endisodate)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:date ;
-                        rr:template  "{endisodate}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P82b_end_of_the_end .
-
-<exhibitionVenue/(exhvenuexrefid)/date!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n" ] ;
-        rr:predicateObjectMap  <exhibitionVenue/(exhvenuexrefid)/date!P82a_begin_of_the_begin!(beginisodate)> , <exhibitionVenue/(exhvenuexrefid)/date!P82b_end_of_the_end!(endisodate)> ;
-        rr:subjectMap          <exhibitionVenue/(exhvenuexrefid)/date!subj> .
-
-<exhibitionVenue/(exhvenuexrefid)/date!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E52_Time-Span ;
-        rr:template  "exhibitionVenue/{exhvenuexrefid}/date" .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P12_occurred_in_the_presence_of!(objectid)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "object/{objectid}" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P12_occurred_in_the_presence_of .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P1_is_identified_by!catalognumber>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibitionVenue/{exhvenuexrefid}/object/{objectid}/catalognumber" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P1_is_identified_by .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P2_has_type!object_at_exhibition>
-        a             rr:PredicateObjectMap ;
-        rr:object     <event/object-at-exhibition> ;
-        rr:predicate  crm:P2_has_type .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P4_has_time-span!date>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P4_has_time-span .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P9i_forms_part_of!(exhvenuexrefid)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "exhibitionVenue/{exhvenuexrefid}" ;
-                        rr:termType  rr:IRI
-                      ] ;
-        rr:predicate  crm:P9i_forms_part_of .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n" ] ;
-        rr:predicateObjectMap  <exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P9i_forms_part_of!(exhvenuexrefid)> , <exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P12_occurred_in_the_presence_of!(objectid)> , <exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P1_is_identified_by!catalognumber> , <exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P4_has_time-span!date> , <exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P2_has_type!object_at_exhibition> ;
-        rr:subjectMap          <exhibitionVenue/(exhvenuexrefid)/object/(objectid)!subj> .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E7_Activity ;
-        rr:template  "exhibitionVenue/{exhvenuexrefid}/object/{objectid}" .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P2_has_type!300404620>
-        a             rr:PredicateObjectMap ;
-        rr:object     aat:300404620 ;
-        rr:predicate  crm:P2_has_type .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P3_has_note!(catalognumber)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{catalognumber}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P3_has_note .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n" ] ;
-        rr:predicateObjectMap  <exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P2_has_type!300404620> , <exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P3_has_note!(catalognumber)> ;
-        rr:subjectMap          <exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!subj> .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E42_Identifier ;
-        rr:template  "exhibitionVenue/{exhvenuexrefid}/object/{objectid}/catalognumber" .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82a_begin_of_the_begin!(begindispldateiso)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:date ;
-                        rr:template  "{begindispldateiso}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P82a_begin_of_the_begin .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82b_end_of_the_end!(enddispldateiso)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:date ;
-                        rr:template  "{enddispldateiso}" ;
-                        rr:termType  rr:Literal
-                      ] ;
-        rr:predicate  crm:P82b_end_of_the_end .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n" ] ;
-        rr:predicateObjectMap  <exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82b_end_of_the_end!(enddispldateiso)> , <exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82a_begin_of_the_begin!(begindispldateiso)> ;
-        rr:subjectMap          <exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!subj> .
-
-<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E52_Time-Span ;
-        rr:template  "exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date" .
-
-rr:class  a     puml:InlineProperty .
-
-rr:constant  a  puml:InlineProperty .
-
-rr:datatype  a  puml:InlineProperty .
-
-rr:object  a    puml:InlineProperty .
-
-rr:predicate  a  puml:InlineProperty .
-
-rr:subject  a   puml:InlineProperty .
-
-rr:termType  a  puml:InlineProperty .
-
+rr:termType  rdf:type  puml:InlineProperty .

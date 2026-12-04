@@ -86,9 +86,24 @@ Diagram readability is a prime concern. **rdfpuml** implements the following fea
 
 ## Prefixes
 
-**rdfpuml** prepends `prefixes.ttl` if it finds such a fule,
-so when you make a set of examples, you can keep all your prefixes in one file.
-The prefixes from the same file are used to shorten URLs in the output.
+A `.ttl` or `.trig` that declares the `@prefix` and `@base` lines it uses does not need `prefixes.ttl`.
+
+**rdfpuml** builds one Turtle document, in this order:
+
+1. The built-in prefixes below.
+2. `prefixes.ttl` in the current directory, when that file exists.
+3. The file you passed.
+
+The parser and the URL shortener both read that document.
+Relative IRIs are resolved against `@base`, and every stored IRI is absolute.
+The shortener then applies the same prefixes and the last `@base`, so instance URLs come back out short.
+A later `@prefix` or `@base` overrides an earlier one.
+A `@base` in the data file overrides the one in `prefixes.ttl`.
+
+`prefixes.ttl` is the shared block for a directory.
+Use it when several files share the same prefixes and base, or when a file does not repeat them.
+`test/museum-object/dimensions.ttl` has no prefix lines and uses `@base <http://jpgm.getty.edu/>` from `prefixes.ttl`, so `<npg/object/23>` stays short.
+`test/museum-object/painting-support.ttl` declares `@base <https://linked.art/example/>` itself, so its IRIs shorten to `<object/16>`.
 
 You can also use `@base` to shorten instance URLs.
 For example, to get a nice output from the following IOF example (see [issue#49](https://github.com/VladimirAlexiev/rdf2rml/issues/49)):
@@ -107,7 +122,7 @@ qudt:Unit                    a owl:Class.
 unit:DEG_F a qudt:Unit.
 ```
 
-You need a `prefixes.ttl` with the following:
+Put these declarations in that data file, or in `prefixes.ttl` when several files share them:
 ```ttl
 @base        <https://example.org/>.
 @prefix ont: <https://example.org/ontology/>.
@@ -130,6 +145,7 @@ The services accepts only alphanumeric all-lowercase prefixes, and you can regis
     puml   => 'http://plantuml.com/ontology#'
     rdf    => 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
     rdfs   => 'http://www.w3.org/2000/01/rdf-schema#'
+    owl    => 'http://www.w3.org/2002/07/owl#'
     skos   => 'http://www.w3.org/2004/02/skos/core#'
     crm    => 'http://www.cidoc-crm.org/cidoc-crm/'
     crmx   => 'http://purl.org/NET/cidoc-crm/ext#'
@@ -150,11 +166,12 @@ The same models can be used to make both:
 
 rdf2sparql supports graphs, so this tool can read `trig`, which supports them
 - Name your input files `.trig` if they use graphs, and `.ttl` otherwise.
-- `trig` is a superset of `ttl`, but `RDF::Trine` doesn't support `trig` well ([perlrdf#173](https://github.com/kasei/perlrdf/issues/173)):
-  - You must not use the `graph` keyword: use `<...> {...}` instead of `graph <...> {...}`.
-  - You cannot have a default graph (outside any brackets)
+- `.trig` is Trig 1.1. It accepts Turtle as the default graph, and the `graph` keyword:
+  - Triples outside any braces are the default graph (same as `{ ... }`).
+  - `graph <...> { ... }` is the same as `<...> { ... }`.
+- [trig11.trig](../test/graphs-trig/trig11.trig) is a small example of both. Render it with `-graph-color`: the default graph stays black and the named graph is colored.
 
-See an example in [graphs-trig](../test/graphs-trig).
+See a larger example in [graphs-trig](../test/graphs-trig).
 This is a model with 4 graphs and complex conditional logic in `common.h`:
 ```trig
 <profile/SYS_PRIMARY(IRI_Mastersystem)/graph> {
@@ -616,13 +633,10 @@ I include two simple files to invoke the script: `bin/rdfpuml.bat` (CMD batch) a
 - Java (JDK or JRE)
 - [PlantUML](http://plantuml.com/download), see in particular [plantuml class diagrams](http://plantuml.com/class-diagram).
 - Perl. Tested with version 5.22 on Windows (cygwin and Strawberry).
-- Perl modules:
-  - `Getopt::Long` and `FindBin` are in core
-  - `RDF::Trine`, `RDF::Query`. Install them with `cpan`, `cpanm` (works best on Strawberry) or `cpanp`.
-  - `RDF::Prefixes::Curie`. This is my own module located in `../lib`, and **rdfpuml** and loaded via `FindBin`.
+- Perl modules. `Getopt::Long` and `FindBin` are in core. `RDF::Prefixes::Curie` lives in `lib/` and is loaded via `FindBin`. Install:
 
 ```
-cpanm Getopt::Long FindBin cpanm RDF::Trine RDF::Query
+cpanm Attean AtteanX::Store::DBI
 ```
 
 

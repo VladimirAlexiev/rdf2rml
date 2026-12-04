@@ -3,12 +3,12 @@
   hide empty members
   hide circle
   left to right direction
-class __b184d749aeefb11f1a2d2d45d160e8a07 as " "
-class __b184d749aeefb11f1a2d2d45d160e8a07 <<(@,lightyellow)>>
-show __b184d749aeefb11f1a2d2d45d160e8a07 circle
-class __b184df2c5eefb11f1a2d2f56c3697c2ed as " "
-class __b184df2c5eefb11f1a2d2f56c3697c2ed <<(@,lightyellow)>>
-show __b184df2c5eefb11f1a2d2f56c3697c2ed circle
+class __b7a68ea3aefb511f19b5eb3ec53576c14 as " "
+class __b7a68ea3aefb511f19b5eb3ec53576c14 <<(@,lightyellow)>>
+show __b7a68ea3aefb511f19b5eb3ec53576c14 circle
+class __b7a691762efb511f19b5eb57333804adf as " "
+class __b7a691762efb511f19b5eb57333804adf <<(@,lightyellow)>>
+show __b7a691762efb511f19b5eb57333804adf circle
 class ex_cat as "ex:cat"
 class ex_cat <<(C,orange)>>
 show ex_cat circle
@@ -23,17 +23,17 @@ ex_dog : {field} a owl:Class
 ex_chases : {field} a owl:ObjectProperty
 ex_chases -down-> ex_dog : rdfs:domain
 ex_chases -down-> ex_cat : rdfs:range
-__b184d749aeefb11f1a2d2d45d160e8a07 : {field} a owl:Axiom
-__b184d749aeefb11f1a2d2d45d160e8a07 : {field} rdfs:comment\n  "Certain dogs have found this axiom offensive. Others, not.",\n  "Consult popular cartoons for excellent evidence of this domain axiom."
-__b184df2c5eefb11f1a2d2f56c3697c2ed : {field} a owl:Axiom
-__b184df2c5eefb11f1a2d2f56c3697c2ed : {field} rdfs:seeAlso <https://www.wikidata.org/wiki/Q1839152>
-__b184df2c5eefb11f1a2d2f56c3697c2ed : {field} skos:example "Tom Cat is chased by Spike, AKA Butch or Killer."
-(ex_chases, ex_dog) . __b184d749aeefb11f1a2d2d45d160e8a07
-__b184d749aeefb11f1a2d2d45d160e8a07 : ↑ owl:annotatedSource ex:chases
-__b184d749aeefb11f1a2d2d45d160e8a07 : .. owl:annotatedProperty rdfs:domain
-__b184d749aeefb11f1a2d2d45d160e8a07 : ↓ owl:annotatedTarget ex:dog
-(ex_chases, ex_cat) . __b184df2c5eefb11f1a2d2f56c3697c2ed
-__b184df2c5eefb11f1a2d2f56c3697c2ed : ↑ owl:annotatedSource ex:chases
-__b184df2c5eefb11f1a2d2f56c3697c2ed : .. owl:annotatedProperty rdfs:range
-__b184df2c5eefb11f1a2d2f56c3697c2ed : ↓ owl:annotatedTarget ex:cat
+__b7a68ea3aefb511f19b5eb3ec53576c14 : {field} a owl:Axiom
+__b7a68ea3aefb511f19b5eb3ec53576c14 : {field} rdfs:comment\n  "Certain dogs have found this axiom offensive. Others, not.",\n  "Consult popular cartoons for excellent evidence of this domain axiom."
+__b7a691762efb511f19b5eb57333804adf : {field} a owl:Axiom
+__b7a691762efb511f19b5eb57333804adf : {field} rdfs:seeAlso <https://www.wikidata.org/wiki/Q1839152>
+__b7a691762efb511f19b5eb57333804adf : {field} skos:example "Tom Cat is chased by Spike, AKA Butch or Killer."
+(ex_chases, ex_cat) . __b7a691762efb511f19b5eb57333804adf
+__b7a691762efb511f19b5eb57333804adf : ↑ owl:annotatedSource ex:chases
+__b7a691762efb511f19b5eb57333804adf : .. owl:annotatedProperty rdfs:range
+__b7a691762efb511f19b5eb57333804adf : ↓ owl:annotatedTarget ex:cat
+(ex_chases, ex_dog) . __b7a68ea3aefb511f19b5eb3ec53576c14
+__b7a68ea3aefb511f19b5eb3ec53576c14 : ↑ owl:annotatedSource ex:chases
+__b7a68ea3aefb511f19b5eb3ec53576c14 : .. owl:annotatedProperty rdfs:domain
+__b7a68ea3aefb511f19b5eb3ec53576c14 : ↓ owl:annotatedTarget ex:dog
 @enduml

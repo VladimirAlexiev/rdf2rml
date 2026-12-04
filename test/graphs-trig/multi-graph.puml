@@ -3,7 +3,7 @@ hide empty members
 hide circle
 skinparam classAttributeIconSize 0
 class _person_alice_ as "<person/alice>"
-_person_alice_ : {field} a <color:black>schema:Person</color>, <color:red>schema:Employee</color>
+_person_alice_ : {field} a <color:red>schema:Employee</color>, <color:black>schema:Person</color>
 class _org_acme_ as "<org/acme>"
 _person_alice_ -down-> _org_acme_ : <color:black>schema:worksFor</color>\n<color:red>schema:memberOf</color>\n<color:red>schema:worksFor</color>\n<color:blue>schema:founder</color>
 class _person_bob_ as "<person/bob>"

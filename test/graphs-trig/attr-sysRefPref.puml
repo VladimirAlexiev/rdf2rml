@@ -1,0 +1,13 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class otl_Attribut_IRI_ as "otl:(Attribut_IRI)"
+class enum_systemPraeferenz_primaer as "enum:systemPraeferenz/primaer"
+otl_Attribut_IRI_ -down-> enum_systemPraeferenz_primaer : meta:systemPraeferenz
+class enum_systemPraeferenz_sekundaer as "enum:systemPraeferenz/sekundaer"
+otl_Attribut_IRI_ -down-> enum_systemPraeferenz_sekundaer : meta:systemPraeferenz
+class enum_systemPraeferenz_zukuenftigePrimaer as "enum:systemPraeferenz/zukuenftigePrimaer"
+otl_Attribut_IRI_ -down-> enum_systemPraeferenz_zukuenftigePrimaer : meta:systemPraeferenz
+otl_Attribut_IRI_ : {field} meta:systemReferenz "SYSREFID(SPLIT_SEMI(Attribut_System_Referenz))"
+@enduml

@@ -32,8 +32,8 @@ class asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_An
 asset_Leistungsschalter -down-> asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb : sh:property
 class asset_sappm_implementation_hatZulaessigesUnterelement_class_Antrieb as "asset:sappm/implementation/hatZulaessigesUnterelement/class/Antrieb"
 asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb -down-> asset_sappm_implementation_hatZulaessigesUnterelement_class_Antrieb : sh:qualifiedValueShape
-class __baaaf8525ef1711f19aded6e73d55257a as " "
-asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb -down-> __baaaf8525ef1711f19aded6e73d55257a : sh:path
+class __beb680dc0efb411f1bd71ce0eed15721c as " "
+asset_sappm_implementation_hatZulaessigesUnterelement_Leistungsschalter_Antrieb -down-> __beb680dc0efb411f1bd71ce0eed15721c : sh:path
 asset_sappm_implementation_hatZulaessigesUnterelement_class_Antrieb -down-> asset_Antrieb : sh:class
-__baaaf8525ef1711f19aded6e73d55257a : {field} sh:inversePath asset:einbauort
+__beb680dc0efb411f1bd71ce0eed15721c : {field} sh:inversePath asset:einbauort
 @enduml

@@ -45,10 +45,10 @@ where {
   service <rdf-mapper:ontorefine:PROJECT_ID> {
     bind(?c_uuid as ?uuid)
     bind(iri(concat("graph/cb/organizations/",?uuid)) as ?graph_cb_organizations_uuid_URL)
-    bind(?c_street as ?street)
-    bind(?c_postal_code as ?postal_code)
-    bind(?c_region as ?region)
     bind(?c_country_code as ?country_code)
+    bind(?c_region as ?region)
+    bind(?c_postal_code as ?postal_code)
+    bind(?c_street as ?street)
     bind(?c_facebookUrl as ?facebookUrl)
     bind(?c_linkedinUrl as ?linkedinUrl)
     bind(iri(concat("cb/agent/",?uuid)) as ?cb_agent_uuid_URL)

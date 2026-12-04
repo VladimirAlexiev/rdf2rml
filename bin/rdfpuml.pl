@@ -10,8 +10,17 @@ use open ":std", ":utf8"; # instead of -C, see https://github.com/rschupp/PAR-Pa
   # https://github.com/VladimirAlexiev/rdf2rml/issues/2
   # It'll show a stack trace on every die but who needs this for a missing file?
   # stronger than $Carp::Verbose = 1;
-use RDF::Trine;
-use RDF::Query;
+use Encode qw(encode_utf8);
+use Attean;
+use Attean::RDF qw(iri);
+use AtteanX::Parser::Turtle;
+use AtteanX::Parser::Trig; # package is Trig; the file is TriG.pm
+use AtteanX::Parser::SPARQL;
+use Attean::API::Store; # loads Attean::API::RDFStarStore, required by the Memory store
+use AtteanX::Store::DBI;
+use AtteanX::Store::Memory;
+use Attean::QuadModel;
+use DBD::SQLite; # so PAR::Packer sees the DBI driver
 use Getopt::Long qw(:config no_ignore_case auto_abbrev);
 use FindBin;
 use lib "$FindBin::Bin/../lib"; # Curie is my own module, not yet on CPAN
@@ -90,23 +99,8 @@ my $NOREL = # predicates that are not emitted as relations
    map @$_[RE_SUBJ_PROP,RE_SHORTCUT_PROP,RE_OBJ_PROP], @RE # reification -> puml Assoc Class
   ).')$';
 
-# E14,15,16,17 imply the shortuct prop, so RE_SHORTCUT_PROP is optional
-my $RE = join " union\n", map <<SPARQL, @RE;
-  {bind($_->[RE_SUBJ_PROP] as ?sp)
-   bind($_->[RE_SHORTCUT_PROP] as ?pp)
-   bind($_->[RE_OBJ_PROP] as ?op)
-   ?re a $_->[RE_CLASS]; ?sp ?s; ?op ?o.
-   optional {?re ?pp ?p}}
-SPARQL
-
-my $RE_SPARQL = <<"SPARQL";
-$PREFIXES_SPARQL
-
-select ?re ?sp ?pp ?op ?s ?p ?o {
-$RE
-filter not exists {?re a puml:NoReify}}
-SPARQL
-## $RE_SPARQL;
+# E14,15,16,17 imply the shortcut prop, so RE_SHORTCUT_PROP is optional.
+# Each pattern is queried on its own. One 11-arm UNION does not finish in Attean 0.041.
 
 my $graph_color;
 GetOptions('graph-color:s' => \$graph_color)
@@ -118,23 +112,27 @@ if (defined $graph_color && !@ARGV && $graph_color =~ m{\.(trig|ttl)$}) {
 }
 my $fname = shift or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] <file>.(trig|ttl): make <file>.puml\n";
 my ($ext) = $fname =~ m{\.(trig|ttl)$} or die "$fname is not .(trig|ttl)";
-my $format = $ext eq 'ttl' ? 'turtle' : $ext;
+my $format = $ext eq 'ttl' ? 'Turtle' : 'TriG';
 my $fname1 = $fname;
 $fname1 =~ s{\.(trig|ttl)$}{.puml};
 
 my $prefixes = -e "prefixes.ttl" ? slurp("prefixes.ttl") : "";
 my $file = slurp("$fname");
 my $turtle = "$PREFIXES_TURTLE\n$prefixes\n$file";
-my $prefixes_all = "$PREFIXES_TURTLE\n$prefixes";
-open STDOUT, '>:encoding(UTF-8)', "$fname1" or die "can't create $fname1: $!\n";
+# Curie must see @base/@prefix from prefixes.ttl and from the data file.
+# The parser resolves every IRI to absolute, so shortening needs the same base. Last @base wins.
 binmode STDERR, ":encoding(UTF-8)";
 # print STDERR $turtle; die;
 
-my $store = RDF::Trine::Store::Memory->new();
-our $model = RDF::Trine::Model->new($store) or die "can't create model: $!\n";
-my $parser = RDF::Trine::Parser->new($format) or die "can't create $format parser: $!\n";
-$parser->parse_into_model (undef, $turtle, $model);
-my $map = RDF::Prefixes::Curie->new ($prefixes_all);
+# Triples (Turtle, and the TriG default graph) are stored in this graph.
+# Named graphs keep the graph term from the parser.
+our $DEFAULT_GRAPH = iri('tag:rdf2rml:default');
+ensure_attean_share();
+our $model = AtteanX::Store::DBI->temporary_store() or die "can't create store: $!\n";
+$model->dbh->{sqlite_busy_timeout} = 2000;
+load_rdf($format, $turtle);
+my $map = RDF::Prefixes::Curie->new($turtle);
+open STDOUT, '>:unix:encoding(UTF-8)', "$fname1" or die "can't create $fname1: $!\n";
 
 myprint ("\@startuml\n");
 options();
@@ -143,7 +141,7 @@ replace_inlines();
 collect_predicate_arrows();
 collect_graphs();
 
-for my $s ($model->subjects(undef,undef)) {
+for my $s (subjects(undef, undef)) {
   my $s1 = puml_node($s);
   my $noReify = print_types ($s, $s1); # types come first
   print_relations ($s, $s1, $noReify);
@@ -161,14 +159,130 @@ sub slurp {
   <$fh>
 }
 
+# AtteanX::Store::DBI reads sqlite-create.sql from this directory.
+# A normal install finds it via File::ShareDir. The packed exe carries the
+# schema next to the script cache, so look there too.
+sub ensure_attean_share {
+  my $ok = sub {
+    my $dir = shift or return 0;
+    -r "$dir/database-schema/sqlite-create.sql" || -r "$dir\\database-schema\\sqlite-create.sql"
+  };
+  return if $ok->($ENV{ATTEAN_SHAREDIR});
+  eval {
+    require File::ShareDir;
+    my $dir = File::ShareDir::dist_dir('AtteanX-Store-DBI');
+    $ENV{ATTEAN_SHAREDIR} = $dir if $ok->($dir);
+  };
+  return if $ENV{ATTEAN_SHAREDIR};
+  return unless $ENV{PAR_TEMP};
+  require File::Find;
+  File::Find::find(sub {
+    return if $ENV{ATTEAN_SHAREDIR};
+    return unless $_ eq 'sqlite-create.sql';
+    (my $dir = $File::Find::dir) =~ s{[\\/]+database-schema\z}{};
+    $ENV{ATTEAN_SHAREDIR} = $dir;
+  }, $ENV{PAR_TEMP});
+}
+
+sub load_rdf {
+  my ($format, $data) = @_;
+  my $parser = $format eq 'Turtle'
+    ? AtteanX::Parser::Turtle->new()
+    : AtteanX::Parser::Trig->new();
+  my $iter = $parser->parse_iter_from_bytes(encode_utf8($data));
+  while (my $t = $iter->next) {
+    my $q = $t->does('Attean::API::Quad') ? $t : $t->as_quad($DEFAULT_GRAPH);
+    $model->add_quad($q);
+  }
+}
+
+sub is_iri {
+  my $n = shift;
+  ref($n) && $n->does('Attean::API::IRI')
+}
+sub is_blank {
+  my $n = shift;
+  ref($n) && $n->does('Attean::API::Blank')
+}
+sub is_literal {
+  my $n = shift;
+  ref($n) && $n->does('Attean::API::Literal')
+}
+sub is_default {
+  my $g = shift;
+  return 1 if !$g;
+  is_iri($g) && $g->value eq $DEFAULT_GRAPH->value
+}
+
+sub quads {
+  my ($s, $p, $o, $g) = @_;
+  my $it = $model->get_quads($s, $p, $o, $g);
+  my @q;
+  while (my $q = $it->next) { push @q, $q }
+  @q
+}
+
+sub subjects {
+  my ($p, $o) = @_;
+  my (%seen, @out);
+  for my $q (quads(undef, $p, $o, undef)) {
+    my $s = $q->subject;
+    my $k = $s->as_string;
+    next if $seen{$k}++;
+    push @out, $s;
+  }
+  @out
+}
+
+sub predicates {
+  my ($s, $o) = @_;
+  my (%seen, @out);
+  for my $q (quads($s, undef, $o, undef)) {
+    my $p = $q->predicate;
+    my $k = $p->as_string;
+    next if $seen{$k}++;
+    push @out, $p;
+  }
+  @out
+}
+
+# $type is 'resource' (IRI), 'blank', or 'literal'. Undef keeps every object.
+sub objects {
+  my ($s, $p, $type) = @_;
+  my (%seen, @out);
+  for my $q (quads($s, $p, undef, undef)) {
+    my $o = $q->object;
+    if ($type) {
+      next if $type eq 'resource' && !is_iri($o);
+      next if $type eq 'blank' && !is_blank($o);
+      next if $type eq 'literal' && !is_literal($o);
+    }
+    my $k = $o->as_string;
+    next if $seen{$k}++;
+    push @out, $o;
+  }
+  @out
+}
+
+sub remove_quads {
+  my ($s, $p, $o) = @_;
+  $model->remove_quad($_) for quads($s, $p, $o, undef);
+}
+
+sub replace_quad_object {
+  my ($q, $obj) = @_;
+  $model->remove_quad($q);
+  $model->add_quad(Attean::Quad->new($q->subject, $q->predicate, $obj, $q->graph));
+}
+
 sub is_inline_type {
   # Return whether type $t should be inlined:
   # it's named (not blank node as used in owl:Restriction),
   # and has no outgoing relations (eg "a owl:Class; rdfs:subClassOf X")
   # except puml:* (eg puml:stereotype)
   my $t = shift;
-  ! $t->is_blank()
-    && ! (grep !m{^puml:}, map puml_qname($_), $model->predicates ($t, undef, undef))
+  ! is_blank($t)
+    && ! (grep !m{^puml:}, map puml_qname($_), predicates($t, undef))
 }
 
 sub print_types {
@@ -176,21 +290,20 @@ sub print_types {
   # Collect types that should be inlined (others handled in print_relations).
   my @entries;
   if (defined $graph_color) {
-    my $it = $model->get_statements ($s, U("rdf:type"), undef, undef);
-    while (my $st = $it->next) {
+    for my $st (quads($s, iri_curie("rdf:type"), undef, undef)) {
       my $o = $st->object;
-      next unless $o->is_resource && is_inline_type($o);
-      push @entries, [puml_qname($o), graph_color($st->context), graph_idx($st->context)];
+      next unless is_iri($o) && is_inline_type($o);
+      push @entries, [puml_qname($o), graph_color($st->graph), graph_idx($st->graph)];
     }
-    @entries = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @entries;
   } else {
-    my @types = grep is_inline_type($_), $model->objects ($s, U("rdf:type"), undef, type=>'resource');
+    my @types = grep is_inline_type($_), objects($s, iri_curie("rdf:type"), 'resource');
     @entries = map [puml_qname($_), undef, -1], @types;
   }
 
   # puml:NoReify is a marker class that shows the resource should not be reified. Omit from class list, return as boolean result
   my $noReify = grep $_->[0] =~ m{puml:NoReify}, @entries;
   @entries = grep $_->[0] !~ m{puml:NoReify}, @entries;
+  @entries = sort { $a->[0] cmp $b->[0] } @entries;
   if (@entries) {
     my %colors = map { ($_->[1] // '') => 1 } @entries;
     my $single_color = (keys %colors == 1) ? (keys %colors)[0] : '';
@@ -207,23 +320,22 @@ sub print_types {
 
 sub print_relations {
   my ($s, $s1, $noReify) = @_;
-  for my $o ($model->objects ($s, undef, undef, type=>'resource'),
-             $model->objects ($s, undef, undef, type=>'blank')) {
+  for my $o (objects($s, undef, 'resource'),
+             objects($s, undef, 'blank')) {
     # Collect relations between the nodes $s and $o.
     # If rdf:type, allow only $o that shouldn't be inlined (see print_types)
     my @entries;
     if (defined $graph_color) {
-      my $it = $model->get_statements ($s, undef, $o, undef);
-      while (my $st = $it->next) {
+      for my $st (quads($s, undef, $o, undef)) {
         my $p1 = puml_predicate($st->predicate);
         next if $p1 eq 'rdf:type' && is_inline_type($o);
         next if !$noReify && $p1 =~ m{$NOREL}o;
-        push @entries, [$p1, graph_color($st->context), graph_idx($st->context)];
+        push @entries, [$p1, graph_color($st->graph), graph_idx($st->graph)];
       }
       @entries = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @entries;
     } else {
       my @predicates = grep !m{rdf:type} || !is_inline_type($o),
-        map puml_predicate($_), $model->predicates ($s, $o);
+        map puml_predicate($_), predicates($s, $o);
       # TODO: also collect inverse relations? Then be careful for reifications!
       # TODO: remove actually reified predicates (see reification()), not potentially reifiable ($NOREL)
       @predicates = grep !m{$NOREL}o, @predicates if !$noReify;
@@ -255,20 +367,17 @@ sub print_relations {
 
 sub print_attributes {
   my ($s, $s1) = @_;
-  my $it = defined $graph_color
-    ? $model->get_statements ($s, undef, undef, undef)
-    : $model->get_statements ($s, undef, undef);
   my %st;
-  while (my $st = $it->next) {
+  for my $st (quads($s, undef, undef, undef)) {
     my $o = $st->object;
-    next unless $o->is_literal;
+    next unless is_literal($o);
     my $o1 = puml_literal($o);
     my $p = $st->predicate;
-    my $color = defined $graph_color ? graph_color($st->context) : undef;
+    my $color = defined $graph_color ? graph_color($st->graph) : undef;
     $o1 = "<color:red>$o1</color>" if
       !$color && puml_qname($p) eq "puml:label" && $o1 !~ m{/n};
     my $p1 = puml_predicate($p);
-    push @{$st{$p1}}, [$o1, $color, defined $graph_color ? graph_idx($st->context) : -1];
+    push @{$st{$p1}}, [$o1, $color, defined $graph_color ? graph_idx($st->graph) : -1];
   }
   for my $p1 (sort keys %st) {
     my @vals = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @{$st{$p1}};
@@ -301,33 +410,29 @@ sub myprint {
   print shift # omit encode_utf8()
 }
 
-sub U {
+sub iri_curie {
   my $uri = $map->uri(shift);
-  # print STDERR "$uri\n";
-  RDF::Trine::Node::Resource->new ($uri)
+  iri($uri)
+}
+
+sub noquote_lit {
+  Attean::Literal->new(value => shift, datatype => iri_curie("puml:noquote"))
 }
 
 sub replace_inlines {
   # ?inline a puml:Inline
-  map replace_inline($_), $model->subjects (U("rdf:type"), U("puml:Inline"));
+  map replace_inline($_), subjects(iri_curie("rdf:type"), iri_curie("puml:Inline"));
   # ?prop a puml:InlineProperty: inline all Objects of ?prop
-  map {map replace_inline($_), grep $_->is_resource(), $model->objects (undef, $_, undef)}
-    $model->subjects (U("rdf:type"), U("puml:InlineProperty"));
-  $model->remove_statements (undef, U("rdf:type"), U("puml:InlineProperty"));
+  map {map replace_inline($_), grep is_iri($_), objects(undef, $_, undef)}
+    subjects(iri_curie("rdf:type"), iri_curie("puml:InlineProperty"));
+  remove_quads(undef, iri_curie("rdf:type"), iri_curie("puml:InlineProperty"));
   # For puml:NoReify nodes, inline the property pointed by SHORTCUT_PROP
-  for my $sp (map U(@$_[RE_SHORTCUT_PROP]), @RE) {
-    for my $noReify ($model->subjects (U("rdf:type"), U("puml:NoReify"))) {
-      my @sts = $model->get_statements ($noReify, $sp, undef, undef)->get_all;
-      for my $st (@sts) {
-        next unless $st->object->is_resource;
-        # print STDERR $st->as_string;
-        my $repl = $map->get_qname($st->object->uri_value);
-        $repl = RDF::Trine::Node::Literal->new ($repl, undef, U("puml:noquote"));
-        my $repl_st = $st->context->is_nil
-          ? RDF::Trine::Statement->new ($st->subject, $st->predicate, $repl)
-          : RDF::Trine::Statement::Quad->new ($st->subject, $st->predicate, $repl, $st->context);
-        $model->remove_statement ($st);
-        $model->add_statement ($repl_st);
+  for my $sp (map iri_curie(@$_[RE_SHORTCUT_PROP]), @RE) {
+    for my $noReify (subjects(iri_curie("rdf:type"), iri_curie("puml:NoReify"))) {
+      for my $st (quads($noReify, $sp, undef, undef)) {
+        next unless is_iri($st->object);
+        my $repl = noquote_lit($map->get_qname($st->object->value));
+        replace_quad_object($st, $repl);
       }
     }
   }
@@ -337,40 +442,64 @@ sub replace_inline {
   # replace given node with a literal having the url, and optionally its label
   my $inline = shift;
   my $repl = puml_qname($inline);
-  my ($label) = $model->objects ($inline, U("rdfs:label"));
-  $label or ($label) = $model->objects ($inline, U("skos:prefLabel"));
+  my ($label) = objects($inline, iri_curie("rdfs:label"));
+  $label or ($label) = objects($inline, iri_curie("skos:prefLabel"));
   $repl .= " # " . $label->value if $label;
-  $repl = RDF::Trine::Node::Literal->new ($repl, undef, U("puml:noquote")); # use as datatype
-  my @sts = $model->get_statements (undef, undef, $inline, undef)->get_all;
-  for my $st (@sts) {
-    next if $st->predicate->uri_value eq U("rdf:type")->uri_value; # avoid nasty BUG1, see at bottom
-    my $repl_st = $st->context->is_nil
-      ? RDF::Trine::Statement->new ($st->subject, $st->predicate, $repl)
-      : RDF::Trine::Statement::Quad->new ($st->subject, $st->predicate, $repl, $st->context);
-    $model->remove_statement ($st);
-    $model->add_statement ($repl_st);
+  $repl = noquote_lit($repl); # use as datatype
+  for my $st (quads(undef, undef, $inline, undef)) {
+    next if $st->predicate->value eq iri_curie("rdf:type")->value; # avoid nasty BUG1, see at bottom
+    replace_quad_object($st, $repl);
   }
-  $model->remove_statements ($inline, undef, undef);
+  remove_quads($inline, undef, undef);
 }
 
 sub reification {
-  # print STDERR $RE_SPARQL; die;
-  my $query = RDF::Query->new($RE_SPARQL);
-  # print STDERR $query; die;
-  # print STDERR $model->as_string; die;
-  my $it = $query->execute($model);
-  while (my $row = $it->next) {
-    $row->{o}->is_resource or die "can't reify literal: $row->{s} $row->{p} $row->{o}\n";
+  # Attean 0.041's planner does not finish the 11-arm UNION this used to be.
+  # Each arm is the same shape and is independent, so run them one at a time.
+  # Copy into the memory store: DBI is fast to scan and slow to plan this query.
+  my $mem = AtteanX::Store::Memory->new();
+  my (%seen, @graphs);
+  for my $q (quads(undef, undef, undef, undef)) {
+    $mem->add_quad($q);
+    my $k = $q->graph->as_string;
+    next if $seen{$k}++;
+    push @graphs, $q->graph;
+  }
+  @graphs = ($DEFAULT_GRAPH) unless @graphs;
+  my $qm = Attean::QuadModel->new(store => $mem);
+  my $parser = AtteanX::Parser::SPARQL->new();
+  my %types = map { $_->object->as_string => 1 } quads(undef, iri_curie("rdf:type"), undef, undef);
+  for my $pat (@RE) {
+    my ($class, $sp, $pp, $op) = @$pat;
+    next unless $types{iri_curie($class)->as_string};
+    my $sparql = <<"SPARQL";
+$PREFIXES_SPARQL
+select ?re ?sp ?pp ?op ?s ?p ?o {
+  bind($sp as ?sp)
+  bind($pp as ?pp)
+  bind($op as ?op)
+  ?re a $class; ?sp ?s; ?op ?o.
+  optional {?re ?pp ?p}
+  filter not exists {?re a puml:NoReify}
+}
+SPARQL
+    my $algebra = $parser->parse($sparql);
+    # The query has no GRAPH clause. Trine handed RDF::Query every graph, so do the same.
+    my $it = $qm->evaluate($algebra, \@graphs);
+    while (my $row = $it->next) {
+    my ($re_n, $sp_n, $pp_n, $op_n, $s_n, $p_n, $o_n) =
+      map { $row->value($_) } qw(re sp pp op s p o);
+    is_iri($o_n) or die "can't reify literal: $s_n $p_n $o_n\n";
     # parallel relations are collected into one, so $p is ignored
-    my $re = puml_node     ($row->{re}); # no blank node reifications, sorry
-    my $sp = puml_predicate($row->{sp});
-    my $pp = puml_predicate($row->{pp}); $pp = undef if $pp eq 'rdf:nil';
-    my $op = puml_predicate($row->{op});
-    my $s  = puml_qname    ($row->{s}); # semi-sanitized
-    my $p  = puml_predicate($row->{p});
-    my $o  = puml_qname    ($row->{o}); # semi-sanitized
-    my $s1 = puml_node     ($row->{s}); # sanitized
-    my $o1 = puml_node     ($row->{o}); # sanitized
+    my $re = puml_node     ($re_n); # no blank node reifications, sorry
+    my $sp = puml_predicate($sp_n);
+    my $pp = puml_predicate($pp_n); $pp = undef if $pp eq 'rdf:nil';
+    my $op = puml_predicate($op_n);
+    my $s  = puml_qname    ($s_n); # semi-sanitized
+    my $p  = puml_predicate($p_n);
+    my $o  = puml_qname    ($o_n); # semi-sanitized
+    my $s1 = puml_node     ($s_n); # sanitized
+    my $o1 = puml_node     ($o_n); # sanitized
     my $dir2 = $dir{$s1}{$o1} or die "$s->$o is in reification $re but not as direct relation\n";
     my $dir1 = $OPPOSITE{$dir2};
     my $arr1 = $ARROW{$dir1};
@@ -386,13 +515,14 @@ sub reification {
     print qq{$re : $arr1 $sp $s\n};
     print qq{$re : $dash $pp $p\n} if $pp && $p;
     print qq{$re : $arr2 $op $o\n};
+    }
   }
 }
 
 sub puml_qname {
   my $node = shift;
-  return "" unless $node;
-  $map->get_qname($node->uri_value);
+  return "" unless is_iri($node);
+  $map->get_qname($node->value);
   # $node =~ tr{()}{[]}; # Not needed anymore, see #21. Round parens to square parens else PUML makes a method
 }
 
@@ -404,7 +534,7 @@ sub puml_predicate {
 sub puml_node1 {
   # if blank node, return unchanged. Else qname (prefixed form)
   my $node = shift;
-  my $isBlank = $node->is_blank;
+  my $isBlank = is_blank($node);
   $node = $isBlank ? $node->as_string : puml_qname($node);
   ($node,$isBlank)
 }
@@ -424,10 +554,13 @@ sub puml_node {
 
 sub puml_literal {
   my $node = shift;
-  my $val = $node->literal_value;
-  my $dt = $node->literal_datatype;
-  my $lang = $node->literal_value_language;
-  $dt = $dt ? $map->get_qname($dt) : '';
+  my $val = $node->value;
+  # Attean types every literal. Untyped is xsd:string, language-tagged is rdf:langString.
+  my $dturi = $node->datatype->value;
+  $dturi = '' if $dturi eq 'http://www.w3.org/2001/XMLSchema#string'
+    || $dturi eq 'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString';
+  my $dt = $dturi ? $map->get_qname($dturi) : '';
+  my $lang = $node->has_language ? $node->language : undef;
   $dt = "puml:noquote" if
     $dt eq 'xsd:integer' && $val =~ /^[+-]?[0-9]+$/
     || $dt eq 'xsd:decimal' && $val =~ /^[+-]?[0-9]*\.[0-9]+$/
@@ -471,11 +604,10 @@ sub puml_arrow {
 
 sub collect_predicate_arrows {
   # eg "nif:oliaLink puml:arrow puml:up" causes $predicate_arrow{"nif:oliaLink"} = "puml:up"
-  my $it = $model->get_statements (undef, U("puml:arrow"), undef);
-  while (my $st = $it->next) {
-    $predicate_arrow{$map->get_qname($st->subject->uri_value)} = $map->get_qname($st->object->uri_value)
-  };
-  $model->remove_statements (undef, U("puml:arrow"), undef);
+  for my $st (quads(undef, iri_curie("puml:arrow"), undef, undef)) {
+    $predicate_arrow{$map->get_qname($st->subject->value)} = $map->get_qname($st->object->value)
+  }
+  remove_quads(undef, iri_curie("puml:arrow"), undef);
 }
 
 sub find_predicate_arrow {
@@ -488,18 +620,16 @@ sub find_predicate_arrow {
 }
 
 sub stereotypes {
-  my $it = $model->get_statements (undef, U("puml:stereotype"), undef);
-  while (my $st = $it->next) {
+  for my $st (quads(undef, iri_curie("puml:stereotype"), undef, undef)) {
     my $class = $st->subject;
-    my $stereotype = $st->object->literal_value;
+    my $stereotype = $st->object->value;
     my $circle = $stereotype =~ m{\(.*\)};
-    my $it1 = $model->get_statements (undef, U("rdf:type"), $class);
+    my @typed = quads(undef, iri_curie("rdf:type"), $class, undef);
     my @nodes;
-    if (!$it1->finished) {
+    if (@typed) {
       # whole class with instances, eg fn:AnnotationSet puml:stereotype "(F)Frame"
-      my $st1;
-      push @nodes, $st1->subject while $st1 = $it1->next;
-    } elsif (has_statements_different_from ($class,U("puml:stereotype"))) {
+      @nodes = map $_->subject, @typed;
+    } elsif (has_statements_different_from($class, iri_curie("puml:stereotype"))) {
       # individual node, eg <#char=22,24_annoSet> puml:stereotype "(F)Frame"
       @nodes = ($class)
     }
@@ -508,8 +638,8 @@ sub stereotypes {
       myprint ("class $node <<$stereotype>>\n");
       myprint ("show $node circle\n") if $circle;
     } @nodes;
-  };
-  $model->remove_statements (undef, U("puml:stereotype"), undef);
+  }
+  remove_quads(undef, iri_curie("puml:stereotype"), undef);
 }
 
 sub has_statements_different_from {
@@ -517,15 +647,15 @@ sub has_statements_different_from {
   my $node = shift;
   my $except = shift;
   return
-    $model->count_statements($node, undef, undef) - $model->count_statements($node, $except, undef) ||
-    $model->count_statements(undef, undef, $node) - $model->count_statements(undef, $except, $node)
+    $model->count_quads($node, undef, undef, undef) - $model->count_quads($node, $except, undef, undef) ||
+    $model->count_quads(undef, undef, $node, undef) - $model->count_quads(undef, $except, $node, undef)
 }
 
 sub options {
-  my ($options) = $model->objects (undef, U("puml:options"));
+  my ($options) = objects(undef, iri_curie("puml:options"));
   if ($options) {
     $options = $options->value;
-    $model->remove_statements (undef, U("puml:options"), undef);
+    remove_quads(undef, iri_curie("puml:options"), undef);
   } else {
     $options = <<'EOF';
 hide empty members
@@ -609,21 +739,20 @@ sub collect_graphs {
   return unless defined $graph_color;
   @user_graph_colors = map { normalize_color($_) } grep { length } split /\s*,\s*/, $graph_color
     if length $graph_color;
-  my $it = $model->get_statements(undef, undef, undef, undef);
-  while (my $st = $it->next) {
+  for my $st (quads(undef, undef, undef, undef)) {
     my $p = puml_qname($st->predicate);
     my $o = $st->object;
     # Skip puml: formatting directives (except puml:label which is rendered)
     next if $p =~ m{^puml:} && $p ne 'puml:label';
-    next if $p eq 'rdf:type' && $o->is_resource && puml_qname($o) eq 'puml:NoReify';
-    my $g = $st->context;
-    if (!$g || $g->is_nil) {
+    next if $p eq 'rdf:type' && is_iri($o) && puml_qname($o) eq 'puml:NoReify';
+    my $g = $st->graph;
+    if (is_default($g)) {
       $has_default_graph = 1;
       next;
     }
     my $g_key = $g->as_string;
     next if exists $graph_index{$g_key};
-    $graph_label{$g_key} = $g->is_blank ? $g->as_string : puml_qname($g);
+    $graph_label{$g_key} = is_blank($g) ? $g->as_string : puml_qname($g);
     $graph_index{$g_key} = scalar @graph_order;
     push @graph_order, $g_key;
   }
@@ -633,13 +762,13 @@ sub collect_graphs {
 
 sub graph_color {
   my $g = shift;
-  return undef unless defined $graph_color && $g && !$g->is_nil;
+  return undef unless defined $graph_color && !is_default($g);
   $graph_color_map{$g->as_string}
 }
 
 sub graph_idx {
   my $g = shift;
-  return -1 unless defined $graph_color && $g && !$g->is_nil;
+  return -1 unless defined $graph_color && !is_default($g);
   $graph_index{$g->as_string} // -1
 }
 

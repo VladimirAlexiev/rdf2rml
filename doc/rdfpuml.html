@@ -263,9 +263,22 @@ with a small amount of tweaking that can be done with <code>puml:</code> formatt
 <li>Color statements by named graph in TriG datasets (<code>-graph-color</code>) with a legend</li>
 </ul>
 <h2 id="prefixes">Prefixes</h2>
-<p><strong>rdfpuml</strong> prepends <code>prefixes.ttl</code> if it finds such a fule,
-so when you make a set of examples, you can keep all your prefixes in one file.
-The prefixes from the same file are used to shorten URLs in the output.</p>
+<p>A <code>.ttl</code> or <code>.trig</code> that declares the <code>@prefix</code> and <code>@base</code> lines it uses does not need <code>prefixes.ttl</code>.</p>
+<p><strong>rdfpuml</strong> builds one Turtle document, in this order:</p>
+<ol type="1">
+<li>The built-in prefixes below.</li>
+<li><code>prefixes.ttl</code> in the current directory, when that file exists.</li>
+<li>The file you passed.</li>
+</ol>
+<p>The parser and the URL shortener both read that document.
+Relative IRIs are resolved against <code>@base</code>, and every stored IRI is absolute.
+The shortener then applies the same prefixes and the last <code>@base</code>, so instance URLs come back out short.
+A later <code>@prefix</code> or <code>@base</code> overrides an earlier one.
+A <code>@base</code> in the data file overrides the one in <code>prefixes.ttl</code>.</p>
+<p><code>prefixes.ttl</code> is the shared block for a directory.
+Use it when several files share the same prefixes and base, or when a file does not repeat them.
+<code>test/museum-object/dimensions.ttl</code> has no prefix lines and uses <code>@base &lt;http://jpgm.getty.edu/&gt;</code> from <code>prefixes.ttl</code>, so <code>&lt;npg/object/23&gt;</code> stays short.
+<code>test/museum-object/painting-support.ttl</code> declares <code>@base &lt;https://linked.art/example/&gt;</code> itself, so its IRIs shorten to <code>&lt;object/16&gt;</code>.</p>
 <p>You can also use <code>@base</code> to shorten instance URLs.
 For example, to get a nice output from the following IOF example (see <a href="https://github.com/VladimirAlexiev/rdf2rml/issues/49">issue#49</a>):</p>
 <pre class="ttl"><code>bfo:quality                  a owl:Class.
@@ -279,7 +292,7 @@ qudt:Unit                    a owl:Class.
   qudt:unit unit:DEG_F;
   iof:hasSimpleValueExpression 98.6.
 unit:DEG_F a qudt:Unit.</code></pre>
-<p>You need a <code>prefixes.ttl</code> with the following:</p>
+<p>Put these declarations in that data file, or in <code>prefixes.ttl</code> when several files share them:</p>
 <pre class="ttl"><code>@base        &lt;https://example.org/&gt;.
 @prefix ont: &lt;https://example.org/ontology/&gt;.
 
@@ -297,6 +310,7 @@ The services accepts only alphanumeric all-lowercase prefixes, and you can regis
 <pre><code>puml   =&gt; &#39;http://plantuml.com/ontology#&#39;
 rdf    =&gt; &#39;http://www.w3.org/1999/02/22-rdf-syntax-ns#&#39;
 rdfs   =&gt; &#39;http://www.w3.org/2000/01/rdf-schema#&#39;
+owl    =&gt; &#39;http://www.w3.org/2002/07/owl#&#39;
 skos   =&gt; &#39;http://www.w3.org/2004/02/skos/core#&#39;
 crm    =&gt; &#39;http://www.cidoc-crm.org/cidoc-crm/&#39;
 crmx   =&gt; &#39;http://purl.org/NET/cidoc-crm/ext#&#39;
@@ -313,10 +327,11 @@ The rest are used for reification (see below).</p>
 - Tabular transformations using <code>rdf2sparql</code> (a sibling tool)</p>
 <p>rdf2sparql supports graphs, so this tool can read <code>trig</code>, which supports them
 - Name your input files <code>.trig</code> if they use graphs, and <code>.ttl</code> otherwise.
-- <code>trig</code> is a superset of <code>ttl</code>, but <code>RDF::Trine</code> doesn’t support <code>trig</code> well (<a href="https://github.com/kasei/perlrdf/issues/173">perlrdf#173</a>):
-- You must not use the <code>graph</code> keyword: use <code>&lt;...&gt; {...}</code> instead of <code>graph &lt;...&gt; {...}</code>.
-- You cannot have a default graph (outside any brackets)</p>
-<p>See an example in <a href="../test/graphs-trig">graphs-trig</a>.
+- <code>.trig</code> is Trig 1.1. It accepts Turtle as the default graph, and the <code>graph</code> keyword:
+- Triples outside any braces are the default graph (same as <code>{ ... }</code>).
+- <code>graph &lt;...&gt; { ... }</code> is the same as <code>&lt;...&gt; { ... }</code>.
+- <a href="../test/graphs-trig/trig11.trig">trig11.trig</a> is a small example of both. Render it with <code>-graph-color</code>: the default graph stays black and the named graph is colored.</p>
+<p>See a larger example in <a href="../test/graphs-trig">graphs-trig</a>.
 This is a model with 4 graphs and complex conditional logic in <code>common.h</code>:</p>
 <pre class="trig"><code>&lt;profile/SYS_PRIMARY(IRI_Mastersystem)/graph&gt; {
   &lt;otl/(Attribut_IRI)&gt; meta:systemPraeferenz &lt;enum/systemPraeferenz/primaer&gt;}
@@ -636,12 +651,9 @@ See <code>test/unicode</code> for some examples.</p>
 <li>Java (JDK or JRE)</li>
 <li><a href="http://plantuml.com/download">PlantUML</a>, see in particular <a href="http://plantuml.com/class-diagram">plantuml class diagrams</a>.</li>
 <li>Perl. Tested with version 5.22 on Windows (cygwin and Strawberry).</li>
-<li>Perl modules:
-<ul>
-<li><code>RDF::Trine</code>, <code>RDF::Query</code>, <code>FindBin</code>. Install them with <code>cpan</code>, <code>cpanm</code> (works best on Strawberry) or <code>cpanp</code>.</li>
-<li><code>RDF::Prefixes::Curie</code>. This is my own module located in <code>../lib</code>, and <strong>rdfpuml</strong> needs <code>FindBin</code> to locate it.</li>
-</ul></li>
+<li>Perl modules. <code>Getopt::Long</code> and <code>FindBin</code> are in core. <code>RDF::Prefixes::Curie</code> lives in <code>lib/</code> and is loaded via <code>FindBin</code>. Install:</li>
 </ul>
+<pre><code>cpanm Attean AtteanX::Store::DBI</code></pre>
 <h2 id="installation">Installation</h2>
 <p>Until <strong>rdfpuml</strong> is published as a proper perl package, use the following procedure:</p>
 <ul>

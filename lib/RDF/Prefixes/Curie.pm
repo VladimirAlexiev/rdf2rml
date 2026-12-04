@@ -1,5 +1,7 @@
 package RDF::Prefixes::Curie;
 
+# License: This work is covered by the https://spdx.org/licenses/Artistic-2.0.html license
+
 # TODO: Trine preserves namespaces, see https://github.com/kasei/perlrdf/issues/130 but:
 # - abbreviate instead of qname
 # - @base is still not supported: https://github.com/kasei/perlrdf/issues/131

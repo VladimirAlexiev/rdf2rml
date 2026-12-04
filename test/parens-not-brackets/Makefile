@@ -1,11 +1,7 @@
-NONE: 
+all: test.png
 
-old: test-old.puml test-old.png
-new: test-new.puml test-new.png
-
-%.puml: test.ttl
-	perl -S rdfpuml.pl test.ttl
-	mv test.puml $*.puml
+%.puml: %.ttl
+	perl -S rdfpuml.pl $^
 
 %.png: %.puml
 	puml $*.puml

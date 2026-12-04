@@ -4,37 +4,37 @@ hide empty members
 hide circle
 skinparam roundcorner 6
 class meta_ObjektDefinition as "meta:ObjektDefinition"
-meta_ObjektDefinition : {field} a rdfs:Class, owl:Class, sh:NodeShape
+meta_ObjektDefinition : {field} a owl:Class, rdfs:Class, sh:NodeShape
 class _propShape_ObjektAttributRelation_or_sappm_meta_HatZulaessigesUnterelement_ as "<propShape/ObjektAttributRelation-or-sappm-meta:HatZulaessigesUnterelement>"
 meta_ObjektDefinition -down-> _propShape_ObjektAttributRelation_or_sappm_meta_HatZulaessigesUnterelement_ : sh:property
 meta_ObjektDefinition : {field} rdfs:subClassOf\n  meta:CommonDefinition,\n  owl:Class,\n  rdfs:Class
 class sh_property as "sh:property"
 _propShape_ObjektAttributRelation_or_sappm_meta_HatZulaessigesUnterelement_ -down-> sh_property : sh:path
-class __ba91fe34aef1711f1943287cb5fcdf781 as " "
-_propShape_ObjektAttributRelation_or_sappm_meta_HatZulaessigesUnterelement_ -down-> __ba91fe34aef1711f1943287cb5fcdf781 : sh:or
-class __ba91fe674ef1711f19432ad0dfa311e7e as " "
-__ba91fe34aef1711f1943287cb5fcdf781 -down-> __ba91fe674ef1711f19432ad0dfa311e7e : rdf:first
-class __ba9201d60ef1711f19432c120db7fb19c as " "
-__ba91fe34aef1711f1943287cb5fcdf781 -down-> __ba9201d60ef1711f19432c120db7fb19c : rdf:rest
-class __ba9200136ef1711f19432c9ef790684a6 as " "
-__ba9201d60ef1711f19432c120db7fb19c -down-> __ba9200136ef1711f19432c9ef790684a6 : rdf:first
-__ba9201d60ef1711f19432c120db7fb19c : {field} rdf:rest rdf:nil
+class __be87b7976efb411f1a286e3fb75c5340e as " "
+_propShape_ObjektAttributRelation_or_sappm_meta_HatZulaessigesUnterelement_ -down-> __be87b7976efb411f1a286e3fb75c5340e : sh:or
+class __be87b7c65efb411f1a286a2fca00ce7a0 as " "
+__be87b7976efb411f1a286e3fb75c5340e -down-> __be87b7c65efb411f1a286a2fca00ce7a0 : rdf:first
+class __be87ba2cbefb411f1a286838aeb1c5884 as " "
+__be87b7976efb411f1a286e3fb75c5340e -down-> __be87ba2cbefb411f1a286838aeb1c5884 : rdf:rest
+class __be87b92f8efb411f1a286c1bb7269d875 as " "
+__be87ba2cbefb411f1a286838aeb1c5884 -down-> __be87b92f8efb411f1a286c1bb7269d875 : rdf:first
+__be87ba2cbefb411f1a286838aeb1c5884 : {field} rdf:rest rdf:nil
 class asset_meta_ObjektDefinition as "asset-meta:ObjektDefinition"
-asset_meta_ObjektDefinition : {field} a rdfs:Class, owl:Class, sh:NodeShape
+asset_meta_ObjektDefinition : {field} a owl:Class, rdfs:Class, sh:NodeShape
 asset_meta_ObjektDefinition -down-> meta_ObjektDefinition : rdfs:subClassOf
 class _propShape_objektSubClassOf_ as "<propShape/objektSubClassOf>"
 asset_meta_ObjektDefinition -down-> _propShape_objektSubClassOf_ : sh:property
 class rdfs_subClassOf as "rdfs:subClassOf"
 _propShape_objektSubClassOf_ -down-> rdfs_subClassOf : sh:path
-class __ba9216206ef1711f19432ba0d74dc3c1e as " "
-_propShape_objektSubClassOf_ -down-> __ba9216206ef1711f19432ba0d74dc3c1e : sh:in
+class __be87c796fefb411f1a286a92548b27912 as " "
+_propShape_objektSubClassOf_ -down-> __be87c796fefb411f1a286a92548b27912 : sh:in
 _propShape_objektSubClassOf_ : {field} sh:maxCount 1
 _propShape_objektSubClassOf_ : {field} sh:minCount 1
-class __ba9217341ef1711f19432d0417023ebb1 as " "
-__ba9216206ef1711f19432ba0d74dc3c1e -down-> __ba9217341ef1711f19432d0417023ebb1 : rdf:rest
-__ba9216206ef1711f19432ba0d74dc3c1e : {field} rdf:first asset:Asset
-__ba91fe674ef1711f19432ad0dfa311e7e : {field} sh:class meta:ObjektAttributRelation
-__ba9200136ef1711f19432c9ef790684a6 : {field} sh:class sappm-meta:HatZulaessigesUnterelement
-__ba9217341ef1711f19432d0417023ebb1 : {field} rdf:first asset:AssetContainer
-__ba9217341ef1711f19432d0417023ebb1 : {field} rdf:rest rdf:nil
+class __be87c8cdaefb411f1a286f0b0acd4de93 as " "
+__be87c796fefb411f1a286a92548b27912 -down-> __be87c8cdaefb411f1a286f0b0acd4de93 : rdf:rest
+__be87c796fefb411f1a286a92548b27912 : {field} rdf:first asset:Asset
+__be87b7c65efb411f1a286a2fca00ce7a0 : {field} sh:class meta:ObjektAttributRelation
+__be87b92f8efb411f1a286c1bb7269d875 : {field} sh:class sappm-meta:HatZulaessigesUnterelement
+__be87c8cdaefb411f1a286f0b0acd4de93 : {field} rdf:first asset:AssetContainer
+__be87c8cdaefb411f1a286f0b0acd4de93 : {field} rdf:rest rdf:nil
 @enduml
