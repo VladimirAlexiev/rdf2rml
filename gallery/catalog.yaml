@@ -492,15 +492,16 @@ items:
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#unicode"}
   - id: unicode-links
     title: Unicode with a link on each node
-    image: test/unicode/svg-links.png
-    description: "Unicode (actual) and semantic URL links for each node and property, drawn by hand. \"Zmrzlina\" is Czech for ice cream and may have the highest concentration of consonants in the world. `-link` now emits this kind of link; see the link examples."
-    tags: [unicode, link, hand-crafted]
+    image: test/link/icecream.svg
+    description: "Czech and English ice-cream names, with `-link` on each class, property, and arrow. \"Zmrzlina\" is Czech for ice cream. Open the diagram to click the links."
+    tags: [unicode, link]
     sources:
-      - {label: test/unicode, href: "https://github.com/VladimirAlexiev/rdf2rml/tree/master/test/unicode"}
+      - {label: icecream.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/icecream.ttl"}
+      - {label: icecream.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/icecream.svg"}
   - id: link-icecream
     title: Ice cream classes, with links
     image: test/link/icecream.svg
-    description: "`-link` on a small class hierarchy. Each class, inlined type, property, and arrow label is a hyperlink. Open the diagram to click them."
+    description: "`-link` on a diagram of Czech and English ice-cream names (\"Zmrzlina\" is Czech for ice cream). Each class, inlined type, property, and arrow label is a hyperlink. Open the diagram to click them."
     tags: [link, unicode, subclass]
     sources:
       - {label: icecream.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/icecream.ttl"}

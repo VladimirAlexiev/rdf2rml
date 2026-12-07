@@ -6,7 +6,7 @@ GitHub Pages for this repository already publishes the `master` branch from `/`.
 
 ## Add a diagram
 
-1. Commit the PNG next to its Turtle, TriG, or PlantUML source (`test/…`, `doc/img`, or `ideas`). A diagram made with `-link` is an SVG instead, because PNG has no clickable links.
+1. Commit the PNG next to its Turtle, TriG, or PlantUML source (`test/…`, `doc/img`, or `ideas`).
 2. Append an object to `items` in [catalog.yaml](catalog.yaml):
    - `image` is a repo-root path, with forward slashes
    - `tags` are names from `labels` (features stay lower-case with dashes; topics are Capitalized-With-Dashes; `ideas`, `external`, and `hand-crafted` are prototypes)

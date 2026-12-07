@@ -54,23 +54,6 @@ button, input { font: inherit; }
 .header-links { margin-top: 0.9rem; display: flex; gap: 1rem; flex-wrap: nowrap; align-items: baseline; white-space: nowrap; }
 .header-links a { color: #fff; }
 .feedback { color: #d9d3c7; }
-.more { position: relative; color: #d9d3c7; }
-.more summary { cursor: pointer; display: inline; }
-.more-body {
-  position: absolute;
-  z-index: 8;
-  top: 1.5rem;
-  right: 0;
-  width: min(40rem, 70vw);
-  white-space: normal;
-  background: #1a2836;
-  padding: 0.7rem 0.9rem;
-  border-radius: 10px;
-}
-.more-body h2 { font-size: 1rem; margin: 0.8rem 0 0.3rem; color: #fff; }
-.more-body table { border-collapse: collapse; font-size: 0.78rem; line-height: 1.25; }
-.more-body th, .more-body td { text-align: left; vertical-align: top; padding: 0.12rem 0.6rem 0.12rem 0; }
-.more-body code { color: #fff; }
 
 .wrap { width: calc(100% - 2.4rem); margin: 0 auto; }
 
@@ -213,7 +196,7 @@ dialog::backdrop { background: rgba(20, 32, 43, 0.72); }
   padding: 0.35rem 0.7rem;
   cursor: pointer;
 }
-#lb-img, #lb-obj {
+#lb-img {
   display: block;
   flex: none;
   width: auto;
@@ -223,7 +206,6 @@ dialog::backdrop { background: rgba(20, 32, 43, 0.72); }
   object-fit: contain;
   background: white;
 }
-#lb-img[hidden], #lb-obj[hidden] { display: none; }
 #lb-body { flex: none; padding: 0.7rem 0.15rem 0.2rem; max-width: calc(100vw - 4rem); }
 
 @media (max-width: 1100px) {
