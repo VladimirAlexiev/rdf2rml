@@ -490,14 +490,6 @@ items:
     sources:
       - {label: test/unicode, href: "https://github.com/VladimirAlexiev/rdf2rml/tree/master/test/unicode"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#unicode"}
-  - id: unicode-links
-    title: Unicode with a link on each node
-    image: test/link/icecream.svg
-    description: "Czech and English ice-cream names, with `-link` on each class, property, and arrow. \"Zmrzlina\" is Czech for ice cream. Open the diagram to click the links."
-    tags: [unicode, link]
-    sources:
-      - {label: icecream.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/icecream.ttl"}
-      - {label: icecream.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/icecream.svg"}
   - id: link-icecream
     title: Ice cream classes, with links
     image: test/link/icecream.svg

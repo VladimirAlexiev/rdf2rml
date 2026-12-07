@@ -202,7 +202,7 @@ function fitLightbox() {
   const slack = 6;
 
   function size(limitW) {
-    body.style.maxWidth = Math.max(280, limitW) + "px";
+    body.style.maxWidth = Math.max(bar.offsetWidth, limitW) + "px";
     const chrome = bar.offsetHeight + body.offsetHeight + padY + slack;
     const maxH = Math.max(80, window.innerHeight - 32 - chrome);
     let w = Math.min(limitW, img.naturalWidth);
@@ -223,7 +223,7 @@ function fitLightbox() {
   }
   img.style.width = Math.floor(fit.w) + "px";
   img.style.height = Math.floor(fit.h) + "px";
-  body.style.maxWidth = Math.max(280, Math.floor(fit.w)) + "px";
+  body.style.maxWidth = "";
 }
 
 function fillLightbox(item) {
@@ -237,7 +237,6 @@ function fillLightbox(item) {
   img.src = imgUrl(item.image);
   const body = $("lb-body");
   body.replaceChildren();
-  body.style.maxWidth = "";
   fillDetails(body, item);
   if (img.complete) fitLightbox();
 }
