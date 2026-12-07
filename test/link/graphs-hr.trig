@@ -1,0 +1,26 @@
+@base <https://example.org/> .
+
+<graph/hr> {
+  <person/alice> a schema:Person;
+    schema:name "Alice Smith";
+    schema:jobTitle "Engineer";
+    schema:worksFor <org/acme>;
+    schema:knows <person/bob>.
+  <org/acme> a schema:Organization;
+    schema:name "Acme Corp".
+  <person/bob> a schema:Person;
+    schema:name "Bob Jones".
+}
+
+<graph/directory> {
+  <person/alice> a schema:Employee;
+    schema:jobTitle "Tech Lead";
+    schema:worksFor <org/acme>;
+    schema:memberOf <org/acme>.
+  <person/bob> schema:worksFor <org/acme>.
+}
+
+<graph/board> {
+  <person/alice> schema:founder <org/acme>.
+  <org/acme> schema:email "info@acme.example".
+}

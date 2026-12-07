@@ -13,6 +13,7 @@ date: 2023-06-02
     - [Features](#features)
     - [Prefixes](#prefixes)
         - [Predefined Prefixes](#predefined-prefixes)
+    - [Hyperlinks (`-link`)](#hyperlinks--link)
     - [Trig or Turtle](#trig-or-turtle)
         - [Coloring Named Graphs (`-graph-color`)](#coloring-named-graphs--graph-color)
     - [Parallel Arrows](#parallel-arrows)
@@ -39,7 +40,7 @@ date: 2023-06-02
 
 # SYNOPSIS
 
-    perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] file.trig|file.ttl  # makes file.puml
+    perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] [-link] file.trig|file.ttl  # makes file.puml
     java -jar plantuml.jar -charset UTF-8 file.puml                           # makes file.png
 
 # DESCRIPTION
@@ -83,6 +84,7 @@ Diagram readability is a prime concern. **rdfpuml** implements the following fea
 - Allow hidden arrows to tweak the layout
 - Allow omitting arrow labels (`nolabel`) to declutter diagrams with many edges
 - Color statements by named graph in TriG datasets (`-graph-color`) with a legend
+- Add hyperlinks to nodes, properties, and arrow labels (`-link`). They are clickable in SVG
 
 ## Prefixes
 
@@ -158,6 +160,37 @@ The services accepts only alphanumeric all-lowercase prefixes, and you can regis
 `rdfs` and `skos` are used to display node labels.
 The rest are used for reification (see below).
 
+## Hyperlinks (`-link`)
+
+```
+perl -S rdfpuml.pl -link file.ttl
+```
+
+Then render SVG (`puml -tsvg file.puml`). PNG has no clickable links.
+
+`-link` wraps every IRI in a PlantUML link. The visible text stays the CURIE. Blank nodes are not linked. Underlining is turned off so a row with several links stays readable. Legend links ignore `HyperlinkUnderline`, so the legend style sets `hyperlinkUnderlineThickness 0`. Links open in a new tab (`svgLinkTarget _blank`):
+
+```
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+
+class ex_jahoda as "ex:jahoda" [[https://example-icecream.org/jahoda]]
+ex_jahoda : {field} a [[https://example-icecream.org/Foobar ex:Foobar]], [[https://example-icecream.org/Vůně ex:Vůně]]
+ex_jahoda : {field} [[https://example-icecream.org/prop ex:prop]] [[https://example-icecream.org/Value ex:Value]] # the value
+ex_jahoda -down-> ex_Zmrzlina : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
+```
+
+See [test/link](../test/link).
+
+`skinparam HyperlinkColor` sets the color of every link, and a `<color:...>` tag does not override it (neither around the link nor inside the label). Together, `-link` and `-graph-color` therefore draw the graph color as a colored square in front of each link. Text that is not a link (literals, the word `a`) keeps the `<color>` wrap. Arrow strokes are unchanged. Graph names in the legend are links to the graph IRI, with the same colored square; a blank graph name is not a link.
+
+```
+legend bottom
+**Graph color**
+ <color:#FF0000>■</color> [[https://graph.swissgrid.ch/graph/hr <graph/hr>]]
+endlegend
+```
+
 ## Trig or Turtle
 
 The same models can be used to make both:
@@ -213,6 +246,7 @@ perl -S rdfpuml.pl -graph-color "#ff0000,#008000,#0000ff" file.trig
 - **Parallel relations from multiple graphs**: the arrow remains black and each predicate label line is colored in its graph's color (even when the same predicate occurs in multiple named graphs).
 - **Types and attributes**: if all values of a property (or all inlined `rdf:type` classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or `a`) remains black and each value/class is colored individually. Inlined resources (`puml:Inline`) preserve their graph color.
 - **Default graph**: if a dataset mixes default-graph statements (`{ ... }`) with named graphs, default-graph statements remain black and `(default graph)` is included in the legend.
+- **With `-link`**: the legend name links to the graph IRI. PlantUML paints link text with `HyperlinkColor`, so each graph color is a colored square in front of the link. Literals stay in `<color>`. See [Hyperlinks](#hyperlinks--link).
 
 Running `perl -S rdfpuml.pl -graph-color attr-sysRefPref.trig` produces:
 

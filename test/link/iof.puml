@@ -1,0 +1,39 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {
+  hyperlinkUnderlineThickness 0
+}
+</style>
+class bfo_quality as "bfo:quality" [[http://purl.obolibrary.org/obo/quality]]
+class bfo_quality <<(C,red)>>
+show bfo_quality circle
+class ont_Temperature as "ont:Temperature" [[http://example.org/ontology/Temperature]]
+class ont_Temperature <<(C,red)>>
+show ont_Temperature circle
+class iof_MeasuredValueExpression as "iof:MeasuredValueExpression" [[https://spec.industrialontologies.org/ontology/core/Core/MeasuredValueExpression]]
+class iof_MeasuredValueExpression <<(C,red)>>
+show iof_MeasuredValueExpression circle
+class qudt_Unit as "qudt:Unit" [[http://qudt.org/schema/qudt/Unit]]
+class qudt_Unit <<(C,red)>>
+show qudt_Unit circle
+bfo_quality : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+ont_Temperature : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+ont_Temperature -up-|> bfo_quality : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
+iof_MeasuredValueExpression : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+qudt_Unit : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+class _temperature1_ as "<temperature1>" [[http://example.org/resource/temperature1]]
+_temperature1_ -up[dashed]-> ont_Temperature : [[http://www.w3.org/1999/02/22-rdf-syntax-ns#type rdf:type]]
+class _temperature_value_expression_ as "<temperature-value-expression>" [[http://example.org/resource/temperature-value-expression]]
+_temperature_value_expression_ -up[dashed]-> iof_MeasuredValueExpression : [[http://www.w3.org/1999/02/22-rdf-syntax-ns#type rdf:type]]
+_temperature_value_expression_ -left-> _temperature1_ : [[https://spec.industrialontologies.org/ontology/core/Core/isMeasurementValueOfAtSomeTime iof:isMeasurementValueOfAtSomeTime]]
+class unit_DEG_F as "unit:DEG_F" [[http://qudt.org/vocab/unit/DEG_F]]
+_temperature_value_expression_ -right-> unit_DEG_F : [[http://qudt.org/schema/qudt/unit qudt:unit]]
+_temperature_value_expression_ : {field} [[https://spec.industrialontologies.org/ontology/core/Core/hasSimpleValueExpression iof:hasSimpleValueExpression]] "98.6"^^<http://www.w3.org/2001/XMLSchema#decimal>
+unit_DEG_F -up[dashed]-> qudt_Unit : [[http://www.w3.org/1999/02/22-rdf-syntax-ns#type rdf:type]]
+@enduml

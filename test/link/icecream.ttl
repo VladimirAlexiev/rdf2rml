@@ -1,0 +1,11 @@
+@prefix ex: <https://example-icecream.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:jahoda a ex:Vůně, ex:Foobar ;
+  rdfs:label "jahoda" ;
+  rdfs:subClassOf ex:Zmrzlina ;
+  ex:prop ex:Value .
+
+ex:Zmrzlina a rdfs:Class .
+ex:Value a puml:Inline ;
+  rdfs:label "the value" .

@@ -1,0 +1,29 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {
+  hyperlinkUnderlineThickness 0
+}
+</style>
+class otl_Attribut_IRI_ as "otl:(Attribut_IRI)" [[https://graph.swissgrid.ch/otl/(Attribut_IRI)]]
+class enum_systemPraeferenz_primaer as "enum:systemPraeferenz/primaer" [[https://graph.swissgrid.ch/enum/systemPraeferenz/primaer]]
+otl_Attribut_IRI_ -down[#black]-> enum_systemPraeferenz_primaer : <color:black>■</color> [[https://graph.swissgrid.ch/meta/systemPraeferenz meta:systemPraeferenz]]
+class enum_systemPraeferenz_sekundaer as "enum:systemPraeferenz/sekundaer" [[https://graph.swissgrid.ch/enum/systemPraeferenz/sekundaer]]
+otl_Attribut_IRI_ -down[#red]-> enum_systemPraeferenz_sekundaer : <color:red>■</color> [[https://graph.swissgrid.ch/meta/systemPraeferenz meta:systemPraeferenz]]
+class enum_systemPraeferenz_zukuenftigePrimaer as "enum:systemPraeferenz/zukuenftigePrimaer" [[https://graph.swissgrid.ch/enum/systemPraeferenz/zukuenftigePrimaer]]
+otl_Attribut_IRI_ -down[#blue]-> enum_systemPraeferenz_zukuenftigePrimaer : <color:blue>■</color> [[https://graph.swissgrid.ch/meta/systemPraeferenz meta:systemPraeferenz]]
+otl_Attribut_IRI_ : {field} <color:green>■</color> [[https://graph.swissgrid.ch/meta/systemReferenz meta:systemReferenz]]<color:green> "SYSREFID(SPLIT_SEMI(Attribut_System_Referenz))"</color>
+
+legend bottom
+**Graph color**
+ <color:black>■</color> [[https://graph.swissgrid.ch/profile/SYS_PRIMARY(IRI_Mastersystem)/graph <profile/SYS_PRIMARY(IRI_Mastersystem)/graph>]]
+ <color:red>■</color> [[https://graph.swissgrid.ch/profile/SYS_SECONDARY(IRI_Mastersystem)/graph <profile/SYS_SECONDARY(IRI_Mastersystem)/graph>]]
+ <color:blue>■</color> [[https://graph.swissgrid.ch/profile/(IRI_Zukuenftiges_Mastersystem)/graph <profile/(IRI_Zukuenftiges_Mastersystem)/graph>]]
+ <color:green>■</color> [[https://graph.swissgrid.ch/profile/SYSREFSYS(SPLIT_SEMI(Attribut_System_Referenz))/graph <profile/SYSREFSYS(SPLIT_SEMI(Attribut_System_Referenz))/graph>]]
+endlegend
+@enduml

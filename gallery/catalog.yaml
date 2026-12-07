@@ -55,7 +55,7 @@ labels:
     description: A key drawn on the diagram, usually for colors.
   - name: link
     kind: feature
-    description: A URL hanging off a node or property.
+    description: A hyperlink on a node, property, or graph name. `-link` emits PlantUML links you can click in SVG.
   - name: macro
     kind: feature
     description: A preprocessor or mapping function in a placeholder, such as urlify or fixDate.
@@ -493,10 +493,58 @@ items:
   - id: unicode-links
     title: Unicode with a link on each node
     image: test/unicode/svg-links.png
-    description: "Unicode (actual) and semantic URL links for each node and property (an idea). \"Zmrzlina\" is Czech for ice cream and may have the highest concentration of consonants in the world. The link is not something rdfpuml emits on its own yet."
+    description: "Unicode (actual) and semantic URL links for each node and property, drawn by hand. \"Zmrzlina\" is Czech for ice cream and may have the highest concentration of consonants in the world. `-link` now emits this kind of link; see the link examples."
     tags: [unicode, link, hand-crafted]
     sources:
       - {label: test/unicode, href: "https://github.com/VladimirAlexiev/rdf2rml/tree/master/test/unicode"}
+  - id: link-icecream
+    title: Ice cream classes, with links
+    image: test/link/icecream.svg
+    description: "`-link` on a small class hierarchy. Each class, inlined type, property, and arrow label is a hyperlink. Open the diagram to click them."
+    tags: [link, unicode, subclass]
+    sources:
+      - {label: icecream.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/icecream.ttl"}
+      - {label: icecream.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/icecream.svg"}
+  - id: link-pca
+    title: PCA scale, with links
+    image: test/link/pca.svg
+    description: A POSC Caesar scale and an owl:Restriction, with `-link` on the class and property IRIs. Open the diagram to click them.
+    tags: [link, POSC-Caesar, complex-type, blank-node]
+    sources:
+      - {label: pca.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/pca.ttl"}
+      - {label: pca.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/pca.svg"}
+  - id: link-iof
+    title: IOF temperature measurement, with links
+    image: test/link/iof.svg
+    description: The IOF temperature example rendered with `-link`. Class and property names are hyperlinks; arrow directions come from puml:arrow. Open the diagram to click them.
+    tags: [link, Industrial-Ontology-Foundry, Industrial, complex-type, subclass, arrow, direction]
+    sources:
+      - {label: iof.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/iof.ttl"}
+      - {label: iof.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/iof.svg"}
+  - id: link-ido-technician
+    title: IDO technician, with links
+    image: test/link/ido-technician.svg
+    description: A technician and an assembly, with `-link` on the class and property IRIs. Types stay attached to their class nodes. Open the diagram to click them.
+    tags: [link, Industrial-Data-Ontology, Industrial, complex-type, subclass, Person]
+    sources:
+      - {label: ido-technician.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/ido-technician.ttl"}
+      - {label: ido-technician.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/ido-technician.svg"}
+  - id: link-graphs-sysPrefRef
+    title: System preference graphs, colored and linked
+    image: test/link/graphs-sysPrefRef.svg
+    description: Four Swissgrid preference graphs with `-graph-color` and `-link`. The legend name links to the graph IRI. The graph color is a colored square in front of each link, because a hyperlink cannot take that color itself. Open the diagram to click the links.
+    tags: [link, graph-color, legend, Swissgrid, Electricity]
+    sources:
+      - {label: graphs-sysPrefRef.trig, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/graphs-sysPrefRef.trig"}
+      - {label: graphs-sysPrefRef.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/graphs-sysPrefRef.svg"}
+  - id: link-graphs-hr
+    title: HR, directory, and board, colored and linked
+    image: test/link/graphs-hr.svg
+    description: Three named graphs share Alice and Bob. `-graph-color` and `-link` together put a colored square in front of each linked name, including the legend. Open the diagram to click the links.
+    tags: [link, graph-color, legend, Tutorial]
+    sources:
+      - {label: graphs-hr.trig, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/link/graphs-hr.trig"}
+      - {label: graphs-hr.svg, href: "https://raw.githubusercontent.com/VladimirAlexiev/rdf2rml/refs/heads/master/test/link/graphs-hr.svg"}
   - id: museum-objects
     title: Museum object record
     image: test/museum-object/objects.png

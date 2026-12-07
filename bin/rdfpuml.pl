@@ -103,14 +103,15 @@ my $NOREL = # predicates that are not emitted as relations
 # Each pattern is queried on its own. One 11-arm UNION does not finish in Attean 0.041.
 
 my $graph_color;
-GetOptions('graph-color:s' => \$graph_color)
-  or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] <file>.(trig|ttl): make <file>.puml\n";
+my $link;
+GetOptions('graph-color:s' => \$graph_color, 'link' => \$link)
+  or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] [-link] <file>.(trig|ttl): make <file>.puml\n";
 # Handle `-graph-color file.trig` where Getopt::Long consumes the filename as optional value
 if (defined $graph_color && !@ARGV && $graph_color =~ m{\.(trig|ttl)$}) {
   @ARGV = ($graph_color);
   $graph_color = '';
 }
-my $fname = shift or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] <file>.(trig|ttl): make <file>.puml\n";
+my $fname = shift or die "perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] [-link] <file>.(trig|ttl): make <file>.puml\n";
 my ($ext) = $fname =~ m{\.(trig|ttl)$} or die "$fname is not .(trig|ttl)";
 my $format = $ext eq 'ttl' ? 'Turtle' : 'TriG';
 my $fname1 = $fname;
@@ -136,6 +137,13 @@ open STDOUT, '>:unix:encoding(UTF-8)', "$fname1" or die "can't create $fname1: $
 
 myprint ("\@startuml\n");
 options();
+if ($link) {
+  myprint ("skinparam HyperlinkColor black\n");
+  myprint ("skinparam HyperlinkUnderline false\n");
+  myprint ("skinparam svgLinkTarget _blank\n");
+  # Legend links ignore HyperlinkUnderline and stay underlined. Thickness 0 turns that off.
+  myprint ("<style>\nlegend {\n  hyperlinkUnderlineThickness 0\n}\n</style>\n");
+}
 stereotypes();
 replace_inlines();
 collect_predicate_arrows();
@@ -293,11 +301,11 @@ sub print_types {
     for my $st (quads($s, iri_curie("rdf:type"), undef, undef)) {
       my $o = $st->object;
       next unless is_iri($o) && is_inline_type($o);
-      push @entries, [puml_qname($o), graph_color($st->graph), graph_idx($st->graph)];
+      push @entries, [puml_qname($o), graph_color($st->graph), graph_idx($st->graph), node_url($o)];
     }
   } else {
     my @types = grep is_inline_type($_), objects($s, iri_curie("rdf:type"), 'resource');
-    @entries = map [puml_qname($_), undef, -1], @types;
+    @entries = map [puml_qname($_), undef, -1, node_url($_)], @types;
   }
 
   # puml:NoReify is a marker class that shows the resource should not be reified. Omit from class list, return as boolean result
@@ -307,11 +315,12 @@ sub print_types {
   if (@entries) {
     my %colors = map { ($_->[1] // '') => 1 } @entries;
     my $single_color = (keys %colors == 1) ? (keys %colors)[0] : '';
+    my @shown = map link_text($_->[3], $_->[0]), @entries;
     if ($single_color) {
-      my $types = join ", ", map $_->[0], @entries;
+      my $types = join ", ", @shown;
       myprint (qq{$s1 : {field} } . colorize("a $types", $single_color) . "\n"); # See #21
     } else {
-      my $types = join ", ", map { $_->[1] ? colorize($_->[0], $_->[1]) : $_->[0] } @entries;
+      my $types = join ", ", map { $entries[$_]->[1] ? colorize($shown[$_], $entries[$_]->[1]) : $shown[$_] } 0 .. $#entries;
       myprint (qq{$s1 : {field} a $types\n}); # See #21
     }
   }
@@ -327,19 +336,20 @@ sub print_relations {
     my @entries;
     if (defined $graph_color) {
       for my $st (quads($s, undef, $o, undef)) {
-        my $p1 = puml_predicate($st->predicate);
+        my $pnode = $st->predicate;
+        my $p1 = puml_predicate($pnode);
         next if $p1 eq 'rdf:type' && is_inline_type($o);
         next if !$noReify && $p1 =~ m{$NOREL}o;
-        push @entries, [$p1, graph_color($st->graph), graph_idx($st->graph)];
+        push @entries, [$p1, graph_color($st->graph), graph_idx($st->graph), node_url($pnode)];
       }
       @entries = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @entries;
     } else {
-      my @predicates = grep !m{rdf:type} || !is_inline_type($o),
-        map puml_predicate($_), predicates($s, $o);
+      my @predicates = grep { my $p1 = puml_predicate($_); $p1 !~ m{rdf:type} || !is_inline_type($o) }
+        predicates($s, $o);
       # TODO: also collect inverse relations? Then be careful for reifications!
       # TODO: remove actually reified predicates (see reification()), not potentially reifiable ($NOREL)
-      @predicates = grep !m{$NOREL}o, @predicates if !$noReify;
-      @entries = map [$_, undef, -1], @predicates;
+      @predicates = grep { puml_predicate($_) !~ m{$NOREL}o } @predicates if !$noReify;
+      @entries = map [puml_predicate($_), undef, -1, node_url($_)], @predicates;
     }
     next unless @entries;
     my $arrow = find_predicate_arrow(map $_->[0], @entries);
@@ -355,7 +365,10 @@ sub print_relations {
       $single_color = (keys %colors)[0] if keys %colors == 1;
     }
     my @pred1 = @label_entries
-      ? map { $_->[1] ? colorize($_->[0], $_->[1]) : $_->[0] } @label_entries
+      ? map {
+          my $text = link_text($_->[3], $_->[0]);
+          $_->[1] ? colorize($text, $_->[1]) : $text
+        } @label_entries
       : (""); # allow a decorative arrow alone
     my $o1 = puml_node($o);
     $arrow = puml_arrow ($arrow, $s1, $o1, $single_color);
@@ -377,18 +390,19 @@ sub print_attributes {
     $o1 = "<color:red>$o1</color>" if
       !$color && puml_qname($p) eq "puml:label" && $o1 !~ m{/n};
     my $p1 = puml_predicate($p);
-    push @{$st{$p1}}, [$o1, $color, defined $graph_color ? graph_idx($st->graph) : -1];
+    push @{$st{$p1}}, [$o1, $color, defined $graph_color ? graph_idx($st->graph) : -1, node_url($p)];
   }
   for my $p1 (sort keys %st) {
     my @vals = sort { $a->[2] <=> $b->[2] || $a->[0] cmp $b->[0] } @{$st{$p1}};
     my %colors = map { ($_->[1] // '') => 1 } @vals;
     my $single_color = (keys %colors == 1) ? (keys %colors)[0] : '';
+    my $pshow = $p1 eq '' ? '' : link_text($vals[0]->[3], $p1);
     if (@vals == 1) {
-      my $text = $p1 ne '' ? "$p1 $vals[0]->[0]" : " $vals[0]->[0]";
+      my $text = $pshow ne '' ? "$pshow $vals[0]->[0]" : " $vals[0]->[0]";
       $text = colorize($text, $single_color) if $single_color;
       myprint ("$s1 : {field} $text\n"); # See #21
     } else {
-      my $head = $single_color ? colorize($p1, $single_color) : $p1;
+      my $head = $single_color ? colorize($pshow, $single_color) : $pshow;
       my @items;
       for my $i (0 .. $#vals) {
         my ($v, $c) = @{$vals[$i]};
@@ -431,7 +445,8 @@ sub replace_inlines {
     for my $noReify (subjects(iri_curie("rdf:type"), iri_curie("puml:NoReify"))) {
       for my $st (quads($noReify, $sp, undef, undef)) {
         next unless is_iri($st->object);
-        my $repl = noquote_lit($map->get_qname($st->object->value));
+        my $qname = $map->get_qname($st->object->value);
+        my $repl = noquote_lit(link_text(node_url($st->object), $qname));
         replace_quad_object($st, $repl);
       }
     }
@@ -441,7 +456,7 @@ sub replace_inlines {
 sub replace_inline {
   # replace given node with a literal having the url, and optionally its label
   my $inline = shift;
-  my $repl = puml_qname($inline);
+  my $repl = link_text(node_url($inline), puml_qname($inline));
   my ($label) = objects($inline, iri_curie("rdfs:label"));
   $label or ($label) = objects($inline, iri_curie("skos:prefLabel"));
   $repl .= " # " . $label->value if $label;
@@ -492,12 +507,13 @@ SPARQL
     is_iri($o_n) or die "can't reify literal: $s_n $p_n $o_n\n";
     # parallel relations are collected into one, so $p is ignored
     my $re = puml_node     ($re_n); # no blank node reifications, sorry
-    my $sp = puml_predicate($sp_n);
-    my $pp = puml_predicate($pp_n); $pp = undef if $pp eq 'rdf:nil';
-    my $op = puml_predicate($op_n);
-    my $s  = puml_qname    ($s_n); # semi-sanitized
-    my $p  = puml_predicate($p_n);
-    my $o  = puml_qname    ($o_n); # semi-sanitized
+    my $sp = link_text(node_url($sp_n), puml_predicate($sp_n));
+    my $pp = puml_predicate($pp_n); $pp = undef if !defined $pp || $pp eq 'rdf:nil';
+    $pp = link_text(node_url($pp_n), $pp) if $pp;
+    my $op = link_text(node_url($op_n), puml_predicate($op_n));
+    my $s  = link_text(node_url($s_n), puml_qname($s_n)); # semi-sanitized
+    my $p  = link_text(node_url($p_n), puml_predicate($p_n));
+    my $o  = link_text(node_url($o_n), puml_qname($o_n)); # semi-sanitized
     my $s1 = puml_node     ($s_n); # sanitized
     my $o1 = puml_node     ($o_n); # sanitized
     my $dir2 = $dir{$s1}{$o1} or die "$s->$o is in reification $re but not as direct relation\n";
@@ -540,7 +556,8 @@ sub puml_node1 {
 }
 
 sub puml_node {
-  my ($node,$isBlank) = puml_node1(shift);
+  my $orig = shift;
+  my ($node,$isBlank) = puml_node1($orig);
   my $sanitized = $sanitized{$node};
   return $sanitized if $sanitized;
   $sanitized = $node;
@@ -548,8 +565,25 @@ sub puml_node {
   $node =~ s{_+}{_}g; # else platts___gasoil___asia___03 causes underlining
   $sanitized{$node} = $sanitized;
   $node = " " if $isBlank; # puml doesn't allow "" here
-  myprint qq{class $sanitized as "$node"\n};
+  my $decl = qq{class $sanitized as "$node"};
+  my $url = node_url($orig);
+  $decl .= " [[$url]]" if defined $url;
+  myprint qq{$decl\n};
   $sanitized
+}
+
+# Absolute IRI, or undef for blanks and non-IRIs. -link uses this as the PlantUML target.
+sub node_url {
+  my $node = shift;
+  return undef unless $link && $node && is_iri($node);
+  $node->value
+}
+
+# [[url text]] when -link is on. $url undef leaves $text unchanged.
+sub link_text {
+  my ($url, $text) = @_;
+  return $text unless defined $url && defined $text && length $text;
+  "[[$url $text]]"
 }
 
 sub puml_literal {
@@ -776,7 +810,26 @@ sub colorize {
   my ($text, $color) = @_;
   return $text unless defined($color) && length($color) && length($text);
   # PlantUML <color:...> does not span \n inside {field}, so wrap each line separately
-  join '\n', map { "<color:$color>$_</color>" } split /\\n/, $text, -1
+  join '\n', map { colorize_line($_, $color) } split /\\n/, $text, -1
+}
+
+# HyperlinkColor paints [[url text]] and ignores <color> on that text.
+# A swatch in front of each link keeps the graph color; text that is not a link is still wrapped.
+sub colorize_line {
+  my ($text, $color) = @_;
+  return "<color:$color>$text</color>" unless $text =~ /\[\[/;
+  my $out = '';
+  for my $part (split /(\[\[.*?\]\])/, $text) {
+    next unless length $part;
+    if ($part =~ /^\[\[/) {
+      $out .= "<color:$color>■</color> $part";
+    } elsif ($part =~ /\S/) {
+      $out .= "<color:$color>$part</color>";
+    } else {
+      $out .= $part;
+    }
+  }
+  $out
 }
 
 sub print_graph_legend {
@@ -786,7 +839,9 @@ sub print_graph_legend {
   for my $g_key (@graph_order) {
     my $color = $graph_color_map{$g_key};
     my $label = $graph_label{$g_key};
-    myprint (" <color:$color>$label</color>\n");
+    # $g_key is the absolute IRI for a named graph, or _:id for a blank graph.
+    my $url = ($link && $g_key !~ /^_:/) ? $g_key : undef;
+    myprint (" " . colorize(link_text($url, $label), $color) . "\n");
   }
   myprint (" (default graph)\n") if $has_default_graph;
   myprint ("endlegend\n");

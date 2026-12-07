@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 rdfpuml: hyperlinks (`-link`)
+
+- Implement https://github.com/VladimirAlexiev/rdf2rml/issues/16
+- `-link` adds a PlantUML link on each class, property, inline value, and arrow label. Render SVG to click them
+- Hyperlink underlining is off, so several links on one row stay readable
+- With `-graph-color`, the legend name is a link to the graph IRI. PlantUML's hyperlink color overrides `<color:>` on the link text, so the graph color is a colored square in front of the link. Legend underlining is turned off separately, because `HyperlinkUnderline false` does not apply there
+- Add `test/link` (icecream, pca, iof, ido-technician, graphs-sysPrefRef, graphs-hr)
+
 ## 2026-12-04 rdfpuml: RDF::Trine replaced by Attean
 
 - Fix https://github.com/VladimirAlexiev/rdf2rml/issues/36

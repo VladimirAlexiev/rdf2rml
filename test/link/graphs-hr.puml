@@ -1,0 +1,34 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {
+  hyperlinkUnderlineThickness 0
+}
+</style>
+class _person_alice_ as "<person/alice>" [[https://example.org/person/alice]]
+_person_alice_ : {field} a <color:red>■</color> [[http://schema.org/Employee schema:Employee]], <color:black>■</color> [[http://schema.org/Person schema:Person]]
+class _org_acme_ as "<org/acme>" [[https://example.org/org/acme]]
+_person_alice_ -down-> _org_acme_ : <color:black>■</color> [[http://schema.org/worksFor schema:worksFor]]\n<color:red>■</color> [[http://schema.org/memberOf schema:memberOf]]\n<color:red>■</color> [[http://schema.org/worksFor schema:worksFor]]\n<color:blue>■</color> [[http://schema.org/founder schema:founder]]
+class _person_bob_ as "<person/bob>" [[https://example.org/person/bob]]
+_person_alice_ -down[#black]-> _person_bob_ : <color:black>■</color> [[http://schema.org/knows schema:knows]]
+_person_alice_ : {field} [[http://schema.org/jobTitle schema:jobTitle]]\n  <color:black>"Engineer"</color>,\n  <color:red>"Tech Lead"</color>
+_person_alice_ : {field} <color:black>■</color> [[http://schema.org/name schema:name]]<color:black> "Alice Smith"</color>
+_org_acme_ : {field} <color:black>a </color><color:black>■</color> [[http://schema.org/Organization schema:Organization]]
+_org_acme_ : {field} <color:blue>■</color> [[http://schema.org/email schema:email]]<color:blue> "info@acme.example"</color>
+_org_acme_ : {field} <color:black>■</color> [[http://schema.org/name schema:name]]<color:black> "Acme Corp"</color>
+_person_bob_ : {field} <color:black>a </color><color:black>■</color> [[http://schema.org/Person schema:Person]]
+_person_bob_ -down[#red]-> _org_acme_ : <color:red>■</color> [[http://schema.org/worksFor schema:worksFor]]
+_person_bob_ : {field} <color:black>■</color> [[http://schema.org/name schema:name]]<color:black> "Bob Jones"</color>
+
+legend bottom
+**Graph color**
+ <color:black>■</color> [[https://example.org/graph/hr <graph/hr>]]
+ <color:red>■</color> [[https://example.org/graph/directory <graph/directory>]]
+ <color:blue>■</color> [[https://example.org/graph/board <graph/board>]]
+endlegend
+@enduml

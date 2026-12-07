@@ -1,0 +1,40 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {
+  hyperlinkUnderlineThickness 0
+}
+</style>
+class lis_Person as "lis:Person" [[http://rds.posccaesar.org/ontology/lis14/rdl/Person]]
+class lis_Person <<(C,red)>>
+show lis_Person circle
+class lis_Artefact as "lis:Artefact" [[http://rds.posccaesar.org/ontology/lis14/rdl/Artefact]]
+class lis_Artefact <<(C,red)>>
+show lis_Artefact circle
+class ont_InstrumentationTechnician as "ont:InstrumentationTechnician" [[http://example.org/ontology/InstrumentationTechnician]]
+class ont_InstrumentationTechnician <<(C,red)>>
+show ont_InstrumentationTechnician circle
+class ont_PressureGaugeAssembly as "ont:PressureGaugeAssembly" [[http://example.org/ontology/PressureGaugeAssembly]]
+class ont_PressureGaugeAssembly <<(C,red)>>
+show ont_PressureGaugeAssembly circle
+class ont_John as "ont:John" [[http://example.org/ontology/John]]
+class ont_John <<(P,pink)>>
+show ont_John circle
+class ont_P_12345_PA_01 as "ont:P-12345-PA-01" [[http://example.org/ontology/P-12345-PA-01]]
+class ont_P_12345_PA_01 <<(A,green)>>
+show ont_P_12345_PA_01 circle
+lis_Person : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+lis_Artefact : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+ont_InstrumentationTechnician : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+ont_InstrumentationTechnician -up-|> lis_Person : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
+ont_PressureGaugeAssembly : {field} a [[http://www.w3.org/2002/07/owl#Class owl:Class]]
+ont_PressureGaugeAssembly -up-|> lis_Artefact : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
+ont_P_12345_PA_01 -up-> ont_PressureGaugeAssembly : [[http://www.w3.org/1999/02/22-rdf-syntax-ns#type rdf:type]]
+ont_John -up-> ont_InstrumentationTechnician : [[http://www.w3.org/1999/02/22-rdf-syntax-ns#type rdf:type]]
+ont_John -right-> ont_P_12345_PA_01 : [[http://example.org/ontology/makes ont:makes]]
+@enduml

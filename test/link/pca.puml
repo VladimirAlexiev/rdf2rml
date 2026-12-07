@@ -1,0 +1,24 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {
+  hyperlinkUnderlineThickness 0
+}
+</style>
+class rdl_PCA_100003953 as "rdl:PCA_100003953" [[https://rds.posccaesar.org/ontology/plm/rdl/PCA_100003953]]
+rdl_PCA_100003953 : {field} a [[http://rds.posccaesar.org/ontology/lis14/rdl/Scale lis:Scale]], [[http://www.w3.org/2002/07/owl#NamedIndividual owl:NamedIndividual]]
+class __b0dc334ecf20211f1ae85b8ca844a9b31 as " "
+rdl_PCA_100003953 -down-> __b0dc334ecf20211f1ae85b8ca844a9b31 : [[http://www.w3.org/2000/01/rdf-schema#type rdfs:type]]
+rdl_PCA_100003953 : {field} [[http://www.ontology-of-units-of-measure.org/resource/om-2/symbol om:symbol]] "rad/s2"
+rdl_PCA_100003953 : {field} [[http://www.w3.org/2000/01/rdf-schema#label rdfs:label]] "radian per second squared"
+__b0dc334ecf20211f1ae85b8ca844a9b31 : {field} a [[http://www.w3.org/2002/07/owl#Restriction owl:Restriction]]
+class __b0dc34e4ff20211f1ae85b298e6863e02 as " "
+__b0dc334ecf20211f1ae85b8ca844a9b31 -down-> __b0dc34e4ff20211f1ae85b298e6863e02 : [[http://www.w3.org/2002/07/owl#onProperty owl:onProperty]]
+__b0dc334ecf20211f1ae85b8ca844a9b31 : {field} [[http://www.w3.org/2002/07/owl#allValuesFrom owl:allValuesFrom]] [[https://rds.posccaesar.org/ontology/plm/rdl/PCA_100003891 rdl:PCA_100003891]]
+__b0dc34e4ff20211f1ae85b298e6863e02 : {field} [[http://www.w3.org/2002/07/owl#inverseOf owl:inverseOf]] [[http://rds.posccaesar.org/ontology/lis14/rdl/datumUOM lis:datumUOM]]
+@enduml

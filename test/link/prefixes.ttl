@@ -1,0 +1,33 @@
+# Shared prefixes for this folder. @base is not here: iof.ttl uses
+# http://example.org/resource/ and the trig files use https://graph.swissgrid.ch/.
+# The data file is concatenated last, so its @base is the one that applies.
+
+@prefix ont:         <http://example.org/ontology/>.
+@prefix bfo:         <http://purl.obolibrary.org/obo/> .
+@prefix iof:         <https://spec.industrialontologies.org/ontology/core/Core/>.
+@prefix lis:         <http://rds.posccaesar.org/ontology/lis14/rdl/>.
+@prefix om:          <http://www.ontology-of-units-of-measure.org/resource/om-2/>.
+@prefix owl:         <http://www.w3.org/2002/07/owl#> .
+@prefix puml:        <http://plantuml.com/ontology#> .
+@prefix qudt:        <http://qudt.org/schema/qudt/> .
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdl:         <https://rds.posccaesar.org/ontology/plm/rdl/>.
+@prefix unit:        <http://qudt.org/vocab/unit/> .
+
+@prefix meta:        <https://graph.swissgrid.ch/meta/>.
+@prefix enum:        <https://graph.swissgrid.ch/enum/>.
+@prefix otl:         <https://graph.swissgrid.ch/otl/>.
+@prefix schema:      <http://schema.org/> .
+
+
+###### plantuml instructions
+
+# these are inlined only if they carry a constant node, not if they carry a blank node. (It's a happy coincidence, I can't guarantee that happens in all cases)
+owl:onProperty                   a puml:InlineProperty.
+owl:someValuesFrom               a puml:InlineProperty.
+owl:allValuesFrom                a puml:InlineProperty.
+owl:inverseOf                    a puml:InlineProperty.
+rdf:first                        a puml:InlineProperty.
+rdf:rest                         a puml:InlineProperty.
+owl:Class                          puml:stereotype "(C,red)".

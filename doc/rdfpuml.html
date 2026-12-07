@@ -193,6 +193,7 @@
 <ul>
 <li><a href="#predefined-prefixes">Predefined Prefixes</a></li>
 </ul></li>
+<li><a href="#hyperlinks--link">Hyperlinks (<code>-link</code>)</a></li>
 <li><a href="#trig-or-turtle">Trig or Turtle</a>
 <ul>
 <li><a href="#coloring-named-graphs--graph-color">Coloring Named Graphs (<code>-graph-color</code>)</a></li>
@@ -223,7 +224,7 @@
 </ul>
 <!-- markdown-toc end -->
 <h1 id="synopsis">SYNOPSIS</h1>
-<pre><code>perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] file.trig|file.ttl  # makes file.puml
+<pre><code>perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] [-link] file.trig|file.ttl  # makes file.puml
 java -jar plantuml.jar -charset UTF-8 file.puml                           # makes file.png</code></pre>
 <h1 id="description">DESCRIPTION</h1>
 <p>Converts an RDF Trig or Turtle file to a readable diagram using <a href="http://plantuml.com">PlantUML</a>.</p>
@@ -261,6 +262,7 @@ with a small amount of tweaking that can be done with <code>puml:</code> formatt
 <li>Allow hidden arrows to tweak the layout</li>
 <li>Allow omitting arrow labels (<code>nolabel</code>) to declutter diagrams with many edges</li>
 <li>Color statements by named graph in TriG datasets (<code>-graph-color</code>) with a legend</li>
+<li>Add hyperlinks to nodes, properties, and arrow labels (<code>-link</code>). They are clickable in SVG</li>
 </ul>
 <h2 id="prefixes">Prefixes</h2>
 <p>A <code>.ttl</code> or <code>.trig</code> that declares the <code>@prefix</code> and <code>@base</code> lines it uses does not need <code>prefixes.ttl</code>.</p>
@@ -321,6 +323,23 @@ leak   =&gt; &#39;http://data.ontotext.com/resource/leak/&#39;</code></pre>
 <p><code>puml</code> is used for PlantUML formatting triples, see below.
 <code>rdfs</code> and <code>skos</code> are used to display node labels.
 The rest are used for reification (see below).</p>
+<h2 id="hyperlinks--link">Hyperlinks (<code>-link</code>)</h2>
+<pre><code>perl -S rdfpuml.pl -link file.ttl</code></pre>
+<p>Then render SVG (<code>puml -tsvg file.puml</code>). PNG has no clickable links.</p>
+<p><code>-link</code> wraps every IRI in a PlantUML link. The visible text stays the CURIE. Blank nodes are not linked. Underlining is turned off so a row with several links stays readable. Legend links ignore <code>HyperlinkUnderline</code>, so the legend style sets <code>hyperlinkUnderlineThickness 0</code>. Links open in a new tab (<code>svgLinkTarget _blank</code>):</p>
+<pre><code>skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+
+class ex_jahoda as &quot;ex:jahoda&quot; [[https://example-icecream.org/jahoda]]
+ex_jahoda : {field} a [[https://example-icecream.org/Foobar ex:Foobar]], [[https://example-icecream.org/Vůně ex:Vůně]]
+ex_jahoda : {field} [[https://example-icecream.org/prop ex:prop]] [[https://example-icecream.org/Value ex:Value]] # the value
+ex_jahoda -down-&gt; ex_Zmrzlina : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]</code></pre>
+<p>See <a href="../test/link">test/link</a>.</p>
+<p><code>skinparam HyperlinkColor</code> sets the color of every link, and a <code>&lt;color:...&gt;</code> tag does not override it (neither around the link nor inside the label). Together, <code>-link</code> and <code>-graph-color</code> therefore draw the graph color as a colored square in front of each link. Text that is not a link (literals, the word <code>a</code>) keeps the <code>&lt;color&gt;</code> wrap. Arrow strokes are unchanged. Graph names in the legend are links to the graph IRI, with the same colored square; a blank graph name is not a link.</p>
+<pre><code>legend bottom
+**Graph color**
+ &lt;color:#FF0000&gt;■&lt;/color&gt; [[https://graph.swissgrid.ch/graph/hr &lt;graph/hr&gt;]]
+endlegend</code></pre>
 <h2 id="trig-or-turtle">Trig or Turtle</h2>
 <p>The same models can be used to make both:
 - Diagrams using <code>rdfpuml</code> (this tool)
@@ -362,6 +381,7 @@ Black is skipped if the dataset also has default-graph statements, since those a
 <li><strong>Parallel relations from multiple graphs</strong>: the arrow remains black and each predicate label line is colored in its graph’s color (even when the same predicate occurs in multiple named graphs).</li>
 <li><strong>Types and attributes</strong>: if all values of a property (or all inlined <code>rdf:type</code> classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or <code>a</code>) remains black and each value/class is colored individually. Inlined resources (<code>puml:Inline</code>) preserve their graph color.</li>
 <li><strong>Default graph</strong>: if a dataset mixes default-graph statements (<code>{ ... }</code>) with named graphs, default-graph statements remain black and <code>(default graph)</code> is included in the legend.</li>
+<li><strong>With <code>-link</code></strong>: the legend name links to the graph IRI. PlantUML paints link text with <code>HyperlinkColor</code>, so each graph color is a colored square in front of the link. Literals stay in <code>&lt;color&gt;</code>. See <a href="#hyperlinks--link">Hyperlinks</a>.</li>
 </ul>
 <p>Running <code>perl -S rdfpuml.pl -graph-color attr-sysRefPref.trig</code> produces:</p>
 <p><img src="../test/graphs-trig/attr-sysRefPref-with-graph-colors.png" /></p>

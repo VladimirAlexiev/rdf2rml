@@ -1,6 +1,7 @@
 const state = { q: "", tags: new Set(), items: [], labels: new Map() };
 let filtered = [];
 let lbIndex = 0;
+let lbSize = { w: 0, h: 0 };
 
 const $ = (id) => document.getElementById(id);
 
@@ -188,24 +189,39 @@ function buildTagCloud() {
   }
 }
 
+function lightboxView() {
+  return $("lb-img").hidden ? $("lb-obj") : $("lb-img");
+}
+
+function readSvgSize() {
+  const svg = $("lb-obj").contentDocument && $("lb-obj").contentDocument.documentElement;
+  if (!svg) return;
+  const box = svg.viewBox && svg.viewBox.baseVal;
+  lbSize = {
+    w: parseFloat(svg.getAttribute("width")) || (box && box.width) || 0,
+    h: parseFloat(svg.getAttribute("height")) || (box && box.height) || 0
+  };
+  fitLightbox();
+}
+
 function fitLightbox() {
   const dlg = $("lightbox");
-  const img = $("lb-img");
-  if (!dlg.open || !img.naturalWidth) return;
+  const img = lightboxView();
+  if (!dlg.open || !lbSize.w) return;
   const bar = dlg.querySelector(".lb-bar");
   const body = $("lb-body");
   const style = getComputedStyle(dlg);
   const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
   const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
   const maxW = Math.max(280, window.innerWidth - 32 - padX);
-  const ratio = img.naturalWidth / img.naturalHeight;
+  const ratio = lbSize.w / lbSize.h;
   const slack = 6;
 
   function size(limitW) {
     body.style.maxWidth = Math.max(280, limitW) + "px";
     const chrome = bar.offsetHeight + body.offsetHeight + padY + slack;
     const maxH = Math.max(80, window.innerHeight - 32 - chrome);
-    let w = Math.min(limitW, img.naturalWidth);
+    let w = Math.min(limitW, lbSize.w);
     let h = w / ratio;
     if (h > maxH) {
       h = maxH;
@@ -230,16 +246,36 @@ function fillLightbox(item) {
   if (!item) return;
   $("lb-title").textContent = item.title;
   const img = $("lb-img");
+  const obj = $("lb-obj");
+  const url = imgUrl(item.image);
+  lbSize = { w: 0, h: 0 };
   img.style.width = "";
   img.style.height = "";
+  obj.style.width = "";
+  obj.style.height = "";
   img.alt = item.title;
-  img.onload = () => fitLightbox();
-  img.src = imgUrl(item.image);
+  if (/\.svg$/i.test(item.image)) {
+    img.hidden = true;
+    img.removeAttribute("src");
+    obj.hidden = false;
+    if (obj.data === url) readSvgSize();
+    else obj.data = url;
+  } else {
+    obj.hidden = true;
+    obj.data = "";
+    img.hidden = false;
+    img.onload = () => {
+      lbSize = { w: img.naturalWidth, h: img.naturalHeight };
+      fitLightbox();
+    };
+    img.src = url;
+    if (img.complete && img.naturalWidth) lbSize = { w: img.naturalWidth, h: img.naturalHeight };
+  }
   const body = $("lb-body");
   body.replaceChildren();
   body.style.maxWidth = "";
   fillDetails(body, item);
-  if (img.complete) fitLightbox();
+  if (lbSize.w) fitLightbox();
 }
 
 function openLightbox(index) {
@@ -270,6 +306,7 @@ async function main() {
   $("lb-prev").addEventListener("click", () => step(-1));
   $("lb-next").addEventListener("click", () => step(1));
   $("lb-close").addEventListener("click", () => $("lightbox").close());
+  $("lb-obj").addEventListener("load", readSvgSize);
   window.addEventListener("resize", () => fitLightbox());
   document.addEventListener("keydown", (ev) => {
     if (!$("lightbox").open) return;

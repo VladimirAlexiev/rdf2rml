@@ -1,0 +1,20 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {
+  hyperlinkUnderlineThickness 0
+}
+</style>
+class ex_jahoda as "ex:jahoda" [[https://example-icecream.org/jahoda]]
+ex_jahoda : {field} a [[https://example-icecream.org/Foobar ex:Foobar]], [[https://example-icecream.org/Vůně ex:Vůně]]
+class ex_Zmrzlina as "ex:Zmrzlina" [[https://example-icecream.org/Zmrzlina]]
+ex_jahoda -down-> ex_Zmrzlina : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
+ex_jahoda : {field} [[https://example-icecream.org/prop ex:prop]] [[https://example-icecream.org/Value ex:Value]] # the value
+ex_jahoda : {field} [[http://www.w3.org/2000/01/rdf-schema#label rdfs:label]] "jahoda"
+ex_Zmrzlina : {field} a [[http://www.w3.org/2000/01/rdf-schema#Class rdfs:Class]]
+@enduml

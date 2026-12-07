@@ -43,13 +43,13 @@
     - [[#prefixes][Prefixes]]
       - [[#allow-specifying-the-prefixes-file][Allow specifying the prefixes file]]
       - [[#eliminate-curiepm][Eliminate Curie.pm]]
-      - [[#remember-prefixes-from-input-file][Remember prefixes from input file]]
+      - [[#done-remember-prefixes-from-input-file][DONE: Remember prefixes from input file]]
     - [[#support-more-rdf-formats][Support more RDF Formats]]
     - [[#batch-processing][Batch Processing]]
       - [[#manual-batching]["Manual" Batching]]
   - [[#mid-term][Mid-Term]]
     - [[#integrate-in-emacs-org-mode][Integrate in Emacs org-mode]]
-    - [[#display-named-graphs][Display Named Graphs]]
+    - [[#done-display-named-graphs][DONE: Display Named Graphs]]
     - [[#node-colors-icons-tooltips][Node colors, icons, tooltips]]
     - [[#more-arrow-types-and-styles][More arrow types and styles]]
     - [[#extra-layout-options][Extra Layout Options]]
@@ -250,13 +250,13 @@ See https://github.com/VladimirAlexiev/rdf2rml/pull/7
 **** Eliminate Curie.pm
 [[./lib/RDF/Prefixes/Curie.pm]] remembers ~@base~ and uses that for URL shortening.
 Once [[https://github.com/kasei/perlrdf/issues/131][perlrdf#131]] is fixed, eliminate this dependency (local module)
-**** Remember prefixes from input file
-Done. A data file's own ~@prefix~ and ~@base~ are used for parsing and for URL shortening.
+**** DONE: Remember prefixes from input file
+A data file's own ~@prefix~ and ~@base~ are used for parsing and for URL shortening.
 ~prefixes.ttl~ is optional and is the shared block when several files in a directory use the same declarations.
 See [[./doc/rdfpuml.md][Prefixes]].
 
 *** Support more RDF Formats
-Now it only supports Turtle and Trig 1.0, because it concatenates ~prefixes.ttl~ to the main file.
+Now it only supports Turtle, Trig 1.0 and Trig 1.1, because it concatenates ~prefixes.ttl~ to the main file.
 If it can collect all prefixes from RDF files, such concatenation won't be needed.
 
 *** Batch Processing
@@ -288,7 +288,7 @@ and makes things less modular overall.
 *** Integrate in Emacs ~org-mode~
 Write Turtle, see diagram (easy to do)
 
-*** Display Named Graphs
+*** DONE: Display Named Graphs
 [[https://github.com/vladimiralexiev/rdf2rml/issues/52][#52 support named graphs]].
 - This is useful since ~rdf2sparql~ already supports named graphs (CONSTRUCT GRAPH) with SparqlAnything
 - The consensus is to use different color per graph. Example:
@@ -314,15 +314,17 @@ Local layout options are described in [[http://wiki.plantuml.net/site/class-diag
 - [[https://forum.plantuml.net/3188/add-norank-option-on-links][norank]] ignores a link for layout purposes (same as graphviz ~constraint=false~)
 - "together" groups classes as if they were in the same package (i.e. puts them in a graphviz cluster)
 
-Global options include (eg see [[http://www.plantuml.com/plantuml/uml/bP8nQmCn38Lt_mfnoq7XGZgrGoYXMJeqIpfqTkwKdeXi7xRI4kYFBvSORCSGg8OGdlJfFPbR1z5UJePLsuuq8FJaUqPr-OzcaZCOD7lq8PUqYAVzIJ2eS2GxQQyDC5cKyuJWl8mkQuHH3-w7x1SSD0TKRMfjoMvOX_19WupmjCnxrWqOS8BdGlNQ7gEg55b1Vz0zmlOIyfs2e4LVDNQECHFVDFC7-c_giHfLgct18siXPmEqhL8R9hG2LNNTIodaUyj4QMRrs-N8TNTbqJmsLuleq2mNYuS6ydDKvXQfsY66kacJzdM5NnoUVnAVtzj16MVdd56pK3350IMmSLQyOyOXldQTB8AhsIsl2arl0RVtH_G-MK2HlC_DvwPsdXN-mQMw-NxYzBruXT6hauYiqGudmty0][this diagram]]):
-#+begin_plantuml
+DONE: Global options include the following (eg see [[http://www.plantuml.com/plantuml/uml/bP8nQmCn38Lt_mfnoq7XGZgrGoYXMJeqIpfqTkwKdeXi7xRI4kYFBvSORCSGg8OGdlJfFPbR1z5UJePLsuuq8FJaUqPr-OzcaZCOD7lq8PUqYAVzIJ2eS2GxQQyDC5cKyuJWl8mkQuHH3-w7x1SSD0TKRMfjoMvOX_19WupmjCnxrWqOS8BdGlNQ7gEg55b1Vz0zmlOIyfs2e4LVDNQECHFVDFC7-c_giHfLgct18siXPmEqhL8R9hG2LNNTIodaUyj4QMRrs-N8TNTbqJmsLuleq2mNYuS6ydDKvXQfsY66kacJzdM5NnoUVnAVtzj16MVdd56pK3350IMmSLQyOyOXldQTB8AhsIsl2arl0RVtH_G-MK2HlC_DvwPsdXN-mQMw-NxYzBruXT6hauYiqGudmty0][this diagram]]) and can be emitted:
+#+begin_turtle
+[] puml:options """
 skinparam Linetype ortho
 skinparam NodeSep 80
 skinparam RankSep 80
 skinparam Padding 5
 skinparam MinClassWidth 40
 skinparam SameClassWidth true
-#+end_plantuml
+""".
+#+end_turtle
 
 And there are a lot more undocumented features: https://forum.plantuml.net/7095
 
