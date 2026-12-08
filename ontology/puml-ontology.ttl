@@ -1,0 +1,158 @@
+@prefix puml:    <http://plantuml.com/ontology#> .
+@prefix doc:     <https://vladimiralexiev.github.io/rdf2rml/doc/rdfpuml.html#>.
+@prefix gallery: <https://vladimiralexiev.github.io/rdf2rml/gallery/?t=>.
+
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+puml: a owl:Ontology;
+  rdfs:label "PlantUML ontology";
+  dct:description "rdfpuml draws PlantUML object/class diagrams from RDF. This ontology defines terms used as special drawing instructions.";
+  dct:author <https://orcid.org/0000-0001-7508-7428>;
+  dct:created "2026-12-08"^^xsd:date;
+  dct:issued  "2026-12-08"^^xsd:date;
+  rdfs:seeAlso doc:, gallery:.
+
+<https://orcid.org/0000-0001-7508-7428> a schema:Person;
+  schema:name "Vladimir Alexiev";
+  schema:affiliation "Graphwise (Ontotext)". 
+
+puml:Inline a owl:Class;
+  rdfs:label "Inline";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:inlines, gallery:inline;
+  rdfs:comment "A resource with this type is drawn inside the node that points to it, not as its own class box. Its rdfs:label or skos:prefLabel is added as a # comment." .
+
+puml:InlineProperty a owl:Class;
+  rdfs:label "InlineProperty";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:inlines, gallery:inline;
+  rdfs:comment "A property with this type has every IRI object inlined, the same way as a puml:Inline resource." .
+
+puml:NoReify a owl:Class;
+  rdfs:label "NoReify";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:reification, gallery:reification;
+  rdfs:comment "A resource with this type is not expanded into an n-ary reification. The marker is omitted from the type list, and the shortcut property's object is inlined." .
+
+puml:Arrow a owl:Class;
+  rdfs:label "Arrow";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:arrow-customization, gallery:arrow;
+  rdfs:comment """A PlantUML arrow style. The local name combines any of these parts, in any order: direction (left, right, up, down), head (none, tri, star, o), line (dotted, dashed, bold, hidden), nolabel, a color name or 6-digit hex, and a length of 1 or 2 digits (up and down only). The same IRI is the object of puml:arrow, and may also be used as a predicate on one edge.""" .
+
+puml:arrow a owl:ObjectProperty;
+  rdfs:label "arrow";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:arrow-per-property, gallery:arrow;
+  rdfs:domain rdf:Property;
+  rdfs:range puml:Arrow;
+  rdfs:comment "Styles every edge of this property. The object is a puml:Arrow individual.";
+  skos:example "nif:oliaLink puml:arrow puml:up ." .
+
+puml:stereotype a owl:DatatypeProperty;
+  rdfs:label "stereotype";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:stereotypes-and-colored-circles, gallery:stereotype;
+  rdfs:domain rdfs:Resource;
+  rdfs:range xsd:string;
+  rdfs:comment """UML stereotype text. The shape is (LETTER,COLOR)LABEL, and every part is optional. On a class it applies to each instance of that class. On a single node it applies to that node. Always give a color, otherwise PlantUML prints the parenthesized letter in the label.""";
+  skos:example "gvp:GuideTerm puml:stereotype \"(G,green) Concept\" ." .
+
+puml:label a owl:DatatypeProperty;
+  rdfs:label "label";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:labels, gallery:label;
+  rdfs:domain rdfs:Resource;
+  rdfs:range xsd:string;
+  rdfs:comment "A field with no predicate name, printed in red when it is a single line. rdf2rml uses it for a SQL table or join. rdf2sparql uses it for a per-row filter that is copied into the query.";
+  skos:example "crm:E22_Human-Made_Object puml:label \"select * from objects\" ." .
+
+puml:options a owl:DatatypeProperty;
+  rdfs:label "options";
+  rdfs:isDefinedBy puml:;
+  rdfs:seeAlso doc:plantuml-options, gallery:layout;
+  rdfs:domain rdfs:Resource;
+  rdfs:range xsd:string;
+  rdfs:comment """PlantUML directives, usually written on a blank node. They are emitted at the top of the diagram. The built-in default hides empty members, hides the circle, and sets classAttributeIconSize to 0.
+""";
+  skos:example """[] puml:options \"\"\"
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+\"\"\" .""",
+    """[] puml:options \"\"\"
+hide empty members
+hide circle
+left to right direction
+\"\"\" .""",
+    """[] puml:options \"\"\"
+hide empty members
+hide circle
+hide stereotype
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+\"\"\" .""",
+    """[] puml:options \"\"\"
+hide empty members
+hide circle
+left to right direction
+!theme amiga
+\"\"\" .""",
+    """[] puml:options \"\"\"
+!pragma layout smetana
+\"\"\" .""",
+    """[] puml:options \"\"\"
+legend bottom
+  |= Ontology type |= Relation |
+  |<#F3F4F6> owl:Ontology     | <color:#C62828><b>onto:extends</b></color> |
+  |<#DBEAFE> onto:Meta        | <color:#1D4ED8><b>onto:usesMeta</b></color> |
+  |<#EDE9FE> onto:MetaProfile | <color:#4ADE80><b>onto:references</b></color> |
+  |<#DCFCE7> onto:Otl         |  |
+  |<#FEF3C7> onto:OtlProfile  |  |
+endlegend
+\"\"\" .""" .
+
+puml:noquote a rdfs:Datatype;
+  rdfs:label "noquote";
+  rdfs:isDefinedBy puml:;
+  rdfs:comment "INTERNAL. A literal datatype that rdfpuml does not print. The lexical form is emitted bare, so an inlined IRI stays a CURIE and a number stays a number. xsd:integer, xsd:decimal, xsd:double, and xsd:boolean are treated this way when the lexical form matches." .
+
+# Arrow individuals found in doc/ and test/, plus some further combinations.
+puml:dashed                  a puml:Arrow; rdfs:label "dashed";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: dashed line".
+puml:dotted-bold             a puml:Arrow; rdfs:label "dotted-bold";            rdfs:isDefinedBy puml:; rdfs:comment "Arrow: dotted line, bold line".
+puml:down                    a puml:Arrow; rdfs:label "down";                   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction down".
+puml:down-3                  a puml:Arrow; rdfs:label "down-3";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction down, length 3".
+puml:down-5                  a puml:Arrow; rdfs:label "down-5";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction down, length 5".
+puml:down-7                  a puml:Arrow; rdfs:label "down-7";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction down, length 7".
+puml:down-dashed-nolabel     a puml:Arrow; rdfs:label "down-dashed-nolabel";    rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction down, dashed line, no label".
+puml:hidden                  a puml:Arrow; rdfs:label "hidden";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: hidden line".
+puml:hidden-left             a puml:Arrow; rdfs:label "hidden-left";            rdfs:isDefinedBy puml:; rdfs:comment "Arrow: hidden line, direction left".
+puml:left                    a puml:Arrow; rdfs:label "left";                   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction left".
+puml:left-blue               a puml:Arrow; rdfs:label "left-blue";              rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction left, color blue".
+puml:left-o-dotted           a puml:Arrow; rdfs:label "left-o-dotted";          rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction left, empty-dot head, dotted line".
+puml:none                    a puml:Arrow; rdfs:label "none";                   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: no arrowhead".
+puml:none-right              a puml:Arrow; rdfs:label "none-right";             rdfs:isDefinedBy puml:; rdfs:comment "Arrow: no arrowhead, direction right".
+puml:right                   a puml:Arrow; rdfs:label "right";                  rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction right".
+puml:right-7                 a puml:Arrow; rdfs:label "right-7";                rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction right, length 7".
+puml:right-9                 a puml:Arrow; rdfs:label "right-9";                rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction right, length 9".
+puml:star-right-bold         a puml:Arrow; rdfs:label "star-right-bold";        rdfs:isDefinedBy puml:; rdfs:comment "Arrow: star head, direction right, bold line".
+puml:tri                     a puml:Arrow; rdfs:label "tri";                    rdfs:isDefinedBy puml:; rdfs:comment "Arrow: hollow triangle head".
+puml:tri-up                  a puml:Arrow; rdfs:label "tri-up";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: hollow triangle head, direction up".
+puml:tri-up-2                a puml:Arrow; rdfs:label "tri-up-2";               rdfs:isDefinedBy puml:; rdfs:comment "Arrow: hollow triangle head, direction up, length 2".
+puml:up                      a puml:Arrow; rdfs:label "up";                     rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up".
+puml:up-2                    a puml:Arrow; rdfs:label "up-2";                   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, length 2".
+puml:up-4                    a puml:Arrow; rdfs:label "up-4";                   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, length 4".
+puml:up-6                    a puml:Arrow; rdfs:label "up-6";                   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, length 6".
+puml:up-black                a puml:Arrow; rdfs:label "up-black";               rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, color black".
+puml:up-bold-nolabel-red     a puml:Arrow; rdfs:label "up-bold-nolabel-red";    rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, bold line, no label, color red".
+puml:up-bold-nolabel-green   a puml:Arrow; rdfs:label "up-bold-nolabel-green";  rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, bold line, no label, color green".
+puml:up-bold-nolabel-blue    a puml:Arrow; rdfs:label "up-bold-nolabel-blue";   rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, bold line, no label, color blue".
+puml:up-dashed               a puml:Arrow; rdfs:label "up-dashed";              rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, dashed line".
+puml:up-tri                  a puml:Arrow; rdfs:label "up-tri";                 rdfs:isDefinedBy puml:; rdfs:comment "Arrow: direction up, hollow triangle head".

@@ -1,0 +1,20 @@
+@prefix ex:   <http://example.org/> .
+@prefix lis:  <http://rds.posccaesar.org/ontology/lis14/rdl/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix puml: <http://plantuml.com/ontology#> .
+
+# Explicit inline. The field keeps the predicate and the PlantUML field colon.
+lis:Artefact a puml:Inline .
+ex:Compressor a owl:Class ; rdfs:subClassOf lis:Artefact .
+
+# No statements of its own, so it is inlined without puml:Inline.
+ex:Pump a owl:Class ; rdfs:subClassOf lis:Widget .
+
+# Has its own statement, so it stays a node and the arrow keeps its label.
+lis:Equipment rdfs:subClassOf lis:Artefact .
+ex:Turbine a owl:Class ; rdfs:subClassOf lis:Equipment .
+
+# Another property is inlined the same way, predicate name included.
+lis:Part a puml:Inline .
+ex:Housing a owl:Class ; rdfs:xClassOf lis:Part .

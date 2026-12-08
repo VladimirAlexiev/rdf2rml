@@ -164,6 +164,9 @@ labels:
     kind: topic
     description: Metaphactory, the metaphacts knowledge-graph platform.
     implies: [Industrial]
+  - name: Ontology
+    kind: topic
+    description: The PlantUML vocabulary (prefix puml:) that rdfpuml reads.
   - name: Organization
     kind: topic
     description: A company, society, or other organization.
@@ -344,6 +347,14 @@ items:
     sources:
       - {label: test/regression, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/regression/arrowStyles.png"}
       - {label: doc/img copy, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/arrowStyles.png"}
+      - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#arrow-customization"}
+  - id: all-arrows
+    title: Every arrow style in the ontology
+    image: test/arrows/all-arrows.png
+    description: "One edge for every puml:Arrow individual: direction, head, line, color, length, and nolabel, including hidden arrows."
+    tags: [arrow, color, direction, nolabel]
+    sources:
+      - {label: test/arrows, href: "https://github.com/VladimirAlexiev/rdf2rml/tree/master/test/arrows"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#arrow-customization"}
   - id: arrow-color-ciq
     title: A few arrows picked out in color
@@ -915,3 +926,12 @@ items:
     tags: [unicode, hand-crafted]
     sources:
       - {label: test/unicode, href: "https://github.com/VladimirAlexiev/rdf2rml/tree/master/test/unicode"}
+  - id: puml-ontology
+    title: PlantUML ontology
+    image: ontology/reference.png
+    description: "Reference page for the puml: vocabulary, generated with PyLODE from ontology/puml-ontology.ttl. Classes Inline, InlineProperty, NoReify, and Arrow; properties arrow, label, options, and stereotype; datatype noquote."
+    tags: [Ontology, hand-crafted]
+    sources:
+      - {label: puml-ontology.ttl, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/ontology/puml-ontology.ttl"}
+      - {label: ontology/index.html, href: "https://vladimiralexiev.github.io/rdf2rml/ontology/"}
+

@@ -36,6 +36,17 @@ button, input { font: inherit; }
   color: #f8f4ec;
   padding: 2.4rem 1.4rem 1.6rem;
 }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.site-logo {
+  height: 150px;
+  width: auto;
+  flex: none;
+}
 .site-header h1 {
   font-family: Fraunces, Georgia, serif;
   font-weight: 560;

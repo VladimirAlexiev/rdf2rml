@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" width="800" height="650">
+  <defs>
+    <radialGradient id="ball" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#1e8ae6"/>
+      <stop offset="0.55" stop-color="#0b5cc4"/>
+      <stop offset="1" stop-color="#063f94"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.25"/>
+    </linearGradient>
+    <g id="sphere">
+      <circle r="62" fill="url(#ball)" stroke="#063f94" stroke-width="3"/>
+      <ellipse cx="-20" cy="-26" rx="22" ry="13" transform="rotate(-38 -20 -26)" fill="url(#shine)"/>
+    </g>
+  </defs>
+
+  <!-- graph edges -->
+  <g stroke="#0b4fae" stroke-width="16" stroke-linecap="round" fill="none">
+    <line x1="130" y1="330" x2="300" y2="150"/>
+    <line x1="300" y1="150" x2="380" y2="232"/>
+    <line x1="130" y1="330" x2="635" y2="390"/>
+    <line x1="560" y1="350" x2="635" y2="390"/>
+  </g>
+
+  <!-- table (tabular source data) -->
+  <g>
+    <rect x="370" y="215" width="210" height="135" rx="10" fill="#fff" stroke="#0b4fae" stroke-width="14"/>
+    <rect x="384" y="229" width="54" height="30" fill="#c8102e"/>
+    <rect x="448" y="229" width="54" height="30" fill="#ffb400"/>
+    <rect x="512" y="229" width="54" height="30" fill="#0b4fae"/>
+    <g stroke="#0b4fae" stroke-width="8" stroke-linecap="round">
+      <line x1="384" y1="282" x2="566" y2="282"/>
+      <line x1="384" y1="318" x2="566" y2="318"/>
+      <line x1="443" y1="270" x2="443" y2="336"/>
+      <line x1="507" y1="270" x2="507" y2="336"/>
+    </g>
+  </g>
+
+  <!-- query braces: { ? } rising from the table -->
+  <g font-family="'Segoe UI Black','Segoe UI',Arial,sans-serif" font-weight="900" text-anchor="middle">
+    <text x="585" y="175" font-size="150" fill="#c8102e">{</text>
+    <text x="670" y="168" font-size="120" fill="#0b4fae">?</text>
+    <text x="755" y="175" font-size="150" fill="#ffb400">}</text>
+  </g>
+
+  <!-- nodes -->
+  <use href="#sphere" x="130" y="330"/>
+  <use href="#sphere" x="300" y="150"/>
+  <use href="#sphere" x="635" y="390"/>
+  <!-- one node is a variable -->
+  <text x="650" y="420" font-family="'Segoe UI Black','Segoe UI',Arial,sans-serif" font-weight="900"
+        font-size="78" fill="#fff" text-anchor="middle" opacity="0.95">?</text>
+
+  <!-- wordmark -->
+  <g font-family="'Segoe UI Black','Segoe UI',Arial,sans-serif" font-weight="900" font-size="128" letter-spacing="-3">
+    <text x="400" y="600" text-anchor="middle"><tspan fill="#0b4fae">rdf</tspan><tspan fill="#c8102e">2</tspan><tspan fill="#ffb400">sparql</tspan></text>
+  </g>
+</svg>

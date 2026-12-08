@@ -1,8 +1,12 @@
 ---
-title: rdf2sparql - Convert RDF examples to SPARQL queries (Ontotext Refine or TARQL)
-author: Vladimir Alexiev, Ontotext Corp
-date: 2025-01-22
+title: rdf2sparql - Convert RDF examples to SPARQL transformations
+author: Vladimir Alexiev, Graphwise (Ontotext)
+date: 2026-12-08
 ---
+
+::: {style="text-align: center"}
+![](../rdf2sparql.png){width=600px height=435px}
+:::
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
@@ -326,8 +330,10 @@ To process CSV/TSV with the generated SPARQL scripts, use the following steps.
 
 Process with `model.tarql` (variants for CSV or TSV):
 
-    tarql    model.tarql data.csv > data.ttl
-    tarql -t model.tarql data.tsv > data.ttl
+```
+tarql    model.tarql data.csv > data.ttl
+tarql -t model.tarql data.tsv > data.ttl
+```
 
 Process `model-ontorefine.ru` with Ontotext Refine:
 

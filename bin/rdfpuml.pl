@@ -436,6 +436,11 @@ sub noquote_lit {
 sub replace_inlines {
   # ?inline a puml:Inline
   map replace_inline($_), subjects(iri_curie("rdf:type"), iri_curie("puml:Inline"));
+  # rdfs:subClassOf of a class with no statements is inlined too (#34),
+  # even without an explicit puml:Inline. A class that has its own statements stays a node.
+  for my $o (objects(undef, iri_curie("rdfs:subClassOf"), 'resource')) {
+    replace_inline($o) if is_inline_type($o);
+  }
   # ?prop a puml:InlineProperty: inline all Objects of ?prop
   map {map replace_inline($_), grep is_iri($_), objects(undef, $_, undef)}
     subjects(iri_curie("rdf:type"), iri_curie("puml:InlineProperty"));

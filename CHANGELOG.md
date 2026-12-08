@@ -1,12 +1,30 @@
 # Changelog
 
+## 2026-12-08 puml ontology; rdf2sparql logo
+
+- Fix https://github.com/VladimirAlexiev/rdf2rml/issues/37
+- Add `ontology/puml-ontology.ttl` and the PyLODE page `ontology/index.html`
+- The arrow styles found in `doc/` and `test/` are individuals, plus three further combinations. `puml:options` carries several `skos:example` values
+- Each term has `rdfs:seeAlso` to the matching section of the rdfpuml doc and a gallery filter. `test/arrows` draws every arrow individual. `puml:noquote` is marked INTERNAL
+- Made rdf2sparql.png, rdf2sparql.svg logos
+
 ## 2026-12-07 rdfpuml: hyperlinks (`-link`)
 
 - Implement https://github.com/VladimirAlexiev/rdf2rml/issues/16
 - `-link` adds a PlantUML link on each class, property, inline value, and arrow label. Render SVG to click them
 - Hyperlink underlining is off, so several links on one row stay readable
-- With `-graph-color`, the legend name is a link to the graph IRI. PlantUML's hyperlink color overrides `<color:>` on the link text, so the graph color is a colored square in front of the link. Legend underlining is turned off separately, because `HyperlinkUnderline false` does not apply there
+- With `-graph-color`, the legend name is a link to the graph IRI. PlantUML's hyperlink color overrides `<color:>` on the link text, so the graph color is shown as a swatch (colored square) in front of the link. Legend underlining is turned off separately, because `HyperlinkUnderline false` does not apply there
 - Add `test/link` (icecream, pca, iof, ido-technician, graphs-sysPrefRef, graphs-hr)
+- External issue: [plantuml#3109](https://github.com/plantuml/plantuml/issues/3109) bad interaction of `<color>` and HyperlinkColor
+
+## 2026-12-07 rdfpuml: inline superclass (`rdfs:subClassOf`)
+
+- Fix https://github.com/VladimirAlexiev/rdf2rml/issues/34
+- A superclass with no statements is a field on the subclass (`ex:Compressor : rdfs:subClassOf lis:Artefact`). The field colon was missing for `rdfs:subClassOf`
+- The same class stays a node when it has statements of its own
+- Add `test/inline-class`
+- External issue: [attean#177](https://github.com/kasei/attean/issues/177) trouble with rdfpuml Reification query
+
 
 ## 2026-12-04 rdfpuml: RDF::Trine replaced by Attean
 
@@ -16,6 +34,7 @@
   - The reification query runs one pattern at a time on an in-memory copy, because Attean 0.041 does not finish the old 11-arm UNION
 - Add `test/graphs-trig/trig11.trig`
 - See https://github.com/VladimirAlexiev/rdf2rml/tree/master/attean for a benchmark comparing several variants
+
 
 ## 2026-12-04 rdfpuml: `prefixes.ttl` is optional; logo
 - `@prefix` and `@base` in the data file are used for parsing and for URL shortening. `prefixes.ttl` is optional and is the shared block for a directory. Inline `rdf:type` lists are sorted by CURIE

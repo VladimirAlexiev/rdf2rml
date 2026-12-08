@@ -1,8 +1,12 @@
 ---
 title: rdfpuml - Convert RDF to PlantUML diagrams
-author: Vladimir Alexiev, Ontotext Corp
-date: 2023-06-02
+author: Vladimir Alexiev, Graphwise (Ontotext)
+date: 2026-12-08
 ---
+
+::: {style="text-align: center"}
+![](../rdfpuml.png){width=600px height=435px}
+:::
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
@@ -41,7 +45,7 @@ date: 2023-06-02
 # SYNOPSIS
 
     perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] [-link] file.trig|file.ttl  # makes file.puml
-    java -jar plantuml.jar -charset UTF-8 file.puml                           # makes file.png
+    java -jar plantuml.jar -charset UTF-8 file.puml                                   # makes file.png
 
 # DESCRIPTION
 
@@ -50,7 +54,7 @@ Converts an RDF Trig or Turtle file to a readable diagram using [PlantUML](http:
 ## Motivation
 
 The best way to understand RDF data schemas (ontologies, application profiles, RDF shapes) is with a diagram.
-Many RDF visualization tools exist, but they have shortcomings, eg
+Many RDF visualization tools exist, but they have shortcomings, eg:
 
 - Focus on large graphs, where the details are not easily visible
 - Visualization results are not satisfactory
@@ -88,24 +92,25 @@ Diagram readability is a prime concern. **rdfpuml** implements the following fea
 
 ## Prefixes
 
-A `.ttl` or `.trig` that declares the `@prefix` and `@base` lines it uses does not need `prefixes.ttl`.
-
-**rdfpuml** builds one Turtle document, in this order:
+**rdfpuml** builds one Turtle/Trig document, in this order:
 
 1. The built-in prefixes below.
 2. `prefixes.ttl` in the current directory, when that file exists.
 3. The file you passed.
 
+A `.ttl` or `.trig` that declares the `@prefix` and `@base` lines it uses does not need `prefixes.ttl`.
+However, using such a common file is a good idea if you have many related models in the same folder.
+
 The parser and the URL shortener both read that document.
-Relative IRIs are resolved against `@base`, and every stored IRI is absolute.
-The shortener then applies the same prefixes and the last `@base`, so instance URLs come back out short.
-A later `@prefix` or `@base` overrides an earlier one.
-A `@base` in the data file overrides the one in `prefixes.ttl`.
+- Relative IRIs are resolved against `@base`, and every stored IRI is absolute.
+- The shortener then applies the same prefixes and the last `@base`, so instance URLs come back out short.
+- A later `@prefix` or `@base` overrides an earlier one.
+- A `@base` in the data file overrides the one in `prefixes.ttl`.
 
 `prefixes.ttl` is the shared block for a directory.
-Use it when several files share the same prefixes and base, or when a file does not repeat them.
-`test/museum-object/dimensions.ttl` has no prefix lines and uses `@base <http://jpgm.getty.edu/>` from `prefixes.ttl`, so `<npg/object/23>` stays short.
-`test/museum-object/painting-support.ttl` declares `@base <https://linked.art/example/>` itself, so its IRIs shorten to `<object/16>`.
+Use it when several files share the same prefixes and base, so you don' thave to repeat them.
+- `test/museum-object/dimensions.ttl` has no prefix lines and uses `@base <http://jpgm.getty.edu/>` from `prefixes.ttl`, so `<npg/object/23>` stays short.
+- `test/museum-object/painting-support.ttl` declares `@base <https://linked.art/example/>` itself, so its IRIs shorten to `<object/16>`.
 
 You can also use `@base` to shorten instance URLs.
 For example, to get a nice output from the following IOF example (see [issue#49](https://github.com/VladimirAlexiev/rdf2rml/issues/49)):
@@ -136,6 +141,7 @@ Put these declarations in that data file, or in `prefixes.ttl` when several file
 @prefix qudt: <http://qudt.org/schema/qudt/>.
 @prefix unit: <http://qudt.org/vocab/unit/>.
 ```
+
 Many editors can use the https://prefix.cc service to add a namespace when a prefix is used, making this process easier.
 If you use a prefix (like `iof` above) that is not yet registered there, please take the time to do it.
 The services accepts only alphanumeric all-lowercase prefixes, and you can register only one per day.
@@ -143,53 +149,80 @@ The services accepts only alphanumeric all-lowercase prefixes, and you can regis
 ### Predefined Prefixes
 
 **rdfpuml** also predefines the following prefixes:
+```ttl
+@prefix puml:   <http://plantuml.com/ontology#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmx:   <http://purl.org/NET/cidoc-crm/ext#> .
+@prefix frbroo: <http://example.com/frbroo/> .
+@prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/> .
+@prefix crmsci: <http://www.ics.forth.gr/isl/crmsci/> .
+@prefix leak:   <http://data.ontotext.com/resource/leak/> .
+```
 
-    puml   => 'http://plantuml.com/ontology#'
-    rdf    => 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
-    rdfs   => 'http://www.w3.org/2000/01/rdf-schema#'
-    owl    => 'http://www.w3.org/2002/07/owl#'
-    skos   => 'http://www.w3.org/2004/02/skos/core#'
-    crm    => 'http://www.cidoc-crm.org/cidoc-crm/'
-    crmx   => 'http://purl.org/NET/cidoc-crm/ext#'
-    frbroo => 'http://example.com/frbroo/'
-    crmdig => 'http://www.ics.forth.gr/isl/CRMdig/'
-    crmsci => 'http://www.ics.forth.gr/isl/crmsci/'
-    leak   => 'http://data.ontotext.com/resource/leak/'
-
-`puml` is used for PlantUML formatting triples, see below.
-`rdfs` and `skos` are used to display node labels.
-The rest are used for reification (see below).
+- `puml` is used for PlantUML formatting triples, see [PlautUML ontology reference](https://vladimiralexiev.github.io/rdf2rml/ontology/) and the sections below.
+- `rdfs` and `skos` are used to display node labels.
+- The rest are used for reification (see below).
+  - `crm, crmx, frbroo, crmdig, crmsci` are ontologies in the cultural heritage domain.
+  - `leak` is an RDFization of the Panama Papers leaks in 2016 (see https://github.com/Ontotext-AD/leaks)
 
 ## Hyperlinks (`-link`)
 
+You can add clickable links representing the semantic URL of each diagram element (node, class, value that is an object, property, or relation):
 ```
 perl -S rdfpuml.pl -link file.ttl
+puml -tsvg file.puml
 ```
 
-Then render SVG (`puml -tsvg file.puml`). PNG has no clickable links.
+`-link` wraps every IRI in a PlantUML link. 
+- The visible text stays the CURIE. 
+- Clickable links are supported only in SVG, not PNG
+- Blank nodes are not linked
+- Underlining is turned off so the diagram stays readable (otherwise pretty much everything would have an underline).
+  This is done with `HyperlinkUnderline false` for fields, and `hyperlinkUnderlineThickness 0` for the legend.
+- Links open in a new tab: `svgLinkTarget _blank`
 
-`-link` wraps every IRI in a PlantUML link. The visible text stays the CURIE. Blank nodes are not linked. Underlining is turned off so a row with several links stays readable. Legend links ignore `HyperlinkUnderline`, so the legend style sets `hyperlinkUnderlineThickness 0`. Links open in a new tab (`svgLinkTarget _blank`):
-
+See [test/link](../test/link) for examples. Eg `icecream.puml` looks like this:
 ```
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
 skinparam HyperlinkColor black
 skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+<style>
+legend {hyperlinkUnderlineThickness 0}
+</style>
 
 class ex_jahoda as "ex:jahoda" [[https://example-icecream.org/jahoda]]
 ex_jahoda : {field} a [[https://example-icecream.org/Foobar ex:Foobar]], [[https://example-icecream.org/Vůně ex:Vůně]]
-ex_jahoda : {field} [[https://example-icecream.org/prop ex:prop]] [[https://example-icecream.org/Value ex:Value]] # the value
+class ex_Zmrzlina as "ex:Zmrzlina" [[https://example-icecream.org/Zmrzlina]]
 ex_jahoda -down-> ex_Zmrzlina : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
+ex_jahoda : {field} [[https://example-icecream.org/prop ex:prop]] [[https://example-icecream.org/Value ex:Value]] # the value
+ex_jahoda : {field} [[http://www.w3.org/2000/01/rdf-schema#label rdfs:label]] "jahoda"
+ex_Zmrzlina : {field} a [[http://www.w3.org/2000/01/rdf-schema#Class rdfs:Class]]
+@enduml
 ```
 
-See [test/link](../test/link).
+If you use `-link` together with `-graph-color` (see next), a small problem occurs:
+- `skinparam HyperlinkColor` sets the color of every link, so the `<color:>` tag corresponding to the graph is ignored.
+- So in this case we draw the graph color as a *swatch* (colored square) in front of each link
+- Text that is not a link (literals, the word `a` for rdf:type) doesn't use the swatch, and uses a plain `<color:>`
+- Graph names in the legend are links to the graph IRIs and use a swatch; a blank graph name is not a link.
 
-`skinparam HyperlinkColor` sets the color of every link, and a `<color:...>` tag does not override it (neither around the link nor inside the label). Together, `-link` and `-graph-color` therefore draw the graph color as a colored square in front of each link. Text that is not a link (literals, the word `a`) keeps the `<color>` wrap. Arrow strokes are unchanged. Graph names in the legend are links to the graph IRI, with the same colored square; a blank graph name is not a link.
-
+Eg this is from the [test/link/graphs-hr.svg](../test/link/graphs-hr.svg) example:
 ```
 legend bottom
 **Graph color**
- <color:#FF0000>■</color> [[https://graph.swissgrid.ch/graph/hr <graph/hr>]]
+ <color:#FF0000>■</color> [[https://example.org/graph/hr <graph/hr>]]
 endlegend
 ```
+
+![](../test/link/graphs-hr.svg)
 
 ## Trig or Turtle
 
@@ -235,6 +268,7 @@ Instead, use the `-graph-color` option to distinguish named graphs by color and 
 ```
 perl -S rdfpuml.pl -graph-color file.trig
 perl -S rdfpuml.pl -graph-color red,green,blue file.trig
+perl -S rdfpuml.pl -graph-color "ff0000,008000,0000ff" file.trig
 perl -S rdfpuml.pl -graph-color "#ff0000,#008000,#0000ff" file.trig
 ```
 
@@ -344,7 +378,6 @@ References:
 - `crm:E13_Attribute_Assignment` [at CIDOC CRM](https://cidoc-crm.org/taxonomy/term/37) and [at ResearchSpace](https://documentation.researchspace.org/resource/crm:E13_Attribute_Assignment)
 - [Offshore Leaks as LOD](https://github.com/Ontotext-AD/leaks), Github repo, Ontotext AD, 2016-05
 
-
 For CIDOC CRM we need a new extension `crmx:property` to point to the property being reified (the shortcut), similar to how `rdf:predicate` is used.
 Even for a specific CRM reification class like `E17_Type_Assignment`,
 the shortcut property is not fixed to `crm:P2_has_type`:
@@ -400,6 +433,8 @@ In addition, you can inline other nodes by using the following.
         <cona/event/competition> a puml:Inline.
         cona_contrib:10000000 a puml:Inline; rdfs:label "Getty Vocabulary Program".
 
+    `rdfs:subClassOf` of such a class is a field on the subclass (`ex:Compressor : rdfs:subClassOf lis:Artefact`), not a separate node. A class with no statements of its own is inlined the same way, without `a puml:Inline`. A class that has its own statements stays a node. See [test/inline-class](../test/inline-class).
+
 - `puml:InlineProperty`
 
     Declares a property to be inlined, i.e. all its objects are shown inlined, e.g.
@@ -410,13 +445,16 @@ In addition, you can inline other nodes by using the following.
     E.g. this is used in this complex diagram showing FrameNet nodes.
 
 ![](img/MS-Frame-complex.png)
+
 ## Labels
 
 Nodes can have labels: `puml:label, rdfs:label, skos:prefLabel`.
 
 - If a node is inlined, its label is added as a comment. If several nodes are inlined at the same property, all their comments are also gathered together.
 - If a node is shown normally, its label is shown amongst the other node attributes.
-- `puml:label` is used to give a label without any predicate (attribute) name. It's printed in red (but only if single-line). It's used with completely different meanings in **rdf2rml** (to specify a SQL table or join) and in **rdf2sparql** (to specify a row filter): I know this is a hack.
+- `puml:label` is used to give a label without any predicate (attribute) name.
+  It's printed in red (but only if single-line).
+  It's used with completely different meanings in **rdf2rml** (to specify a SQL table or join) and in **rdf2sparql** (to specify a row filter): I know this is a hack.
 
 ## Arrow Customization
 

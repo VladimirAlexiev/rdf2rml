@@ -1,0 +1,76 @@
+@startuml
+
+left to right direction
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class ex_from as "ex:from"
+class ex_dashed as "ex:dashed"
+ex_from -down[dashed]-> ex_dashed
+class ex_dotted_bold as "ex:dotted-bold"
+ex_from -down[dotted,bold]-> ex_dotted_bold
+class ex_down as "ex:down"
+ex_from -down-> ex_down
+class ex_down_3 as "ex:down-3"
+ex_from -down---> ex_down_3
+class ex_down_5 as "ex:down-5"
+ex_from -down-----> ex_down_5
+class ex_down_7 as "ex:down-7"
+ex_from -down-------> ex_down_7
+class ex_down_dashed_nolabel as "ex:down-dashed-nolabel"
+ex_from -down[dashed]-> ex_down_dashed_nolabel
+class ex_hidden as "ex:hidden"
+ex_from -down[hidden]-> ex_hidden
+class ex_hidden_left as "ex:hidden-left"
+ex_from -left[hidden]-> ex_hidden_left
+class ex_left as "ex:left"
+ex_from -left-> ex_left
+class ex_left_blue as "ex:left-blue"
+ex_from -left[#blue]-> ex_left_blue
+class ex_left_o_dotted as "ex:left-o-dotted"
+ex_from -left[dotted]-o ex_left_o_dotted
+class ex_none as "ex:none"
+ex_from -down- ex_none
+class ex_none_right as "ex:none-right"
+ex_from -right- ex_none_right
+class ex_right as "ex:right"
+ex_from -right-> ex_right
+class ex_right_7 as "ex:right-7"
+ex_from -right-------> ex_right_7
+class ex_right_9 as "ex:right-9"
+ex_from -right---------> ex_right_9
+class ex_star_right_bold as "ex:star-right-bold"
+ex_from -right[bold]-* ex_star_right_bold
+class ex_tri as "ex:tri"
+ex_from -down-|> ex_tri
+class ex_tri_up as "ex:tri-up"
+ex_from -up-|> ex_tri_up
+class ex_tri_up_2 as "ex:tri-up-2"
+ex_from -up--|> ex_tri_up_2
+class ex_up as "ex:up"
+ex_from -up-> ex_up
+class ex_up_2 as "ex:up-2"
+ex_from -up--> ex_up_2
+class ex_up_4 as "ex:up-4"
+ex_from -up----> ex_up_4
+class ex_up_6 as "ex:up-6"
+ex_from -up------> ex_up_6
+class ex_up_black as "ex:up-black"
+ex_from -up[#black]-> ex_up_black
+class ex_up_bold_1D4ED8 as "ex:up-bold-1D4ED8"
+ex_from -up[bold,#1D4ED8]-> ex_up_bold_1D4ED8
+class ex_up_bold_4ADE80 as "ex:up-bold-4ADE80"
+ex_from -up[bold,#4ADE80]-> ex_up_bold_4ADE80
+class ex_up_bold_C62828 as "ex:up-bold-C62828"
+ex_from -up[bold,#C62828]-> ex_up_bold_C62828
+class ex_up_bold_nolabel_1D4ED8 as "ex:up-bold-nolabel-1D4ED8"
+ex_from -up[bold,#1D4ED8]-> ex_up_bold_nolabel_1D4ED8
+class ex_up_bold_nolabel_4ADE80 as "ex:up-bold-nolabel-4ADE80"
+ex_from -up[bold,#4ADE80]-> ex_up_bold_nolabel_4ADE80
+class ex_up_bold_nolabel_C62828 as "ex:up-bold-nolabel-C62828"
+ex_from -up[bold,#C62828]-> ex_up_bold_nolabel_C62828
+class ex_up_dashed as "ex:up-dashed"
+ex_from -up[dashed]-> ex_up_dashed
+class ex_up_tri as "ex:up-tri"
+ex_from -up-|> ex_up_tri
+@enduml

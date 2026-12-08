@@ -1,0 +1,44 @@
+@prefix ex: <http://example.org/> .
+@prefix puml: <http://plantuml.com/ontology#> .
+
+[] puml:options """
+left to right direction
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+""" .
+
+ex:from puml:dashed ex:dashed .
+ex:from puml:dotted-bold ex:dotted-bold .
+ex:from puml:down ex:down .
+ex:from puml:down-3 ex:down-3 .
+ex:from puml:down-5 ex:down-5 .
+ex:from puml:down-7 ex:down-7 .
+ex:from puml:down-dashed-nolabel ex:down-dashed-nolabel .
+ex:from puml:hidden ex:hidden .
+ex:from puml:hidden-left ex:hidden-left .
+ex:from puml:left ex:left .
+ex:from puml:left-blue ex:left-blue .
+ex:from puml:left-o-dotted ex:left-o-dotted .
+ex:from puml:none ex:none .
+ex:from puml:none-right ex:none-right .
+ex:from puml:right ex:right .
+ex:from puml:right-7 ex:right-7 .
+ex:from puml:right-9 ex:right-9 .
+ex:from puml:star-right-bold ex:star-right-bold .
+ex:from puml:tri ex:tri .
+ex:from puml:tri-up ex:tri-up .
+ex:from puml:tri-up-2 ex:tri-up-2 .
+ex:from puml:up ex:up .
+ex:from puml:up-2 ex:up-2 .
+ex:from puml:up-4 ex:up-4 .
+ex:from puml:up-6 ex:up-6 .
+ex:from puml:up-black ex:up-black .
+ex:from puml:up-bold-1D4ED8 ex:up-bold-1D4ED8 .
+ex:from puml:up-bold-4ADE80 ex:up-bold-4ADE80 .
+ex:from puml:up-bold-C62828 ex:up-bold-C62828 .
+ex:from puml:up-bold-nolabel-1D4ED8 ex:up-bold-nolabel-1D4ED8 .
+ex:from puml:up-bold-nolabel-4ADE80 ex:up-bold-nolabel-4ADE80 .
+ex:from puml:up-bold-nolabel-C62828 ex:up-bold-nolabel-C62828 .
+ex:from puml:up-dashed ex:up-dashed .
+ex:from puml:up-tri ex:up-tri .

@@ -1,0 +1,19 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class ex_Compressor as "ex:Compressor"
+ex_Compressor : {field} a owl:Class
+ex_Compressor : {field} rdfs:subClassOf lis:Artefact
+class ex_Pump as "ex:Pump"
+ex_Pump : {field} a owl:Class
+ex_Pump : {field} rdfs:subClassOf lis:Widget
+class ex_Turbine as "ex:Turbine"
+ex_Turbine : {field} a owl:Class
+class lis_Equipment as "lis:Equipment"
+ex_Turbine -down-> lis_Equipment : rdfs:subClassOf
+class ex_Housing as "ex:Housing"
+ex_Housing : {field} a owl:Class
+ex_Housing : {field} rdfs:xClassOf lis:Part
+lis_Equipment : {field} rdfs:subClassOf lis:Artefact
+@enduml

@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="Vladimir Alexiev, Ontotext Corp" />
-  <meta name="dcterms.date" content="2023-06-02" />
+  <meta name="author" content="Vladimir Alexiev, Graphwise (Ontotext)" />
+  <meta name="dcterms.date" content="2026-12-08" />
   <title>rdfpuml - Convert RDF to PlantUML diagrams</title>
   <style>
     /* Default styles provided by pandoc.
@@ -178,9 +178,12 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">rdfpuml - Convert RDF to PlantUML diagrams</h1>
-<p class="author">Vladimir Alexiev, Ontotext Corp</p>
-<p class="date">2023-06-02</p>
+<p class="author">Vladimir Alexiev, Graphwise (Ontotext)</p>
+<p class="date">2026-12-08</p>
 </header>
+<div style="text-align: center">
+<p><img src="../rdfpuml.png" width="600" height="435" /></p>
+</div>
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 <p><strong>Table of Contents</strong></p>
 <ul>
@@ -225,12 +228,12 @@
 <!-- markdown-toc end -->
 <h1 id="synopsis">SYNOPSIS</h1>
 <pre><code>perl -S rdfpuml.pl [-graph-color[=color1,color2,...]] [-link] file.trig|file.ttl  # makes file.puml
-java -jar plantuml.jar -charset UTF-8 file.puml                           # makes file.png</code></pre>
+java -jar plantuml.jar -charset UTF-8 file.puml                                   # makes file.png</code></pre>
 <h1 id="description">DESCRIPTION</h1>
 <p>Converts an RDF Trig or Turtle file to a readable diagram using <a href="http://plantuml.com">PlantUML</a>.</p>
 <h2 id="motivation">Motivation</h2>
 <p>The best way to understand RDF data schemas (ontologies, application profiles, RDF shapes) is with a diagram.
-Many RDF visualization tools exist, but they have shortcomings, eg</p>
+Many RDF visualization tools exist, but they have shortcomings, eg:</p>
 <ul>
 <li>Focus on large graphs, where the details are not easily visible</li>
 <li>Visualization results are not satisfactory</li>
@@ -265,22 +268,23 @@ with a small amount of tweaking that can be done with <code>puml:</code> formatt
 <li>Add hyperlinks to nodes, properties, and arrow labels (<code>-link</code>). They are clickable in SVG</li>
 </ul>
 <h2 id="prefixes">Prefixes</h2>
-<p>A <code>.ttl</code> or <code>.trig</code> that declares the <code>@prefix</code> and <code>@base</code> lines it uses does not need <code>prefixes.ttl</code>.</p>
-<p><strong>rdfpuml</strong> builds one Turtle document, in this order:</p>
+<p><strong>rdfpuml</strong> builds one Turtle/Trig document, in this order:</p>
 <ol type="1">
 <li>The built-in prefixes below.</li>
 <li><code>prefixes.ttl</code> in the current directory, when that file exists.</li>
 <li>The file you passed.</li>
 </ol>
+<p>A <code>.ttl</code> or <code>.trig</code> that declares the <code>@prefix</code> and <code>@base</code> lines it uses does not need <code>prefixes.ttl</code>.
+However, using such a common file is a good idea if you have many related models in the same folder.</p>
 <p>The parser and the URL shortener both read that document.
-Relative IRIs are resolved against <code>@base</code>, and every stored IRI is absolute.
-The shortener then applies the same prefixes and the last <code>@base</code>, so instance URLs come back out short.
-A later <code>@prefix</code> or <code>@base</code> overrides an earlier one.
-A <code>@base</code> in the data file overrides the one in <code>prefixes.ttl</code>.</p>
+- Relative IRIs are resolved against <code>@base</code>, and every stored IRI is absolute.
+- The shortener then applies the same prefixes and the last <code>@base</code>, so instance URLs come back out short.
+- A later <code>@prefix</code> or <code>@base</code> overrides an earlier one.
+- A <code>@base</code> in the data file overrides the one in <code>prefixes.ttl</code>.</p>
 <p><code>prefixes.ttl</code> is the shared block for a directory.
-Use it when several files share the same prefixes and base, or when a file does not repeat them.
-<code>test/museum-object/dimensions.ttl</code> has no prefix lines and uses <code>@base &lt;http://jpgm.getty.edu/&gt;</code> from <code>prefixes.ttl</code>, so <code>&lt;npg/object/23&gt;</code> stays short.
-<code>test/museum-object/painting-support.ttl</code> declares <code>@base &lt;https://linked.art/example/&gt;</code> itself, so its IRIs shorten to <code>&lt;object/16&gt;</code>.</p>
+Use it when several files share the same prefixes and base, so you don’ thave to repeat them.
+- <code>test/museum-object/dimensions.ttl</code> has no prefix lines and uses <code>@base &lt;http://jpgm.getty.edu/&gt;</code> from <code>prefixes.ttl</code>, so <code>&lt;npg/object/23&gt;</code> stays short.
+- <code>test/museum-object/painting-support.ttl</code> declares <code>@base &lt;https://linked.art/example/&gt;</code> itself, so its IRIs shorten to <code>&lt;object/16&gt;</code>.</p>
 <p>You can also use <code>@base</code> to shorten instance URLs.
 For example, to get a nice output from the following IOF example (see <a href="https://github.com/VladimirAlexiev/rdf2rml/issues/49">issue#49</a>):</p>
 <pre class="ttl"><code>bfo:quality                  a owl:Class.
@@ -309,37 +313,68 @@ If you use a prefix (like <code>iof</code> above) that is not yet registered the
 The services accepts only alphanumeric all-lowercase prefixes, and you can register only one per day.</p>
 <h3 id="predefined-prefixes">Predefined Prefixes</h3>
 <p><strong>rdfpuml</strong> also predefines the following prefixes:</p>
-<pre><code>puml   =&gt; &#39;http://plantuml.com/ontology#&#39;
-rdf    =&gt; &#39;http://www.w3.org/1999/02/22-rdf-syntax-ns#&#39;
-rdfs   =&gt; &#39;http://www.w3.org/2000/01/rdf-schema#&#39;
-owl    =&gt; &#39;http://www.w3.org/2002/07/owl#&#39;
-skos   =&gt; &#39;http://www.w3.org/2004/02/skos/core#&#39;
-crm    =&gt; &#39;http://www.cidoc-crm.org/cidoc-crm/&#39;
-crmx   =&gt; &#39;http://purl.org/NET/cidoc-crm/ext#&#39;
-frbroo =&gt; &#39;http://example.com/frbroo/&#39;
-crmdig =&gt; &#39;http://www.ics.forth.gr/isl/CRMdig/&#39;
-crmsci =&gt; &#39;http://www.ics.forth.gr/isl/crmsci/&#39;
-leak   =&gt; &#39;http://data.ontotext.com/resource/leak/&#39;</code></pre>
-<p><code>puml</code> is used for PlantUML formatting triples, see below.
-<code>rdfs</code> and <code>skos</code> are used to display node labels.
-The rest are used for reification (see below).</p>
+<pre class="ttl"><code>@prefix puml:   &lt;http://plantuml.com/ontology#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix owl:    &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix crm:    &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
+@prefix crmx:   &lt;http://purl.org/NET/cidoc-crm/ext#&gt; .
+@prefix frbroo: &lt;http://example.com/frbroo/&gt; .
+@prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
+@prefix crmsci: &lt;http://www.ics.forth.gr/isl/crmsci/&gt; .
+@prefix leak:   &lt;http://data.ontotext.com/resource/leak/&gt; .</code></pre>
+<ul>
+<li><code>puml</code> is used for PlantUML formatting triples, see <a href="https://vladimiralexiev.github.io/rdf2rml/ontology/">PlautUML ontology reference</a> and the sections below.</li>
+<li><code>rdfs</code> and <code>skos</code> are used to display node labels.</li>
+<li>The rest are used for reification (see below).
+<ul>
+<li><code>crm, crmx, frbroo, crmdig, crmsci</code> are ontologies in the cultural heritage domain.</li>
+<li><code>leak</code> is an RDFization of the Panama Papers leaks in 2016 (see https://github.com/Ontotext-AD/leaks)</li>
+</ul></li>
+</ul>
 <h2 id="hyperlinks--link">Hyperlinks (<code>-link</code>)</h2>
-<pre><code>perl -S rdfpuml.pl -link file.ttl</code></pre>
-<p>Then render SVG (<code>puml -tsvg file.puml</code>). PNG has no clickable links.</p>
-<p><code>-link</code> wraps every IRI in a PlantUML link. The visible text stays the CURIE. Blank nodes are not linked. Underlining is turned off so a row with several links stays readable. Legend links ignore <code>HyperlinkUnderline</code>, so the legend style sets <code>hyperlinkUnderlineThickness 0</code>. Links open in a new tab (<code>svgLinkTarget _blank</code>):</p>
-<pre><code>skinparam HyperlinkColor black
+<p>You can add clickable links representing the semantic URL of each diagram element (node, class, value that is an object, property, or relation):</p>
+<pre><code>perl -S rdfpuml.pl -link file.ttl
+puml -tsvg file.puml</code></pre>
+<p><code>-link</code> wraps every IRI in a PlantUML link.
+- The visible text stays the CURIE.
+- Clickable links are supported only in SVG, not PNG
+- Blank nodes are not linked
+- Underlining is turned off so the diagram stays readable (otherwise pretty much everything would have an underline).
+This is done with <code>HyperlinkUnderline false</code> for fields, and <code>hyperlinkUnderlineThickness 0</code> for the legend.
+- Links open in a new tab: <code>svgLinkTarget _blank</code></p>
+<p>See <a href="../test/link">test/link</a> for examples. Eg <code>icecream.puml</code> looks like this:</p>
+<pre><code>@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+skinparam HyperlinkColor black
 skinparam HyperlinkUnderline false
+skinparam svgLinkTarget _blank
+&lt;style&gt;
+legend {hyperlinkUnderlineThickness 0}
+&lt;/style&gt;
 
 class ex_jahoda as &quot;ex:jahoda&quot; [[https://example-icecream.org/jahoda]]
 ex_jahoda : {field} a [[https://example-icecream.org/Foobar ex:Foobar]], [[https://example-icecream.org/Vůně ex:Vůně]]
+class ex_Zmrzlina as &quot;ex:Zmrzlina&quot; [[https://example-icecream.org/Zmrzlina]]
+ex_jahoda -down-&gt; ex_Zmrzlina : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]
 ex_jahoda : {field} [[https://example-icecream.org/prop ex:prop]] [[https://example-icecream.org/Value ex:Value]] # the value
-ex_jahoda -down-&gt; ex_Zmrzlina : [[http://www.w3.org/2000/01/rdf-schema#subClassOf rdfs:subClassOf]]</code></pre>
-<p>See <a href="../test/link">test/link</a>.</p>
-<p><code>skinparam HyperlinkColor</code> sets the color of every link, and a <code>&lt;color:...&gt;</code> tag does not override it (neither around the link nor inside the label). Together, <code>-link</code> and <code>-graph-color</code> therefore draw the graph color as a colored square in front of each link. Text that is not a link (literals, the word <code>a</code>) keeps the <code>&lt;color&gt;</code> wrap. Arrow strokes are unchanged. Graph names in the legend are links to the graph IRI, with the same colored square; a blank graph name is not a link.</p>
+ex_jahoda : {field} [[http://www.w3.org/2000/01/rdf-schema#label rdfs:label]] &quot;jahoda&quot;
+ex_Zmrzlina : {field} a [[http://www.w3.org/2000/01/rdf-schema#Class rdfs:Class]]
+@enduml</code></pre>
+<p>If you use <code>-link</code> together with <code>-graph-color</code> (see next), a small problem occurs:
+- <code>skinparam HyperlinkColor</code> sets the color of every link, so the <code>&lt;color:&gt;</code> tag corresponding to the graph is ignored.
+- So in this case we draw the graph color as a <em>swatch</em> (colored square) in front of each link
+- Text that is not a link (literals, the word <code>a</code> for rdf:type) doesn’t use the swatch, and uses a plain <code>&lt;color:&gt;</code>
+- Graph names in the legend are links to the graph IRIs and use a swatch; a blank graph name is not a link.</p>
+<p>Eg this is from the <a href="../test/link/graphs-hr.svg">test/link/graphs-hr.svg</a> example:</p>
 <pre><code>legend bottom
 **Graph color**
- &lt;color:#FF0000&gt;■&lt;/color&gt; [[https://graph.swissgrid.ch/graph/hr &lt;graph/hr&gt;]]
+ &lt;color:#FF0000&gt;■&lt;/color&gt; [[https://example.org/graph/hr &lt;graph/hr&gt;]]
 endlegend</code></pre>
+<p><img src="../test/link/graphs-hr.svg" /></p>
 <h2 id="trig-or-turtle">Trig or Turtle</h2>
 <p>The same models can be used to make both:
 - Diagrams using <code>rdfpuml</code> (this tool)
@@ -371,6 +406,7 @@ Annotating every edge/literal with its graph name adds too much textual clutter:
 <p>Instead, use the <code>-graph-color</code> option to distinguish named graphs by color and add a legend at the bottom:</p>
 <pre><code>perl -S rdfpuml.pl -graph-color file.trig
 perl -S rdfpuml.pl -graph-color red,green,blue file.trig
+perl -S rdfpuml.pl -graph-color &quot;ff0000,008000,0000ff&quot; file.trig
 perl -S rdfpuml.pl -graph-color &quot;#ff0000,#008000,#0000ff&quot; file.trig</code></pre>
 <ul>
 <li>If a comma-separated list of PlantUML color names (e.g. <code>red,green,blue</code>) or hex codes (e.g. <code>#ff0000,#008000,#0000ff</code> or <code>ff0000,008000,0000ff</code>) is given, those colors are used in order of graph appearance.
@@ -495,20 +531,23 @@ In addition, you can inline other nodes by using the following.</p>
 <p>Shows a single node inline.
 This is used quite often for lookup values, e.g.</p>
 <pre><code>  &lt;cona/event/competition&gt; a puml:Inline.
-  cona_contrib:10000000 a puml:Inline; rdfs:label &quot;Getty Vocabulary Program&quot;.</code></pre></li>
+  cona_contrib:10000000 a puml:Inline; rdfs:label &quot;Getty Vocabulary Program&quot;.</code></pre>
+<p><code>rdfs:subClassOf</code> of such a class is a field on the subclass (<code>ex:Compressor : rdfs:subClassOf lis:Artefact</code>), not a separate node. A class with no statements of its own is inlined the same way, without <code>a puml:Inline</code>. A class that has its own statements stays a node. See <a href="../test/inline-class">test/inline-class</a>.</p></li>
 <li><p><code>puml:InlineProperty</code></p>
 <p>Declares a property to be inlined, i.e. all its objects are shown inlined, e.g.</p>
 <pre><code>  fn:annotationSetFrame a puml:InlineProperty.
   fn:annotationSetLU    a puml:InlineProperty.</code></pre>
 <p>E.g. this is used in this complex diagram showing FrameNet nodes.</p></li>
 </ul>
-<p><img src="img/MS-Frame-complex.png" />
-## Labels</p>
+<p><img src="img/MS-Frame-complex.png" /></p>
+<h2 id="labels">Labels</h2>
 <p>Nodes can have labels: <code>puml:label, rdfs:label, skos:prefLabel</code>.</p>
 <ul>
 <li>If a node is inlined, its label is added as a comment. If several nodes are inlined at the same property, all their comments are also gathered together.</li>
 <li>If a node is shown normally, its label is shown amongst the other node attributes.</li>
-<li><code>puml:label</code> is used to give a label without any predicate (attribute) name. It’s printed in red (but only if single-line). It’s used with completely different meanings in <strong>rdf2rml</strong> (to specify a SQL table or join) and in <strong>rdf2sparql</strong> (to specify a row filter): I know this is a hack.</li>
+<li><code>puml:label</code> is used to give a label without any predicate (attribute) name.
+It’s printed in red (but only if single-line).
+It’s used with completely different meanings in <strong>rdf2rml</strong> (to specify a SQL table or join) and in <strong>rdf2sparql</strong> (to specify a row filter): I know this is a hack.</li>
 </ul>
 <h2 id="arrow-customization">Arrow Customization</h2>
 <p><strong>rdfpuml</strong> allows you to customize arrows by using properties like <code>puml:DIR-HEAD-LINE-NOLABEL-COLOR-LEN</code>.
