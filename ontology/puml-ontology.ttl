@@ -3,24 +3,31 @@
 @prefix gallery: <https://vladimiralexiev.github.io/rdf2rml/gallery/?t=>.
 
 @prefix dct:     <http://purl.org/dc/terms/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema:  <http://schema.org/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 puml: a owl:Ontology;
   rdfs:label "PlantUML ontology";
-  dct:description "rdfpuml draws PlantUML object/class diagrams from RDF. This ontology defines terms used as special drawing instructions.";
-  dct:author <https://orcid.org/0000-0001-7508-7428>;
+  rdfs:comment "rdfpuml draws PlantUML object/class diagrams from RDF. This ontology defines terms used as special drawing instructions.";
+  vann:preferredNamespacePrefix "puml" ;
+  vann:preferredNamespaceUri "http://plantuml.com/ontology#";
+  dct:creator "Vladimir Alexiev, Graphwise (Ontotext)", <https://orcid.org/0000-0001-7508-7428>;
+  # schema:creator [
+  #   schema:identifier <https://orcid.org/0000-0001-7508-7428>;
+  #   schema:name "Vladimir Alexiev";
+  #   schema:affiliation [
+  #     schema:name "Graphwise (Ontotext)";
+  #     schema:url <https://graphwise.ai>]];
   dct:created "2026-12-08"^^xsd:date;
   dct:issued  "2026-12-08"^^xsd:date;
+  owl:versionInfo "1.0";
   rdfs:seeAlso doc:, gallery:.
-
-<https://orcid.org/0000-0001-7508-7428> a schema:Person;
-  schema:name "Vladimir Alexiev";
-  schema:affiliation "Graphwise (Ontotext)". 
 
 puml:Inline a owl:Class;
   rdfs:label "Inline";

@@ -384,6 +384,14 @@
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
+    "https://schema.org/creator": [
+      {
+        "@id": "https://orcid.org/0000-0001-7508-7428"
+      },
+      {
+        "@value": "Vladimir Alexiev, Graphwise (Ontotext)"
+      }
+    ],
     "https://schema.org/dateCreated": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
@@ -432,6 +440,21 @@
           </div>
           <div>
             <dt>
+              <a class="hover_property" href="http://purl.org/dc/terms/creator" title="An entity responsible for making the resource. Defined in DCMI Metadata Terms">Creator</a>
+            </dt>
+            <dd>
+              <ul class="pylodelitlist">
+                <li>
+                  <span>
+                    <a href="https://orcid.org/0000-0001-7508-7428">https://orcid.org/0000-0001-7508-7428</a>
+                  </span>
+                </li>
+                <li><p>Vladimir Alexiev, Graphwise (Ontotext)</p></li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/created" title="Date of creation of the resource. Defined in DCMI Metadata Terms">Date Created</a>
             </dt>
             <dd><p>2026-12-08</p></dd>
@@ -441,6 +464,26 @@
               <a class="hover_property" href="http://purl.org/dc/terms/issued" title="Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty. Defined in DCMI Metadata Terms">Date Issued</a>
             </dt>
             <dd><p>2026-12-08</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
+            </dt>
+            <dd><p>1.0</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://purl.org/vocab/vann/preferredNamespacePrefix" title="None. Defined in None">Preferred Namespace Prefix</a>
+            </dt>
+            <dd><p>puml</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://purl.org/vocab/vann/preferredNamespaceUri" title="None. Defined in None">Preferred Namespace Uri</a>
+            </dt>
+            <dd>
+              <a href="http://plantuml.com/ontology#">puml:</a>
+            </dd>
           </div>
           <div>
             <dt>
@@ -461,14 +504,6 @@
                   <a href="https://vladimiralexiev.github.io/rdf2rml/gallery/?t=">gallery:</a>
                 </li>
               </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>
-              <a class="hover_property" href="http://purl.org/dc/terms/author" title="None. Defined in None">Author</a>
-            </dt>
-            <dd>
-              <a href="https://orcid.org/0000-0001-7508-7428">https://orcid.org/0000-0001-7508-7428</a>
             </dd>
           </div>
         </dl>
@@ -1168,13 +1203,13 @@ endlegend
           <dd>
             <code>http://www.w3.org/2000/01/rdf-schema#</code>
           </dd>
-          <dt id="schema">schema</dt>
-          <dd>
-            <code>http://schema.org/</code>
-          </dd>
           <dt id="skos">skos</dt>
           <dd>
             <code>http://www.w3.org/2004/02/skos/core#</code>
+          </dd>
+          <dt id="vann">vann</dt>
+          <dd>
+            <code>http://purl.org/vocab/vann/</code>
           </dd>
           <dt id="xsd">xsd</dt>
           <dd>
@@ -1321,10 +1356,10 @@ endlegend
               <a href="#rdfs">rdfs</a>
             </li>
             <li>
-              <a href="#schema">schema</a>
+              <a href="#skos">skos</a>
             </li>
             <li>
-              <a href="#skos">skos</a>
+              <a href="#vann">vann</a>
             </li>
             <li>
               <a href="#xsd">xsd</a>

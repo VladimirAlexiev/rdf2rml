@@ -272,7 +272,7 @@ items:
     title: CONA relationship reification
     image: doc/img/CONA-arel-Reification.png
     description: "A Getty CONA relationship drawn as a UML association: the shortcut property is the arrow, and the reification node hangs off it with the three addressing properties."
-    tags: [Getty, Cultural-Heritage, reification, CIDOC-CRM, hand-crafted]
+    tags: [Getty, Cultural-Heritage, reification, CIDOC-CRM]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/CONA-arel-Reification.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#reification"}
@@ -280,7 +280,7 @@ items:
     title: CONA titles kept as normal edges
     image: doc/img/CONA-titles-NoReify.png
     description: "Two reified relations between the same nodes is the practical maximum. Further relations are marked puml:NoReify and drawn as ordinary arrows."
-    tags: [Getty, Cultural-Heritage, reification, hand-crafted]
+    tags: [Getty, Cultural-Heritage, reification]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/CONA-titles-NoReify.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#reification"}
@@ -288,7 +288,7 @@ items:
     title: CONA type assignment
     image: doc/img/CONA-types-reification.png
     description: "The tool can depict reification using rdf:Statement and various other constructs, in this case crm:E17_Type_Assignment. The shortcut reads as a normal type edge; the assignment node carries who assigned it and the other statement metadata."
-    tags: [Getty, Cultural-Heritage, reification, CIDOC-CRM, hand-crafted]
+    tags: [Getty, Cultural-Heritage, reification, CIDOC-CRM]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/CONA-types-reification.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#reification"}
@@ -320,7 +320,7 @@ items:
     title: FrameNet annotation sets
     image: doc/img/MS-Frame-complex.png
     description: "Multisensor FrameNet. Lookup nodes such as annotation-set frames are declared puml:InlineProperty, so a large linguistic model stays in fewer boxes. nif:oliaLink is sent upward for every use of that property."
-    tags: [FrameNet, Linguistics, inline, arrow, direction, hand-crafted]
+    tags: [FrameNet, Linguistics, inline, arrow, direction]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/MS-Frame-complex.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#inlines"}
@@ -335,7 +335,7 @@ items:
     title: Several labels on one arrow
     image: doc/img/CONA-arel-replaced-MultipleArrowLabels.png
     description: Getty CONA. Repeated properties between the same two nodes, including inverses, are collected onto a single arrow with one label per property.
-    tags: [Getty, Cultural-Heritage, parallel-arrows, arrow, hand-crafted]
+    tags: [Getty, Cultural-Heritage, parallel-arrows, arrow]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/CONA-arel-replaced-MultipleArrowLabels.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#parallel-arrows"}
@@ -360,7 +360,7 @@ items:
     title: A few arrows picked out in color
     image: doc/img/colorArrow-ciq-cropped.png
     description: Cropped example with four colored arrows (one green, three red) among otherwise default edges.
-    tags: [arrow, color, hand-crafted]
+    tags: [arrow, color]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/colorArrow-ciq-cropped.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#arrow-customization"}
@@ -384,7 +384,7 @@ items:
     title: Vertical arrow length
     image: doc/img/arrowLen.png
     description: Lengths 1 through 7 on up and down arrows, which is how you open space without a hidden edge. Horizontal arrows ignore LEN.
-    tags: [arrow, direction, layout, hand-crafted]
+    tags: [arrow, direction, layout]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/arrowLen.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#arrow-customization"}
@@ -399,7 +399,7 @@ items:
     title: Getty vocabularies, ordered collections
     image: doc/img/GVP-ordered-collection-Stereotype.png
     description: Guide terms, concepts, and thesaurus arrays with stereotypes such as (G,green) and (C,lightblue). The color is required; otherwise the letter leaks into the label.
-    tags: [Getty, Cultural-Heritage, stereotype, hand-crafted]
+    tags: [Getty, Cultural-Heritage, stereotype]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/GVP-ordered-collection-Stereotype.png"}
       - {label: rdfpuml.md, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/rdfpuml.md#stereotypes-and-colored-circles"}
@@ -416,7 +416,7 @@ items:
     title: Web Annotation complete example
     image: doc/img/OA-eg41.png
     description: "W3C Web Annotation example 41. About ten nodes on the right are blank, including a tiny rdf:List cell that only has rdf:first and rdf:rest."
-    tags: [Web-Annotation, Annotation, blank-node, hand-crafted]
+    tags: [Web-Annotation, Annotation, blank-node]
     sources:
       - {label: doc/img, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/doc/img/OA-eg41.png"}
       - {label: annotation model, href: "https://www.w3.org/TR/annotation-model/#h-complete-example"}
@@ -615,7 +615,7 @@ items:
   - id: permid-simple
     title: PermID, simplified model
     image: test/permid/permid-model-simple.png
-    description: The organization–person–instrument picture from permid.org, redrawn with rdfpuml.
+    description: The organization–person–instrument picture from permid.org.
     tags: [PermID, Finance, Organization, Person, hand-crafted]
     sources:
       - {label: test/permid, href: "https://github.com/VladimirAlexiev/rdf2rml/tree/master/test/permid#simplified-model"}
@@ -861,8 +861,8 @@ items:
   - id: aas
     title: Asset Administration Shell converter
     image: test/external/AAS-Convertor.png
-    description: "Metaphactory's AAS conversion UI, by Hossein Rimaz. It is not an rdfpuml diagram. It is here because the project hopes to collaborate on semantic models of Asset Administration Shell data."
-    tags: [Metaphactory, Industrial, mapping, hand-crafted, external]
+    description: "Metaphactory's AAS conversion UI, by Hossein Rimaz. The project hopes to collaborate on semantic models of Asset Administration Shell data."
+    tags: [Metaphactory, Industrial, mapping, external]
     sources:
       - {label: test/external, href: "https://github.com/VladimirAlexiev/rdf2rml/blob/master/test/external/AAS-Convertor.png"}
       - {label: AAS conversion, href: "https://aas.metaphacts.cloud/conversion/"}
