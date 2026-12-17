@@ -2,144 +2,144 @@
 hide empty members
 hide circle
 skinparam classAttributeIconSize 0
-class __b7354e2cff9f611f1a69ed52fe5868651 as " "
-__b7354e2cff9f611f1a69ed52fe5868651 : {field} a rr:ObjectMap
-__b7354e2cff9f611f1a69ed52fe5868651 : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}/name"
-__b7354e2cff9f611f1a69ed52fe5868651 : {field} rr:termType rr:IRI
-class __b7355aef4f9f611f1a69e964515c2a416 as " "
-__b7355aef4f9f611f1a69e964515c2a416 : {field} a rr:ObjectMap
-__b7355aef4f9f611f1a69e964515c2a416 : {field} rr:template "{department}"
-__b7355aef4f9f611f1a69e964515c2a416 : {field} rr:termType rr:Literal
-class __b7356e039f9f611f1a69ecfdd910164fd as " "
-__b7356e039f9f611f1a69ecfdd910164fd : {field} a rr:ObjectMap
-__b7356e039f9f611f1a69ecfdd910164fd : {field} rr:template "{description}"
-__b7356e039f9f611f1a69ecfdd910164fd : {field} rr:termType rr:Literal
-class __b73572193f9f611f1a69eeb7eda64a9d5 as " "
-__b73572193f9f611f1a69eeb7eda64a9d5 : {field} a rr:ObjectMap
-__b73572193f9f611f1a69eeb7eda64a9d5 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production"
-__b73572193f9f611f1a69eeb7eda64a9d5 : {field} rr:termType rr:IRI
-class __b73574841f9f611f1a69eac9dc9fe894e as " "
-__b73574841f9f611f1a69eac9dc9fe894e : {field} a rr:ObjectMap
-__b73574841f9f611f1a69eac9dc9fe894e : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id/{altnumid}"
-__b73574841f9f611f1a69eac9dc9fe894e : {field} rr:termType rr:IRI
-class __b73576fddf9f611f1a69ed406be98b651 as " "
-__b73576fddf9f611f1a69ed406be98b651 : {field} a rr:ObjectMap
-__b73576fddf9f611f1a69ed406be98b651 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/number"
-__b73576fddf9f611f1a69ed406be98b651 : {field} rr:termType rr:IRI
-class __b7357976df9f611f1a69e94ef337fdc26 as " "
-__b7357976df9f611f1a69e94ef337fdc26 : {field} a rr:ObjectMap
-__b7357976df9f611f1a69e94ef337fdc26 : {field} rr:template "http://vocab.getty.edu/aat/{classification.aatid}"
-__b7357976df9f611f1a69e94ef337fdc26 : {field} rr:termType rr:IRI
-class __b7357c0b8f9f611f1a69e82bfc97a31bb as " "
-__b7357c0b8f9f611f1a69e82bfc97a31bb : {field} a rr:ObjectMap
-__b7357c0b8f9f611f1a69e82bfc97a31bb : {field} rr:template "http://jpgm.getty.edu/object/status/{objectstatusid}"
-__b7357c0b8f9f611f1a69e82bfc97a31bb : {field} rr:termType rr:IRI
-class __b7357f132f9f611f1a69e808970672134 as " "
-__b7357f132f9f611f1a69e808970672134 : {field} a rr:ObjectMap
-__b7357f132f9f611f1a69e808970672134 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/type"
-__b7357f132f9f611f1a69e808970672134 : {field} rr:termType rr:IRI
-class __b73582404f9f611f1a69efbf0118a2a2a as " "
-__b73582404f9f611f1a69efbf0118a2a2a : {field} a rr:ObjectMap
-__b73582404f9f611f1a69efbf0118a2a2a : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id"
-__b73582404f9f611f1a69efbf0118a2a2a : {field} rr:termType rr:IRI
-class __b73585105f9f611f1a69ed7284eeac9d6 as " "
-__b73585105f9f611f1a69ed7284eeac9d6 : {field} a rr:ObjectMap
-__b73585105f9f611f1a69ed7284eeac9d6 : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}"
-__b73585105f9f611f1a69ed7284eeac9d6 : {field} rr:termType rr:IRI
-class __b7358902ef9f611f1a69eb5c7799547e4 as " "
-__b7358902ef9f611f1a69eb5c7799547e4 : {field} a rr:ObjectMap
-__b7358902ef9f611f1a69eb5c7799547e4 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/inscription"
-__b7358902ef9f611f1a69eb5c7799547e4 : {field} rr:termType rr:IRI
-class __b7358bab7f9f611f1a69eccfba55b0cdc as " "
-__b7358bab7f9f611f1a69eccfba55b0cdc : {field} a rr:ObjectMap
-__b7358bab7f9f611f1a69eccfba55b0cdc : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/marking"
-__b7358bab7f9f611f1a69eccfba55b0cdc : {field} rr:termType rr:IRI
-class __b7358e236f9f611f1a69eb1490377c9ce as " "
-__b7358e236f9f611f1a69eb1490377c9ce : {field} a rr:ObjectMap
-__b7358e236f9f611f1a69eb1490377c9ce : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/signature"
-__b7358e236f9f611f1a69eb1490377c9ce : {field} rr:termType rr:IRI
-class __b735984def9f611f1a69eaf8e30c5ba5c as " "
-__b735984def9f611f1a69eaf8e30c5ba5c : {field} a rr:ObjectMap
-__b735984def9f611f1a69eaf8e30c5ba5c : {field} rr:datatype xsd:decimal
-__b735984def9f611f1a69eaf8e30c5ba5c : {field} rr:template "{sortnumber}"
-__b735984def9f611f1a69eaf8e30c5ba5c : {field} rr:termType rr:Literal
-class __b7359ca70f9f611f1a69eb21d3345acca as " "
-__b7359ca70f9f611f1a69eb21d3345acca : {field} a rr:ObjectMap
-__b7359ca70f9f611f1a69eb21d3345acca : {field} rr:template "{culture}"
-__b7359ca70f9f611f1a69eb21d3345acca : {field} rr:termType rr:Literal
-class __b735a5f4df9f611f1a69edf45aadb6315 as " "
-__b735a5f4df9f611f1a69edf45aadb6315 : {field} a rr:ObjectMap
-__b735a5f4df9f611f1a69edf45aadb6315 : {field} rr:template "{objectid}"
-__b735a5f4df9f611f1a69edf45aadb6315 : {field} rr:termType rr:Literal
-class __b735adc63f9f611f1a69eb5f5e5923ab0 as " "
-__b735adc63f9f611f1a69eb5f5e5923ab0 : {field} a rr:ObjectMap
-__b735adc63f9f611f1a69eb5f5e5923ab0 : {field} rr:template "http://jpgm.getty.edu/id/type/urlify{description}"
-__b735adc63f9f611f1a69eb5f5e5923ab0 : {field} rr:termType rr:IRI
-class __b735b0638f9f611f1a69ef8ce8689d0b7 as " "
-__b735b0638f9f611f1a69ef8ce8689d0b7 : {field} a rr:ObjectMap
-__b735b0638f9f611f1a69ef8ce8689d0b7 : {field} rr:template "{altnum}"
-__b735b0638f9f611f1a69ef8ce8689d0b7 : {field} rr:termType rr:Literal
-class __b735b976af9f611f1a69e838532db8d3e as " "
-__b735b976af9f611f1a69e838532db8d3e : {field} a rr:ObjectMap
-__b735b976af9f611f1a69e838532db8d3e : {field} rr:template "{inscribed}"
-__b735b976af9f611f1a69e838532db8d3e : {field} rr:termType rr:Literal
-class __b735c2733f9f611f1a69e94164427e508 as " "
-__b735c2733f9f611f1a69e94164427e508 : {field} a rr:ObjectMap
-__b735c2733f9f611f1a69e94164427e508 : {field} rr:template "{markings}"
-__b735c2733f9f611f1a69e94164427e508 : {field} rr:termType rr:Literal
-class __b735cb618f9f611f1a69ef54f9857d29a as " "
-__b735cb618f9f611f1a69ef54f9857d29a : {field} a rr:ObjectMap
-__b735cb618f9f611f1a69ef54f9857d29a : {field} rr:template "{objectnumber}"
-__b735cb618f9f611f1a69ef54f9857d29a : {field} rr:termType rr:Literal
-class __b735d3a66f9f611f1a69ee1a326c86519 as " "
-__b735d3a66f9f611f1a69ee1a326c86519 : {field} a rr:ObjectMap
-__b735d3a66f9f611f1a69ee1a326c86519 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/culture/{objcontextid}"
-__b735d3a66f9f611f1a69ee1a326c86519 : {field} rr:termType rr:IRI
-class __b735d61eef9f611f1a69e82b7c80156ea as " "
-__b735d61eef9f611f1a69e82b7c80156ea : {field} a rr:ObjectMap
-__b735d61eef9f611f1a69e82b7c80156ea : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production/date"
-__b735d61eef9f611f1a69e82b7c80156ea : {field} rr:termType rr:IRI
-class __b735dd79ff9f611f1a69ead6cca9d3a8b as " "
-__b735dd79ff9f611f1a69ead6cca9d3a8b : {field} a rr:ObjectMap
-__b735dd79ff9f611f1a69ead6cca9d3a8b : {field} rr:template "{dated}"
-__b735dd79ff9f611f1a69ead6cca9d3a8b : {field} rr:termType rr:Literal
-class __b735e0338f9f611f1a69eca11cd699e29 as " "
-__b735e0338f9f611f1a69eca11cd699e29 : {field} a rr:ObjectMap
-__b735e0338f9f611f1a69eca11cd699e29 : {field} rr:datatype xsd:gYear
-__b735e0338f9f611f1a69eca11cd699e29 : {field} rr:template "{datebegin}"
-__b735e0338f9f611f1a69eca11cd699e29 : {field} rr:termType rr:Literal
-class __b735e313cf9f611f1a69ecf8a7ccf29a0 as " "
-__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} a rr:ObjectMap
-__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} rr:datatype xsd:gYear
-__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} rr:template "{dateend}"
-__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} rr:termType rr:Literal
-class __b735ed1c7f9f611f1a69ec6b929892ca2 as " "
-__b735ed1c7f9f611f1a69ec6b929892ca2 : {field} a rr:ObjectMap
-__b735ed1c7f9f611f1a69ec6b929892ca2 : {field} rr:template "{signed}"
-__b735ed1c7f9f611f1a69ec6b929892ca2 : {field} rr:termType rr:Literal
-class __b735f6f8df9f611f1a69ea754c35228c2 as " "
-__b735f6f8df9f611f1a69ea754c35228c2 : {field} a rr:ObjectMap
-__b735f6f8df9f611f1a69ea754c35228c2 : {field} rr:template "{objectname}"
-__b735f6f8df9f611f1a69ea754c35228c2 : {field} rr:termType rr:Literal
-class __b736076b7f9f611f1a69eca52e3d09847 as " "
-__b736076b7f9f611f1a69eca52e3d09847 : {field} a rr:ObjectMap
-__b736076b7f9f611f1a69eca52e3d09847 : {field} rr:template "{objectstatus}"
-__b736076b7f9f611f1a69eca52e3d09847 : {field} rr:termType rr:Literal
-class __b7360e03af9f611f1a69ec3cfd31daf50 as " "
-__b7360e03af9f611f1a69ec3cfd31daf50 : {field} a rr:ObjectMap
-__b7360e03af9f611f1a69ec3cfd31daf50 : {field} rr:template "{classification}"
-__b7360e03af9f611f1a69ec3cfd31daf50 : {field} rr:termType rr:Literal
+class __bf092f006f9fc11f1b0b3ae9cf6e7651f as " "
+__bf092f006f9fc11f1b0b3ae9cf6e7651f : {field} a rr:ObjectMap
+__bf092f006f9fc11f1b0b3ae9cf6e7651f : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}/name"
+__bf092f006f9fc11f1b0b3ae9cf6e7651f : {field} rr:termType rr:IRI
+class __bf093a5e4f9fc11f1b0b3e8847f22a2f6 as " "
+__bf093a5e4f9fc11f1b0b3e8847f22a2f6 : {field} a rr:ObjectMap
+__bf093a5e4f9fc11f1b0b3e8847f22a2f6 : {field} rr:template "{department}"
+__bf093a5e4f9fc11f1b0b3e8847f22a2f6 : {field} rr:termType rr:Literal
+class __bf094beadf9fc11f1b0b3cbedb92ba103 as " "
+__bf094beadf9fc11f1b0b3cbedb92ba103 : {field} a rr:ObjectMap
+__bf094beadf9fc11f1b0b3cbedb92ba103 : {field} rr:template "{description}"
+__bf094beadf9fc11f1b0b3cbedb92ba103 : {field} rr:termType rr:Literal
+class __bf094fe08f9fc11f1b0b3e15cca0ff898 as " "
+__bf094fe08f9fc11f1b0b3e15cca0ff898 : {field} a rr:ObjectMap
+__bf094fe08f9fc11f1b0b3e15cca0ff898 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production"
+__bf094fe08f9fc11f1b0b3e15cca0ff898 : {field} rr:termType rr:IRI
+class __bf0952799f9fc11f1b0b3e5113e4d58a8 as " "
+__bf0952799f9fc11f1b0b3e5113e4d58a8 : {field} a rr:ObjectMap
+__bf0952799f9fc11f1b0b3e5113e4d58a8 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id/{altnumid}"
+__bf0952799f9fc11f1b0b3e5113e4d58a8 : {field} rr:termType rr:IRI
+class __bf0954f7af9fc11f1b0b3d262e2586ad5 as " "
+__bf0954f7af9fc11f1b0b3d262e2586ad5 : {field} a rr:ObjectMap
+__bf0954f7af9fc11f1b0b3d262e2586ad5 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/number"
+__bf0954f7af9fc11f1b0b3d262e2586ad5 : {field} rr:termType rr:IRI
+class __bf0957754f9fc11f1b0b3c6bcfa489157 as " "
+__bf0957754f9fc11f1b0b3c6bcfa489157 : {field} a rr:ObjectMap
+__bf0957754f9fc11f1b0b3c6bcfa489157 : {field} rr:template "http://vocab.getty.edu/aat/{classification.aatid}"
+__bf0957754f9fc11f1b0b3c6bcfa489157 : {field} rr:termType rr:IRI
+class __bf095a058f9fc11f1b0b3a361c1e4f776 as " "
+__bf095a058f9fc11f1b0b3a361c1e4f776 : {field} a rr:ObjectMap
+__bf095a058f9fc11f1b0b3a361c1e4f776 : {field} rr:template "http://jpgm.getty.edu/object/status/{objectstatusid}"
+__bf095a058f9fc11f1b0b3a361c1e4f776 : {field} rr:termType rr:IRI
+class __bf095caeaf9fc11f1b0b3f2c8e2769f3b as " "
+__bf095caeaf9fc11f1b0b3f2c8e2769f3b : {field} a rr:ObjectMap
+__bf095caeaf9fc11f1b0b3f2c8e2769f3b : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/type"
+__bf095caeaf9fc11f1b0b3f2c8e2769f3b : {field} rr:termType rr:IRI
+class __bf0960ab6f9fc11f1b0b3bb7c2d35b71b as " "
+__bf0960ab6f9fc11f1b0b3bb7c2d35b71b : {field} a rr:ObjectMap
+__bf0960ab6f9fc11f1b0b3bb7c2d35b71b : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id"
+__bf0960ab6f9fc11f1b0b3bb7c2d35b71b : {field} rr:termType rr:IRI
+class __bf0965048f9fc11f1b0b38a0509a4f263 as " "
+__bf0965048f9fc11f1b0b38a0509a4f263 : {field} a rr:ObjectMap
+__bf0965048f9fc11f1b0b38a0509a4f263 : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}"
+__bf0965048f9fc11f1b0b38a0509a4f263 : {field} rr:termType rr:IRI
+class __bf0969e0ef9fc11f1b0b3cbadcb53c778 as " "
+__bf0969e0ef9fc11f1b0b3cbadcb53c778 : {field} a rr:ObjectMap
+__bf0969e0ef9fc11f1b0b3cbadcb53c778 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/inscription"
+__bf0969e0ef9fc11f1b0b3cbadcb53c778 : {field} rr:termType rr:IRI
+class __bf096cdd3f9fc11f1b0b389a6a9bf335d as " "
+__bf096cdd3f9fc11f1b0b389a6a9bf335d : {field} a rr:ObjectMap
+__bf096cdd3f9fc11f1b0b389a6a9bf335d : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/marking"
+__bf096cdd3f9fc11f1b0b389a6a9bf335d : {field} rr:termType rr:IRI
+class __bf096fa65f9fc11f1b0b3f6b47d5e508a as " "
+__bf096fa65f9fc11f1b0b3f6b47d5e508a : {field} a rr:ObjectMap
+__bf096fa65f9fc11f1b0b3f6b47d5e508a : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/signature"
+__bf096fa65f9fc11f1b0b3f6b47d5e508a : {field} rr:termType rr:IRI
+class __bf0979dfef9fc11f1b0b3dd28ed8c0fae as " "
+__bf0979dfef9fc11f1b0b3dd28ed8c0fae : {field} a rr:ObjectMap
+__bf0979dfef9fc11f1b0b3dd28ed8c0fae : {field} rr:datatype xsd:decimal
+__bf0979dfef9fc11f1b0b3dd28ed8c0fae : {field} rr:template "{sortnumber}"
+__bf0979dfef9fc11f1b0b3dd28ed8c0fae : {field} rr:termType rr:Literal
+class __bf097e835f9fc11f1b0b3c9e5937ba46d as " "
+__bf097e835f9fc11f1b0b3c9e5937ba46d : {field} a rr:ObjectMap
+__bf097e835f9fc11f1b0b3c9e5937ba46d : {field} rr:template "{culture}"
+__bf097e835f9fc11f1b0b3c9e5937ba46d : {field} rr:termType rr:Literal
+class __bf09879cbf9fc11f1b0b3e5d6ba38678d as " "
+__bf09879cbf9fc11f1b0b3e5d6ba38678d : {field} a rr:ObjectMap
+__bf09879cbf9fc11f1b0b3e5d6ba38678d : {field} rr:template "{objectid}"
+__bf09879cbf9fc11f1b0b3e5d6ba38678d : {field} rr:termType rr:Literal
+class __bf098ff8af9fc11f1b0b3d88b3081d79a as " "
+__bf098ff8af9fc11f1b0b3d88b3081d79a : {field} a rr:ObjectMap
+__bf098ff8af9fc11f1b0b3d88b3081d79a : {field} rr:template "http://jpgm.getty.edu/id/type/urlify{description}"
+__bf098ff8af9fc11f1b0b3d88b3081d79a : {field} rr:termType rr:IRI
+class __bf09928f2f9fc11f1b0b39630da64c451 as " "
+__bf09928f2f9fc11f1b0b39630da64c451 : {field} a rr:ObjectMap
+__bf09928f2f9fc11f1b0b39630da64c451 : {field} rr:template "{altnum}"
+__bf09928f2f9fc11f1b0b39630da64c451 : {field} rr:termType rr:Literal
+class __bf099c21df9fc11f1b0b3bce6779a39d2 as " "
+__bf099c21df9fc11f1b0b3bce6779a39d2 : {field} a rr:ObjectMap
+__bf099c21df9fc11f1b0b3bce6779a39d2 : {field} rr:template "{inscribed}"
+__bf099c21df9fc11f1b0b3bce6779a39d2 : {field} rr:termType rr:Literal
+class __bf09a5786f9fc11f1b0b3b1e67366386d as " "
+__bf09a5786f9fc11f1b0b3b1e67366386d : {field} a rr:ObjectMap
+__bf09a5786f9fc11f1b0b3b1e67366386d : {field} rr:template "{markings}"
+__bf09a5786f9fc11f1b0b3b1e67366386d : {field} rr:termType rr:Literal
+class __bf09aeb94f9fc11f1b0b38ef6cc659e59 as " "
+__bf09aeb94f9fc11f1b0b38ef6cc659e59 : {field} a rr:ObjectMap
+__bf09aeb94f9fc11f1b0b38ef6cc659e59 : {field} rr:template "{objectnumber}"
+__bf09aeb94f9fc11f1b0b38ef6cc659e59 : {field} rr:termType rr:Literal
+class __bf09b8035f9fc11f1b0b39b32bc052744 as " "
+__bf09b8035f9fc11f1b0b39b32bc052744 : {field} a rr:ObjectMap
+__bf09b8035f9fc11f1b0b39b32bc052744 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/culture/{objcontextid}"
+__bf09b8035f9fc11f1b0b39b32bc052744 : {field} rr:termType rr:IRI
+class __bf09bab4af9fc11f1b0b3bc8768bc6b14 as " "
+__bf09bab4af9fc11f1b0b3bc8768bc6b14 : {field} a rr:ObjectMap
+__bf09bab4af9fc11f1b0b3bc8768bc6b14 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production/date"
+__bf09bab4af9fc11f1b0b3bc8768bc6b14 : {field} rr:termType rr:IRI
+class __bf09c230ff9fc11f1b0b3cdaf317e89d0 as " "
+__bf09c230ff9fc11f1b0b3cdaf317e89d0 : {field} a rr:ObjectMap
+__bf09c230ff9fc11f1b0b3cdaf317e89d0 : {field} rr:template "{dated}"
+__bf09c230ff9fc11f1b0b3cdaf317e89d0 : {field} rr:termType rr:Literal
+class __bf09c4b9bf9fc11f1b0b3ef4c0d66ad98 as " "
+__bf09c4b9bf9fc11f1b0b3ef4c0d66ad98 : {field} a rr:ObjectMap
+__bf09c4b9bf9fc11f1b0b3ef4c0d66ad98 : {field} rr:datatype xsd:gYear
+__bf09c4b9bf9fc11f1b0b3ef4c0d66ad98 : {field} rr:template "{datebegin}"
+__bf09c4b9bf9fc11f1b0b3ef4c0d66ad98 : {field} rr:termType rr:Literal
+class __bf09c7ab7f9fc11f1b0b3ad086544a4ce as " "
+__bf09c7ab7f9fc11f1b0b3ad086544a4ce : {field} a rr:ObjectMap
+__bf09c7ab7f9fc11f1b0b3ad086544a4ce : {field} rr:datatype xsd:gYear
+__bf09c7ab7f9fc11f1b0b3ad086544a4ce : {field} rr:template "{dateend}"
+__bf09c7ab7f9fc11f1b0b3ad086544a4ce : {field} rr:termType rr:Literal
+class __bf09d1111f9fc11f1b0b3fae978dddda2 as " "
+__bf09d1111f9fc11f1b0b3fae978dddda2 : {field} a rr:ObjectMap
+__bf09d1111f9fc11f1b0b3fae978dddda2 : {field} rr:template "{signed}"
+__bf09d1111f9fc11f1b0b3fae978dddda2 : {field} rr:termType rr:Literal
+class __bf09dc308f9fc11f1b0b3ba1aafbd5d23 as " "
+__bf09dc308f9fc11f1b0b3ba1aafbd5d23 : {field} a rr:ObjectMap
+__bf09dc308f9fc11f1b0b3ba1aafbd5d23 : {field} rr:template "{objectname}"
+__bf09dc308f9fc11f1b0b3ba1aafbd5d23 : {field} rr:termType rr:Literal
+class __bf09eb4e8f9fc11f1b0b39d407781fb30 as " "
+__bf09eb4e8f9fc11f1b0b39d407781fb30 : {field} a rr:ObjectMap
+__bf09eb4e8f9fc11f1b0b39d407781fb30 : {field} rr:template "{objectstatus}"
+__bf09eb4e8f9fc11f1b0b39d407781fb30 : {field} rr:termType rr:Literal
+class __bf09f1dfdf9fc11f1b0b3a65b94c88c47 as " "
+__bf09f1dfdf9fc11f1b0b3a65b94c88c47 : {field} a rr:ObjectMap
+__bf09f1dfdf9fc11f1b0b3a65b94c88c47 : {field} rr:template "{classification}"
+__bf09f1dfdf9fc11f1b0b3a65b94c88c47 : {field} rr:termType rr:Literal
 class _department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ as "<department/(departmentid)!P107i_is_current_or_former_member_of!500115988_agent>"
 _department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : {field} a rr:PredicateObjectMap
 _department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : {field} rr:object ulan:500115988-agent
 _department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : {field} rr:predicate crm:P107i_is_current_or_former_member_of
 class _department_departmentid_P131_is_identified_by_name_ as "<department/(departmentid)!P131_is_identified_by!name>"
 _department_departmentid_P131_is_identified_by_name_ : {field} a rr:PredicateObjectMap
-_department_departmentid_P131_is_identified_by_name_ -down-> __b7354e2cff9f611f1a69ed52fe5868651 : rr:objectMap
+_department_departmentid_P131_is_identified_by_name_ -down-> __bf092f006f9fc11f1b0b3ae9cf6e7651f : rr:objectMap
 _department_departmentid_P131_is_identified_by_name_ : {field} rr:predicate crm:P131_is_identified_by
 class _department_departmentid_name_P3_has_note_department_ as "<department/(departmentid)/name!P3_has_note!(department)>"
 _department_departmentid_name_P3_has_note_department_ : {field} a rr:PredicateObjectMap
-_department_departmentid_name_P3_has_note_department_ -down-> __b7355aef4f9f611f1a69e964515c2a416 : rr:objectMap
+_department_departmentid_name_P3_has_note_department_ -down-> __bf093a5e4f9fc11f1b0b3e8847f22a2f6 : rr:objectMap
 _department_departmentid_name_P3_has_note_department_ : {field} rr:predicate crm:P3_has_note
 class _id_type_label_Identifier_type_ as "<id/type/!label!Identifier_type>"
 _id_type_label_Identifier_type_ : {field} a rr:PredicateObjectMap
@@ -151,39 +151,39 @@ _id_type_urlify_description_inScheme_ : {field} rr:object <id/type/>
 _id_type_urlify_description_inScheme_ : {field} rr:predicate skos:inScheme
 class _id_type_urlify_description_prefLabel_description_ as "<id/type/urlify(description)!prefLabel!(description)>"
 _id_type_urlify_description_prefLabel_description_ : {field} a rr:PredicateObjectMap
-_id_type_urlify_description_prefLabel_description_ -down-> __b7356e039f9f611f1a69ecfdd910164fd : rr:objectMap
+_id_type_urlify_description_prefLabel_description_ -down-> __bf094beadf9fc11f1b0b3cbedb92ba103 : rr:objectMap
 _id_type_urlify_description_prefLabel_description_ : {field} rr:predicate skos:prefLabel
 class _object_objectid_P108i_was_produced_by_production_ as "<object/(objectid)!P108i_was_produced_by!production>"
 _object_objectid_P108i_was_produced_by_production_ : {field} a rr:PredicateObjectMap
-_object_objectid_P108i_was_produced_by_production_ -down-> __b73572193f9f611f1a69eeb7eda64a9d5 : rr:objectMap
+_object_objectid_P108i_was_produced_by_production_ -down-> __bf094fe08f9fc11f1b0b3e15cca0ff898 : rr:objectMap
 _object_objectid_P108i_was_produced_by_production_ : {field} rr:predicate crm:P108i_was_produced_by
 class _object_objectid_P1_is_identified_by_altnumid_ as "<object/(objectid)!P1_is_identified_by!(altnumid)>"
 _object_objectid_P1_is_identified_by_altnumid_ : {field} a rr:PredicateObjectMap
-_object_objectid_P1_is_identified_by_altnumid_ -down-> __b73574841f9f611f1a69eac9dc9fe894e : rr:objectMap
+_object_objectid_P1_is_identified_by_altnumid_ -down-> __bf0952799f9fc11f1b0b3e5113e4d58a8 : rr:objectMap
 _object_objectid_P1_is_identified_by_altnumid_ : {field} rr:predicate crm:P1_is_identified_by
 class _object_objectid_P1_is_identified_by_number_ as "<object/(objectid)!P1_is_identified_by!number>"
 _object_objectid_P1_is_identified_by_number_ : {field} a rr:PredicateObjectMap
-_object_objectid_P1_is_identified_by_number_ -down-> __b73576fddf9f611f1a69ed406be98b651 : rr:objectMap
+_object_objectid_P1_is_identified_by_number_ -down-> __bf0954f7af9fc11f1b0b3d262e2586ad5 : rr:objectMap
 _object_objectid_P1_is_identified_by_number_ : {field} rr:predicate crm:P1_is_identified_by
 class _object_objectid_P2_classification_classification_aatid_ as "<object/(objectid)!P2_classification!(classification.aatid)>"
 _object_objectid_P2_classification_classification_aatid_ : {field} a rr:PredicateObjectMap
-_object_objectid_P2_classification_classification_aatid_ -down-> __b7357976df9f611f1a69e94ef337fdc26 : rr:objectMap
+_object_objectid_P2_classification_classification_aatid_ -down-> __bf0957754f9fc11f1b0b3c6bcfa489157 : rr:objectMap
 _object_objectid_P2_classification_classification_aatid_ : {field} rr:predicate crmx:P2_classification
 class _object_objectid_P2_status_objectstatusid_ as "<object/(objectid)!P2_status!(objectstatusid)>"
 _object_objectid_P2_status_objectstatusid_ : {field} a rr:PredicateObjectMap
-_object_objectid_P2_status_objectstatusid_ -down-> __b7357c0b8f9f611f1a69e82bfc97a31bb : rr:objectMap
+_object_objectid_P2_status_objectstatusid_ -down-> __bf095a058f9fc11f1b0b3a361c1e4f776 : rr:objectMap
 _object_objectid_P2_status_objectstatusid_ : {field} rr:predicate crmx:P2_status
 class _object_objectid_P2_type_type_ as "<object/(objectid)!P2_type!type>"
 _object_objectid_P2_type_type_ : {field} a rr:PredicateObjectMap
-_object_objectid_P2_type_type_ -down-> __b7357f132f9f611f1a69e808970672134 : rr:objectMap
+_object_objectid_P2_type_type_ -down-> __bf095caeaf9fc11f1b0b3f2c8e2769f3b : rr:objectMap
 _object_objectid_P2_type_type_ : {field} rr:predicate crmx:P2_type
 class _object_objectid_P48_has_preferred_identifier_id_ as "<object/(objectid)!P48_has_preferred_identifier!id>"
 _object_objectid_P48_has_preferred_identifier_id_ : {field} a rr:PredicateObjectMap
-_object_objectid_P48_has_preferred_identifier_id_ -down-> __b73582404f9f611f1a69efbf0118a2a2a : rr:objectMap
+_object_objectid_P48_has_preferred_identifier_id_ -down-> __bf0960ab6f9fc11f1b0b3bb7c2d35b71b : rr:objectMap
 _object_objectid_P48_has_preferred_identifier_id_ : {field} rr:predicate crm:P48_has_preferred_identifier
 class _object_objectid_P50_has_current_keeper_departmentid_ as "<object/(objectid)!P50_has_current_keeper!(departmentid)>"
 _object_objectid_P50_has_current_keeper_departmentid_ : {field} a rr:PredicateObjectMap
-_object_objectid_P50_has_current_keeper_departmentid_ -down-> __b73585105f9f611f1a69ed7284eeac9d6 : rr:objectMap
+_object_objectid_P50_has_current_keeper_departmentid_ -down-> __bf0965048f9fc11f1b0b38a0509a4f263 : rr:objectMap
 _object_objectid_P50_has_current_keeper_departmentid_ : {field} rr:predicate crm:P50_has_current_keeper
 class _object_objectid_P52_has_current_owner_500115988_agent_ as "<object/(objectid)!P52_has_current_owner!500115988_agent>"
 _object_objectid_P52_has_current_owner_500115988_agent_ : {field} a rr:PredicateObjectMap
@@ -191,23 +191,23 @@ _object_objectid_P52_has_current_owner_500115988_agent_ : {field} rr:object ulan
 _object_objectid_P52_has_current_owner_500115988_agent_ : {field} rr:predicate crm:P52_has_current_owner
 class _object_objectid_P65_shows_visual_item_inscription_ as "<object/(objectid)!P65_shows_visual_item!inscription>"
 _object_objectid_P65_shows_visual_item_inscription_ : {field} a rr:PredicateObjectMap
-_object_objectid_P65_shows_visual_item_inscription_ -down-> __b7358902ef9f611f1a69eb5c7799547e4 : rr:objectMap
+_object_objectid_P65_shows_visual_item_inscription_ -down-> __bf0969e0ef9fc11f1b0b3cbadcb53c778 : rr:objectMap
 _object_objectid_P65_shows_visual_item_inscription_ : {field} rr:predicate crm:P65_shows_visual_item
 class _object_objectid_P65_shows_visual_item_marking_ as "<object/(objectid)!P65_shows_visual_item!marking>"
 _object_objectid_P65_shows_visual_item_marking_ : {field} a rr:PredicateObjectMap
-_object_objectid_P65_shows_visual_item_marking_ -down-> __b7358bab7f9f611f1a69eccfba55b0cdc : rr:objectMap
+_object_objectid_P65_shows_visual_item_marking_ -down-> __bf096cdd3f9fc11f1b0b389a6a9bf335d : rr:objectMap
 _object_objectid_P65_shows_visual_item_marking_ : {field} rr:predicate crm:P65_shows_visual_item
 class _object_objectid_P65_shows_visual_item_signature_ as "<object/(objectid)!P65_shows_visual_item!signature>"
 _object_objectid_P65_shows_visual_item_signature_ : {field} a rr:PredicateObjectMap
-_object_objectid_P65_shows_visual_item_signature_ -down-> __b7358e236f9f611f1a69eb1490377c9ce : rr:objectMap
+_object_objectid_P65_shows_visual_item_signature_ -down-> __bf096fa65f9fc11f1b0b3f6b47d5e508a : rr:objectMap
 _object_objectid_P65_shows_visual_item_signature_ : {field} rr:predicate crm:P65_shows_visual_item
 class _object_objectid_sort_order_sortnumber_ as "<object/(objectid)!sort_order!(sortnumber)>"
 _object_objectid_sort_order_sortnumber_ : {field} a rr:PredicateObjectMap
-_object_objectid_sort_order_sortnumber_ -down-> __b735984def9f611f1a69eaf8e30c5ba5c : rr:objectMap
+_object_objectid_sort_order_sortnumber_ -down-> __bf0979dfef9fc11f1b0b3dd28ed8c0fae : rr:objectMap
 _object_objectid_sort_order_sortnumber_ : {field} rr:predicate crmx:sort_order
 class _object_objectid_culture_objcontextid_P3_has_note_culture_ as "<object/(objectid)/culture/(objcontextid)!P3_has_note!(culture)>"
 _object_objectid_culture_objcontextid_P3_has_note_culture_ : {field} a rr:PredicateObjectMap
-_object_objectid_culture_objcontextid_P3_has_note_culture_ -down-> __b7359ca70f9f611f1a69eb21d3345acca : rr:objectMap
+_object_objectid_culture_objcontextid_P3_has_note_culture_ -down-> __bf097e835f9fc11f1b0b3c9e5937ba46d : rr:objectMap
 _object_objectid_culture_objcontextid_P3_has_note_culture_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_id_P2_has_type_300404012_ as "<object/(objectid)/id!P2_has_type!300404012>"
 _object_objectid_id_P2_has_type_300404012_ : {field} a rr:PredicateObjectMap
@@ -216,15 +216,15 @@ _object_objectid_id_P2_has_type_300404012_ -down-> aat_300404012 : rr:object
 _object_objectid_id_P2_has_type_300404012_ : {field} rr:predicate crm:P2_has_type
 class _object_objectid_id_P3_has_note_objectid_ as "<object/(objectid)/id!P3_has_note!(objectid)>"
 _object_objectid_id_P3_has_note_objectid_ : {field} a rr:PredicateObjectMap
-_object_objectid_id_P3_has_note_objectid_ -down-> __b735a5f4df9f611f1a69edf45aadb6315 : rr:objectMap
+_object_objectid_id_P3_has_note_objectid_ -down-> __bf09879cbf9fc11f1b0b3e5d6ba38678d : rr:objectMap
 _object_objectid_id_P3_has_note_objectid_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_id_altnumid_P2_has_type_urlify_description_ as "<object/(objectid)/id/(altnumid)!P2_has_type!urlify(description)>"
 _object_objectid_id_altnumid_P2_has_type_urlify_description_ : {field} a rr:PredicateObjectMap
-_object_objectid_id_altnumid_P2_has_type_urlify_description_ -down-> __b735adc63f9f611f1a69eb5f5e5923ab0 : rr:objectMap
+_object_objectid_id_altnumid_P2_has_type_urlify_description_ -down-> __bf098ff8af9fc11f1b0b3d88b3081d79a : rr:objectMap
 _object_objectid_id_altnumid_P2_has_type_urlify_description_ : {field} rr:predicate crm:P2_has_type
 class _object_objectid_id_altnumid_P3_has_note_altnum_ as "<object/(objectid)/id/(altnumid)!P3_has_note!(altnum)>"
 _object_objectid_id_altnumid_P3_has_note_altnum_ : {field} a rr:PredicateObjectMap
-_object_objectid_id_altnumid_P3_has_note_altnum_ -down-> __b735b0638f9f611f1a69ef8ce8689d0b7 : rr:objectMap
+_object_objectid_id_altnumid_P3_has_note_altnum_ -down-> __bf09928f2f9fc11f1b0b39630da64c451 : rr:objectMap
 _object_objectid_id_altnumid_P3_has_note_altnum_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_inscription_P2_has_type_300028702_ as "<object/(objectid)/inscription!P2_has_type!300028702>"
 _object_objectid_inscription_P2_has_type_300028702_ : {field} a rr:PredicateObjectMap
@@ -233,7 +233,7 @@ _object_objectid_inscription_P2_has_type_300028702_ -down-> aat_300028702 : rr:o
 _object_objectid_inscription_P2_has_type_300028702_ : {field} rr:predicate crm:P2_has_type
 class _object_objectid_inscription_P3_has_note_inscribed_ as "<object/(objectid)/inscription!P3_has_note!(inscribed)>"
 _object_objectid_inscription_P3_has_note_inscribed_ : {field} a rr:PredicateObjectMap
-_object_objectid_inscription_P3_has_note_inscribed_ -down-> __b735b976af9f611f1a69e838532db8d3e : rr:objectMap
+_object_objectid_inscription_P3_has_note_inscribed_ -down-> __bf099c21df9fc11f1b0b3bce6779a39d2 : rr:objectMap
 _object_objectid_inscription_P3_has_note_inscribed_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_marking_P2_has_type_300028744_ as "<object/(objectid)/marking!P2_has_type!300028744>"
 _object_objectid_marking_P2_has_type_300028744_ : {field} a rr:PredicateObjectMap
@@ -242,7 +242,7 @@ _object_objectid_marking_P2_has_type_300028744_ -down-> aat_300028744 : rr:objec
 _object_objectid_marking_P2_has_type_300028744_ : {field} rr:predicate crm:P2_has_type
 class _object_objectid_marking_P3_has_note_markings_ as "<object/(objectid)/marking!P3_has_note!(markings)>"
 _object_objectid_marking_P3_has_note_markings_ : {field} a rr:PredicateObjectMap
-_object_objectid_marking_P3_has_note_markings_ -down-> __b735c2733f9f611f1a69e94164427e508 : rr:objectMap
+_object_objectid_marking_P3_has_note_markings_ -down-> __bf09a5786f9fc11f1b0b3b1e67366386d : rr:objectMap
 _object_objectid_marking_P3_has_note_markings_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_number_P2_has_type_300312355_ as "<object/(objectid)/number!P2_has_type!300312355>"
 _object_objectid_number_P2_has_type_300312355_ : {field} a rr:PredicateObjectMap
@@ -251,27 +251,27 @@ _object_objectid_number_P2_has_type_300312355_ -down-> aat_300312355 : rr:object
 _object_objectid_number_P2_has_type_300312355_ : {field} rr:predicate crm:P2_has_type
 class _object_objectid_number_P3_has_note_objectnumber_ as "<object/(objectid)/number!P3_has_note!(objectnumber)>"
 _object_objectid_number_P3_has_note_objectnumber_ : {field} a rr:PredicateObjectMap
-_object_objectid_number_P3_has_note_objectnumber_ -down-> __b735cb618f9f611f1a69ef54f9857d29a : rr:objectMap
+_object_objectid_number_P3_has_note_objectnumber_ -down-> __bf09aeb94f9fc11f1b0b38ef6cc659e59 : rr:objectMap
 _object_objectid_number_P3_has_note_objectnumber_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_production_P10_falls_within_objcontextid_ as "<object/(objectid)/production!P10_falls_within!(objcontextid)>"
 _object_objectid_production_P10_falls_within_objcontextid_ : {field} a rr:PredicateObjectMap
-_object_objectid_production_P10_falls_within_objcontextid_ -down-> __b735d3a66f9f611f1a69ee1a326c86519 : rr:objectMap
+_object_objectid_production_P10_falls_within_objcontextid_ -down-> __bf09b8035f9fc11f1b0b39b32bc052744 : rr:objectMap
 _object_objectid_production_P10_falls_within_objcontextid_ : {field} rr:predicate crm:P10_falls_within
 class _object_objectid_production_P4_has_time_span_date_ as "<object/(objectid)/production!P4_has_time-span!date>"
 _object_objectid_production_P4_has_time_span_date_ : {field} a rr:PredicateObjectMap
-_object_objectid_production_P4_has_time_span_date_ -down-> __b735d61eef9f611f1a69e82b7c80156ea : rr:objectMap
+_object_objectid_production_P4_has_time_span_date_ -down-> __bf09bab4af9fc11f1b0b3bc8768bc6b14 : rr:objectMap
 _object_objectid_production_P4_has_time_span_date_ : {field} rr:predicate crm:P4_has_time-span
 class _object_objectid_production_date_P3_has_note_dated_ as "<object/(objectid)/production/date!P3_has_note!(dated)>"
 _object_objectid_production_date_P3_has_note_dated_ : {field} a rr:PredicateObjectMap
-_object_objectid_production_date_P3_has_note_dated_ -down-> __b735dd79ff9f611f1a69ead6cca9d3a8b : rr:objectMap
+_object_objectid_production_date_P3_has_note_dated_ -down-> __bf09c230ff9fc11f1b0b3cdaf317e89d0 : rr:objectMap
 _object_objectid_production_date_P3_has_note_dated_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ as "<object/(objectid)/production/date!P82a_begin_of_the_begin!(datebegin)>"
 _object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ : {field} a rr:PredicateObjectMap
-_object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ -down-> __b735e0338f9f611f1a69eca11cd699e29 : rr:objectMap
+_object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ -down-> __bf09c4b9bf9fc11f1b0b3ef4c0d66ad98 : rr:objectMap
 _object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ : {field} rr:predicate crm:P82a_begin_of_the_begin
 class _object_objectid_production_date_P82b_end_of_the_end_dateend_ as "<object/(objectid)/production/date!P82b_end_of_the_end!(dateend)>"
 _object_objectid_production_date_P82b_end_of_the_end_dateend_ : {field} a rr:PredicateObjectMap
-_object_objectid_production_date_P82b_end_of_the_end_dateend_ -down-> __b735e313cf9f611f1a69ecf8a7ccf29a0 : rr:objectMap
+_object_objectid_production_date_P82b_end_of_the_end_dateend_ -down-> __bf09c7ab7f9fc11f1b0b3ad086544a4ce : rr:objectMap
 _object_objectid_production_date_P82b_end_of_the_end_dateend_ : {field} rr:predicate crm:P82b_end_of_the_end
 class _object_objectid_signature_P2_has_type_300028705_ as "<object/(objectid)/signature!P2_has_type!300028705>"
 _object_objectid_signature_P2_has_type_300028705_ : {field} a rr:PredicateObjectMap
@@ -280,11 +280,11 @@ _object_objectid_signature_P2_has_type_300028705_ -down-> aat_300028705 : rr:obj
 _object_objectid_signature_P2_has_type_300028705_ : {field} rr:predicate crm:P2_has_type
 class _object_objectid_signature_P3_has_note_signed_ as "<object/(objectid)/signature!P3_has_note!(signed)>"
 _object_objectid_signature_P3_has_note_signed_ : {field} a rr:PredicateObjectMap
-_object_objectid_signature_P3_has_note_signed_ -down-> __b735ed1c7f9f611f1a69ec6b929892ca2 : rr:objectMap
+_object_objectid_signature_P3_has_note_signed_ -down-> __bf09d1111f9fc11f1b0b3fae978dddda2 : rr:objectMap
 _object_objectid_signature_P3_has_note_signed_ : {field} rr:predicate crm:P3_has_note
 class _object_objectid_type_prefLabel_objectname_ as "<object/(objectid)/type!prefLabel!(objectname)>"
 _object_objectid_type_prefLabel_objectname_ : {field} a rr:PredicateObjectMap
-_object_objectid_type_prefLabel_objectname_ -down-> __b735f6f8df9f611f1a69ea754c35228c2 : rr:objectMap
+_object_objectid_type_prefLabel_objectname_ -down-> __bf09dc308f9fc11f1b0b3ba1aafbd5d23 : rr:objectMap
 _object_objectid_type_prefLabel_objectname_ : {field} rr:predicate skos:prefLabel
 class _object_status_label_Object_status_ as "<object/status/!label!Object_status>"
 _object_status_label_Object_status_ : {field} a rr:PredicateObjectMap
@@ -296,11 +296,11 @@ _object_status_objectstatusid_inScheme_ : {field} rr:object <object/status/>
 _object_status_objectstatusid_inScheme_ : {field} rr:predicate skos:inScheme
 class _object_status_objectstatusid_prefLabel_objectstatus_ as "<object/status/(objectstatusid)!prefLabel!(objectstatus)>"
 _object_status_objectstatusid_prefLabel_objectstatus_ : {field} a rr:PredicateObjectMap
-_object_status_objectstatusid_prefLabel_objectstatus_ -down-> __b736076b7f9f611f1a69eca52e3d09847 : rr:objectMap
+_object_status_objectstatusid_prefLabel_objectstatus_ -down-> __bf09eb4e8f9fc11f1b0b39d407781fb30 : rr:objectMap
 _object_status_objectstatusid_prefLabel_objectstatus_ : {field} rr:predicate skos:prefLabel
 class aat_classification_aatid_prefLabel_classification_ as "aat:(classification.aatid)!prefLabel!(classification)"
 aat_classification_aatid_prefLabel_classification_ : {field} a rr:PredicateObjectMap
-aat_classification_aatid_prefLabel_classification_ -down-> __b7360e03af9f611f1a69ec3cfd31daf50 : rr:objectMap
+aat_classification_aatid_prefLabel_classification_ -down-> __bf09f1dfdf9fc11f1b0b3a65b94c88c47 : rr:objectMap
 aat_classification_aatid_prefLabel_classification_ : {field} rr:predicate skos:prefLabel
 class ulan_500115988_agent_label_JPGM as "ulan:500115988-agent!label!JPGM"
 ulan_500115988_agent_label_JPGM : {field} a rr:PredicateObjectMap

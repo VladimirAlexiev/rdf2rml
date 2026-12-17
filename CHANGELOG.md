@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 rdfpuml: multiline `puml:label` coloring
+
+- Fix https://github.com/VladimirAlexiev/rdf2rml/issues/59
+- A multiline `puml:label` (eg an SQL query) was wrapped in one `<color:red>...</color>`, which PlantUML does not carry across `\n`, so the label was shown with the tags as text. Each line is now colored separately, the way graph colors already were. Empty lines are left unwrapped
+- Regenerate all diagrams in `test/museum-object` (the `.r2rml` ones from the #61 output) and `test/exhibitions/exhibitions` (`.puml`, `.png`)
+
 ## 2026-12-17 rdf2rml: omit `puml` triples
 
 - Fix https://github.com/VladimirAlexiev/rdf2rml/issues/61

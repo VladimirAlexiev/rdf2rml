@@ -16,43 +16,43 @@ class _exhibition_exhibitionid_title_ as "<exhibition/(exhibitionid)/title>"
 _exhibition_exhibitionid_ -down-> _exhibition_exhibitionid_title_ : crm:P1_is_identified_by
 class _exhibition_exhibitionid_date_ as "<exhibition/(exhibitionid)/date>"
 _exhibition_exhibitionid_ -down-> _exhibition_exhibitionid_date_ : crm:P4_has_time-span
-_exhibition_exhibitionid_ : {field}  <color:red>"\nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n"</color>
+_exhibition_exhibitionid_ : {field}  <color:red>"</color>\n<color:red>exhibitions left join conxrefs </color>\n<color:red> on id=exhibitionid</color>\n<color:red> where tableid=47</color>\n<color:red>  and roleid=286  </color>\n<color:red>  and exhdepartment in (53,54)</color>\n<color:red>"</color>
 _exhibition_exhibitionid_ : {field} crm:P14_carried_out_by <agent/(constituentid)> # (constituent)
 _exhibition_exhibitionid_ : {field} crm:P2_has_type aat:300054766 # exhibition (event)
-_exhibition_exhibitionid_title_ : {field} a crm:E41_Appellation
-_exhibition_exhibitionid_title_ : {field} crm:P3_has_note "(exhtitle)"
-_exhibition_exhibitionid_date_ : {field} a crm:E52_Time-Span
-_exhibition_exhibitionid_date_ : {field} crm:P3_has_note "(displaydate)"
-_exhibition_exhibitionid_date_ : {field} crm:P82a_begin_of_the_begin "(beginisodate)"^^xsd:date
-_exhibition_exhibitionid_date_ : {field} crm:P82b_end_of_the_end "(endisodate)"^^xsd:date
 _exhibitionVenue_exhvenuexrefid_ : {field} a crm:E7_Activity
 class _exhibitionVenue_exhvenuexrefid_date_ as "<exhibitionVenue/(exhvenuexrefid)/date>"
 _exhibitionVenue_exhvenuexrefid_ -down-> _exhibitionVenue_exhvenuexrefid_date_ : crm:P4_has_time-span
-_exhibitionVenue_exhvenuexrefid_ -up-> _exhibition_exhibitionid_ : crm:P9i_forms_part_of
 class _agent_address_conaddressid_ as "<agent/address/(conaddressid)>"
 _exhibitionVenue_exhvenuexrefid_ -down-> _agent_address_conaddressid_ : crm:P7_took_place_at
-_exhibitionVenue_exhvenuexrefid_ : {field}  <color:red>"\nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n"</color>
+_exhibitionVenue_exhvenuexrefid_ -up-> _exhibition_exhibitionid_ : crm:P9i_forms_part_of
+_exhibitionVenue_exhvenuexrefid_ : {field}  <color:red>"</color>\n<color:red>exhvenuesxrefs left join conaddress </color>\n<color:red> on exhvenuesxrefs.constituentid=conaddress.constituentid  </color>\n<color:red> where exhvenuesxrefs.approved=1</color>\n<color:red>"</color>
 _exhibitionVenue_exhvenuexrefid_ : {field} crm:P14_carried_out_by <agent/(constituentid)> # (constituent)
 _exhibitionVenue_exhvenuexrefid_ : {field} crm:P2_has_type <event/exhibition-at-venue>
 _exhibitionVenue_exhvenuexrefid_ : {field} crmx:sort_order "(displayorder)"
-_exhibitionVenue_exhvenuexrefid_date_ : {field} a crm:E52_Time-Span
-_exhibitionVenue_exhvenuexrefid_date_ : {field} crm:P82a_begin_of_the_begin "(beginisodate)"^^xsd:date
-_exhibitionVenue_exhvenuexrefid_date_ : {field} crm:P82b_end_of_the_end "(endisodate)"^^xsd:date
-_agent_address_conaddressid_ : {field} a crm:E53_Place
-_agent_address_conaddressid_ : {field} rdfs:label "(address)"
 _exhibitionVenue_exhvenuexrefid_object_objectid_ : {field} a crm:E7_Activity
 class _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber>"
 _exhibitionVenue_exhvenuexrefid_object_objectid_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ : crm:P1_is_identified_by
 class _exhibitionVenue_exhvenuexrefid_object_objectid_date_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date>"
 _exhibitionVenue_exhvenuexrefid_object_objectid_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_date_ : crm:P4_has_time-span
 _exhibitionVenue_exhvenuexrefid_object_objectid_ -up-> _exhibitionVenue_exhvenuexrefid_ : crm:P9i_forms_part_of
-_exhibitionVenue_exhvenuexrefid_object_objectid_ : {field}  <color:red>"\nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n"</color>
+_exhibitionVenue_exhvenuexrefid_object_objectid_ : {field}  <color:red>"</color>\n<color:red>exhvenuesxrefs, exhvenobjxrefs</color>\n<color:red> where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid</color>\n<color:red>  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1</color>\n<color:red>"</color>
 _exhibitionVenue_exhvenuexrefid_object_objectid_ : {field} crm:P12_occurred_in_the_presence_of <object/(objectid)>
 _exhibitionVenue_exhvenuexrefid_object_objectid_ : {field} crm:P2_has_type <event/object-at-exhibition>
-_exhibitionVenue_exhvenuexrefid_object_objectid_date_ : {field} a crm:E52_Time-Span
-_exhibitionVenue_exhvenuexrefid_object_objectid_date_ : {field} crm:P82a_begin_of_the_begin "(begindispldateiso)"^^xsd:date
-_exhibitionVenue_exhvenuexrefid_object_objectid_date_ : {field} crm:P82b_end_of_the_end "(enddispldateiso)"^^xsd:date
 _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ : {field} a crm:E42_Identifier
 _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ : {field} crm:P2_has_type aat:300404620 # catalog number
 _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ : {field} crm:P3_has_note "(catalognumber)"
+_exhibition_exhibitionid_date_ : {field} a crm:E52_Time-Span
+_exhibition_exhibitionid_date_ : {field} crm:P3_has_note "(displaydate)"
+_exhibition_exhibitionid_date_ : {field} crm:P82a_begin_of_the_begin "(beginisodate)"^^xsd:date
+_exhibition_exhibitionid_date_ : {field} crm:P82b_end_of_the_end "(endisodate)"^^xsd:date
+_exhibition_exhibitionid_title_ : {field} a crm:E41_Appellation
+_exhibition_exhibitionid_title_ : {field} crm:P3_has_note "(exhtitle)"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_ : {field} a crm:E52_Time-Span
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_ : {field} crm:P82a_begin_of_the_begin "(begindispldateiso)"^^xsd:date
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_ : {field} crm:P82b_end_of_the_end "(enddispldateiso)"^^xsd:date
+_exhibitionVenue_exhvenuexrefid_date_ : {field} a crm:E52_Time-Span
+_exhibitionVenue_exhvenuexrefid_date_ : {field} crm:P82a_begin_of_the_begin "(beginisodate)"^^xsd:date
+_exhibitionVenue_exhvenuexrefid_date_ : {field} crm:P82b_end_of_the_end "(endisodate)"^^xsd:date
+_agent_address_conaddressid_ : {field} a crm:E53_Place
+_agent_address_conaddressid_ : {field} rdfs:label "(address)"
 @enduml

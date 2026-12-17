@@ -358,8 +358,9 @@ sub print_attributes {
     my $o1 = puml_literal($o);
     my $p = $st->predicate;
     my $color = defined $graph_color ? graph_color($st->graph) : undef;
-    $o1 = "<color:red>$o1</color>" if
-      !$color && puml_qname($p) eq "puml:label" && $o1 !~ m{/n};
+    # colorize wraps each line separately: <color> does not span \n (#59)
+    $o1 = colorize($o1, "red") if
+      !$color && puml_qname($p) eq "puml:label";
     my $p1 = puml_predicate($p);
     push @{$st{$p1}}, [$o1, $color, defined $graph_color ? graph_idx($st->graph) : -1, node_url($p)];
   }
@@ -797,6 +798,7 @@ sub colorize {
 # A swatch in front of each link keeps the graph color; text that is not a link is still wrapped.
 sub colorize_line {
   my ($text, $color) = @_;
+  return $text unless $text =~ /\S/; # nothing to paint on an empty line
   return "<color:$color>$text</color>" unless $text =~ /\[\[/;
   my $out = '';
   for my $part (split /(\[\[.*?\]\])/, $text) {
