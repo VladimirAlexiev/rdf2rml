@@ -272,10 +272,10 @@ perl -S rdfpuml.pl -graph-color "ff0000,008000,0000ff" file.trig
 perl -S rdfpuml.pl -graph-color "#ff0000,#008000,#0000ff" file.trig
 ```
 
-- If a comma-separated list of PlantUML color names (e.g. `red,green,blue`) or hex codes (e.g. `#ff0000,#008000,#0000ff` or `ff0000,008000,0000ff`) is given, those colors are used in order of graph appearance.
+- If a comma-separated list of PlantUML color names (e.g. `red,green,blue`) or hex codes (e.g. `#ff0000,#008000,#0000ff` or `ff0000,008000,0000ff`) is given, those colors are assigned to the named graphs in turn. Graphs come in store order, which is stable from run to run but is not the order of the file.
   If there are more graphs than colors, the remaining graphs get automatic colors (see next), skipping any that you already specified.
 - Otherwise, high-contrast colors are selected automatically (assuming a white background): black, red, blue, green, then further secondary colors.
-  Black is skipped if the dataset also has default-graph statements, since those are shown in black.
+  If the dataset also has default-graph statements, those are shown in black, and black is never given to a named graph, even if you list it.
 - **Single-graph relations**: both the arrow and its predicate label(s) are colored in the graph's color (unless an explicit `puml:` arrow color or `puml:hidden` is specified).
 - **Parallel relations from multiple graphs**: the arrow remains black and each predicate label line is colored in its graph's color (even when the same predicate occurs in multiple named graphs).
 - **Types and attributes**: if all values of a property (or all inlined `rdf:type` classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or `a`) remains black and each value/class is colored individually. Inlined resources (`puml:Inline`) preserve their graph color.
@@ -705,10 +705,10 @@ I include two simple files to invoke the script: `bin/rdfpuml.bat` (CMD batch) a
 - Java (JDK or JRE)
 - [PlantUML](http://plantuml.com/download), see in particular [plantuml class diagrams](http://plantuml.com/class-diagram).
 - Perl. Tested with version 5.22 on Windows (cygwin and Strawberry).
-- Perl modules. `Getopt::Long` and `FindBin` are in core. `RDF::Prefixes::Curie` lives in `lib/` and is loaded via `FindBin`. Install:
+- Perl modules. `Getopt::Long` and `FindBin` are in core. `RDF::Prefixes::Curie` lives in `lib/` and is loaded via `FindBin`. Attean must be 0.042 or later, for `AtteanX::Store::Memory2`. Install:
 
 ```
-cpanm Attean AtteanX::Store::DBI
+cpanm Attean
 ```
 
 

@@ -169,12 +169,12 @@ Install the following prerequisites:
     You need a recent version for new features like arrow length and color. I'm currently running 1.2026.10.
     See in particular [plantuml class diagrams](http://plantuml.com/class-diagram).
   - Perl modules: use `cpan` or `cpanm` to install them:
-    - `Attean AtteanX::Store::DBI`: for RDF handling and SPARQL queries
+    - `Attean` 0.042 or later (for `AtteanX::Store::Memory2`): for RDF handling and SPARQL queries
     - `Getopt::Long FindBin`: simple standard modules
   - `RDF::Prefixes::Curie`. This is my own module located in [./lib](./lib), and **rdfpuml** needs `FindBin` to locate it.
 
 ```
-cpanm Attean AtteanX::Store::DBI Getopt::Long FindBin
+cpanm Attean Getopt::Long FindBin
 ```
 
 - rdf2rml:

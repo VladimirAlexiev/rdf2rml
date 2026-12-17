@@ -1,11 +1,29 @@
 # Changelog
 
+## 2026-12-17 rdf2rml: Jena 5; `puml:InlineProperty`
+
+- Fix https://github.com/VladimirAlexiev/rdf2rml/issues/60
+- Jena 5 `update --dump` writes TriG, not N-Quads, so riot failed and all generated R2RML was lost. `rdf2rml.sh` now converts the dump to N-Quads with `riot --syntax=trig --output=nquads`, which also works with older Jena
+- Keep the `PREFIX` block (as written by Jena 5) at the top of the output instead of sorting it into the middle, which made the output invalid Turtle
+- `rdf2rml.ru` passes a parent's SQL to a child node even along a `puml:InlineProperty` edge, which only affects the diagram. The child's own statements were silently dropped from the mapping (e.g. `<id/type/urlify(description)>` and `<id/type/>` in `test/museum-object`). `puml:Inline` on the node still blocks the SQL
+- Regenerate `test/museum-object/objects.r2rml.ttl` (19 TriplesMaps), `test/museum-object/title.r2rml.ttl` (4) and `test/exhibitions/exhibitions.r2rml.ttl` (9). Fix the `test/museum-object` Makefile so it builds `title.r2rml.ttl`
+
+## 2026-12-17 rdfpuml: `AtteanX::Store::Memory2`
+
+- The benchmark in https://github.com/VladimirAlexiev/rdf2rml/tree/master/attean times Attean Memory2 
+- Store quads in `AtteanX::Store::Memory2` (Attean 0.042) instead of `AtteanX::Store::DBI`. On schema.org (8,868 triples) the load and per-subject walk take 3.5s instead of 5.4s, and the whole `rdfpuml.pl` run takes 7.7s instead of 25.5s
+- The reification query runs on the same store, so there is no in-memory copy any more
+- Install `Attean` 0.042 or later, which is the first release that ships Memory2. `AtteanX::Store::DBI` and `DBD::SQLite` are no longer needed.
+- The packed exe no longer carries the `AtteanX-Store-DBI` share directory
+- `-graph-color`: graphs get colors in store order, which is stable but is not the order of the file. Black is never given to a named graph when there are default-graph statements, even if it is in the color list
+
 ## 2026-12-08 puml ontology; rdf2sparql logo
 
 - Fix https://github.com/VladimirAlexiev/rdf2rml/issues/37
 - Add `ontology/puml-ontology.ttl` and the PyLODE page `ontology/index.html`
 - The arrow styles found in `doc/` and `test/` are individuals, plus three further combinations. `puml:options` carries several `skos:example` values
 - Each term has `rdfs:seeAlso` to the matching section of the rdfpuml doc and a gallery filter. `test/arrows` draws every arrow individual. `puml:noquote` is marked INTERNAL
+- External issue: https://github.com/plantuml/plantuml/issues/3114 to redirect
 - Made rdf2sparql.png, rdf2sparql.svg logos
 
 ## 2026-12-07 rdfpuml: hyperlinks (`-link`)

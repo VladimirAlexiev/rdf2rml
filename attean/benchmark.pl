@@ -1,6 +1,6 @@
 #!perl
 # Time parse+load and a per-subject quad walk (the rdfpuml main loop).
-# Stores: RDF::Trine::Store::Memory, AtteanX::Store::Memory,
+# Stores: RDF::Trine::Store::Memory, AtteanX::Store::Memory, AtteanX::Store::Memory2,
 # AtteanX::Store::DBI temporary (SQLite :memory:), AtteanX::Store::DBI sqlite file.
 # Usage: perl attean/benchmark.pl [file ...]
 use strict;
@@ -14,11 +14,12 @@ use Attean;
 use Attean::RDF qw(iri);
 use Attean::API::Store; # defines Attean::API::RDFStarStore in this file; Memory won't load without it
 use AtteanX::Store::Memory;
+use AtteanX::Store::Memory2; # also needs Attean::API::Store loaded first
 use AtteanX::Store::DBI;
 
 my $DEFAULT = iri('tag:rdf2rml:default');
 my @files = @ARGV ? @ARGV : (
-  'test/museum-object/objects.r2rml.ttl',
+  'test/saref4city/example1-saref4city.ttl',
   'D:/GitHub/soml/owl2soml/eg/schema.ttl',
 );
 
@@ -29,7 +30,7 @@ for my $file (@files) {
   my $bytes = rdf_bytes($file);
   my $kb = sprintf('%.1f', length($bytes) / 1024);
   print "\n## $file ($kb KiB)\n";
-  for my $name (qw(trine memory dbi-memory dbi-sqlite)) {
+  for my $name (qw(trine memory memory2 dbi-memory dbi-sqlite)) {
     my $t0 = time();
     my ($quads, $subjects, $walked, $err);
     eval {
@@ -84,6 +85,9 @@ sub make_store {
   my ($name) = @_;
   if ($name eq 'memory') {
     return AtteanX::Store::Memory->new();
+  }
+  if ($name eq 'memory2') {
+    return AtteanX::Store::Memory2->new();
   }
   if ($name eq 'dbi-memory') {
     return AtteanX::Store::DBI->temporary_store();
@@ -159,8 +163,10 @@ _:ax a owl:Axiom ;
   owl:annotatedTarget ex:o .
 TTL
   print "## SPARQL smoke (owl:Axiom reification)\n";
+  for my $class (qw(AtteanX::Store::Memory AtteanX::Store::Memory2)) {
+  print "$class: ";
   eval {
-    my $store = AtteanX::Store::Memory->new();
+    my $store = $class->new();
     my $parser = Attean->get_parser('Turtle')->new();
     my $iter = $parser->parse_iter_from_bytes($ttl)->as_quads($DEFAULT);
     $store->add_iter($iter);
@@ -181,4 +187,5 @@ TTL
     $err =~ s/\s+/ /g;
     print "ERROR $err\n";
   };
+  }
 }

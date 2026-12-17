@@ -409,10 +409,10 @@ perl -S rdfpuml.pl -graph-color red,green,blue file.trig
 perl -S rdfpuml.pl -graph-color &quot;ff0000,008000,0000ff&quot; file.trig
 perl -S rdfpuml.pl -graph-color &quot;#ff0000,#008000,#0000ff&quot; file.trig</code></pre>
 <ul>
-<li>If a comma-separated list of PlantUML color names (e.g. <code>red,green,blue</code>) or hex codes (e.g. <code>#ff0000,#008000,#0000ff</code> or <code>ff0000,008000,0000ff</code>) is given, those colors are used in order of graph appearance.
+<li>If a comma-separated list of PlantUML color names (e.g. <code>red,green,blue</code>) or hex codes (e.g. <code>#ff0000,#008000,#0000ff</code> or <code>ff0000,008000,0000ff</code>) is given, those colors are assigned to the named graphs in turn. Graphs come in store order, which is stable from run to run but is not the order of the file.
 If there are more graphs than colors, the remaining graphs get automatic colors (see next), skipping any that you already specified.</li>
 <li>Otherwise, high-contrast colors are selected automatically (assuming a white background): black, red, blue, green, then further secondary colors.
-Black is skipped if the dataset also has default-graph statements, since those are shown in black.</li>
+If the dataset also has default-graph statements, those are shown in black, and black is never given to a named graph, even if you list it.</li>
 <li><strong>Single-graph relations</strong>: both the arrow and its predicate label(s) are colored in the graph’s color (unless an explicit <code>puml:</code> arrow color or <code>puml:hidden</code> is specified).</li>
 <li><strong>Parallel relations from multiple graphs</strong>: the arrow remains black and each predicate label line is colored in its graph’s color (even when the same predicate occurs in multiple named graphs).</li>
 <li><strong>Types and attributes</strong>: if all values of a property (or all inlined <code>rdf:type</code> classes) come from one named graph, the whole line is colored; if they come from different graphs, the predicate (or <code>a</code>) remains black and each value/class is colored individually. Inlined resources (<code>puml:Inline</code>) preserve their graph color.</li>
@@ -710,9 +710,9 @@ See <code>test/unicode</code> for some examples.</p>
 <li>Java (JDK or JRE)</li>
 <li><a href="http://plantuml.com/download">PlantUML</a>, see in particular <a href="http://plantuml.com/class-diagram">plantuml class diagrams</a>.</li>
 <li>Perl. Tested with version 5.22 on Windows (cygwin and Strawberry).</li>
-<li>Perl modules. <code>Getopt::Long</code> and <code>FindBin</code> are in core. <code>RDF::Prefixes::Curie</code> lives in <code>lib/</code> and is loaded via <code>FindBin</code>. Install:</li>
+<li>Perl modules. <code>Getopt::Long</code> and <code>FindBin</code> are in core. <code>RDF::Prefixes::Curie</code> lives in <code>lib/</code> and is loaded via <code>FindBin</code>. Attean must be 0.042 or later, for <code>AtteanX::Store::Memory2</code>. Install:</li>
 </ul>
-<pre><code>cpanm Attean AtteanX::Store::DBI</code></pre>
+<pre><code>cpanm Attean</code></pre>
 <h2 id="installation">Installation</h2>
 <p>Until <strong>rdfpuml</strong> is published as a proper perl package, use the following procedure:</p>
 <ul>

@@ -1,145 +1,257 @@
+PREFIX aat:             <http://vocab.getty.edu/aat/>
+PREFIX aat_contrib:     <http://vocab.getty.edu/aat/contrib/>
+PREFIX aat_rel:         <http://vocab.getty.edu/aat/rel/>
+PREFIX aat_rev:         <http://vocab.getty.edu/aat/rev/>
+PREFIX aat_scopeNote:   <http://vocab.getty.edu/aat/scopeNote/>
+PREFIX aat_source:      <http://vocab.getty.edu/aat/source/>
+PREFIX aat_source_rev:  <http://vocab.getty.edu/aat/source/rev/>
+PREFIX aat_term:        <http://vocab.getty.edu/aat/term/>
+PREFIX adms:            <http://www.w3.org/ns/adms#>
+PREFIX bibo:            <http://purl.org/ontology/bibo/>
+PREFIX bio:             <http://purl.org/vocab/bio/0.1/>
+PREFIX cc:              <http://creativecommons.org/ns#>
+PREFIX cona:            <http://vocab.getty.edu/cona/>
+PREFIX cona_contrib:    <http://vocab.getty.edu/cona/contrib/>
+PREFIX cona_rel:        <http://vocab.getty.edu/cona/rel/>
+PREFIX cona_rev:        <http://vocab.getty.edu/cona/rev/>
+PREFIX cona_scopeNote:  <http://vocab.getty.edu/cona/scopeNote/>
+PREFIX cona_source:     <http://vocab.getty.edu/cona/source/>
+PREFIX cona_source_rev: <http://vocab.getty.edu/cona/source/rev/>
+PREFIX cona_term:       <http://vocab.getty.edu/cona/term/>
+PREFIX crm:             <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmdig:          <http://www.ics.forth.gr/isl/CRMdig/>
+PREFIX crminf:          <http://www.ics.forth.gr/isl/CRMinf/>
+PREFIX crmsci:          <http://www.ics.forth.gr/isl/crmsci/>
+PREFIX crmx:            <http://purl.org/NET/cidoc-crm/ext#>
+PREFIX dc:              <http://purl.org/dc/elements/1.1/>
+PREFIX dcat:            <http://www.w3.org/ns/dcat#>
+PREFIX dct:             <http://purl.org/dc/terms/>
+PREFIX dctype:          <http://purl.org/dc/dcmitype/>
+PREFIX doap:            <http://usefulinc.com/ns/doap#>
+PREFIX ex:              <http://vocab.getty.edu/cona/example/>
+PREFIX exif:            <http://www.w3.org/2003/12/exif/ns#>
+PREFIX fmt:             <http://www.w3.org/ns/formats/>
+PREFIX foaf:            <http://xmlns.com/foaf/0.1/>
+PREFIX frbroo:          <http://example.com/frbroo/>
+PREFIX gvp:             <http://vocab.getty.edu/ontology#>
+PREFIX gvp_lang:        <http://vocab.getty.edu/language/>
+PREFIX ia:              <http://vocab.getty.edu/ia/>
+PREFIX ia_rel:          <http://vocab.getty.edu/ia/rel/>
+PREFIX ia_term:         <http://vocab.getty.edu/ia/term/>
+PREFIX iiif:            <http://iiif.io/api/image/2#>
+PREFIX iso:             <http://purl.org/iso25964/skos-thes#>
+PREFIX luc:             <http://www.ontotext.com/owlim/lucene#>
+PREFIX ontogeo:         <http://www.ontotext.com/owlim/geo#>
+PREFIX owl:             <http://www.w3.org/2002/07/owl#>
+PREFIX prov:            <http://www.w3.org/ns/prov#>
+PREFIX ptop:            <http://www.ontotext.com/proton/protontop#>
+PREFIX puml:            <http://plantuml.com/ontology#>
+PREFIX rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rr:              <http://www.w3.org/ns/r2rml#>
+PREFIX rrx:             <http://purl.org/r2rml-ext/>
+PREFIX schema:          <http://schema.org/>
+PREFIX sd:              <http://www.w3.org/ns/sparql-service-description#>
+PREFIX sesame:          <http://www.openrdf.org/schema/sesame#>
+PREFIX skos:            <http://www.w3.org/2004/02/skos/core#>
+PREFIX svcs:            <http://rdfs.org/sioc/services#>
+PREFIX tgn:             <http://vocab.getty.edu/tgn/>
+PREFIX tgn_contrib:     <http://vocab.getty.edu/tgn/contrib/>
+PREFIX tgn_rel:         <http://vocab.getty.edu/tgn/rel/>
+PREFIX tgn_rev:         <http://vocab.getty.edu/tgn/rev/>
+PREFIX tgn_scopeNote:   <http://vocab.getty.edu/tgn/scopeNote/>
+PREFIX tgn_source:      <http://vocab.getty.edu/tgn/source/>
+PREFIX tgn_source_rev:  <http://vocab.getty.edu/tgn/source/rev/>
+PREFIX tgn_term:        <http://vocab.getty.edu/tgn/term/>
+PREFIX ulan:            <http://vocab.getty.edu/ulan/>
+PREFIX ulan_bio:        <http://vocab.getty.edu/ulan/bio/>
+PREFIX ulan_contrib:    <http://vocab.getty.edu/ulan/contrib/>
+PREFIX ulan_event:      <http://vocab.getty.edu/ulan/event/>
+PREFIX ulan_rel:        <http://vocab.getty.edu/ulan/rel/>
+PREFIX ulan_rev:        <http://vocab.getty.edu/ulan/rev/>
+PREFIX ulan_scopeNote:  <http://vocab.getty.edu/ulan/scopeNote/>
+PREFIX ulan_source:     <http://vocab.getty.edu/ulan/source/>
+PREFIX ulan_source_rev: <http://vocab.getty.edu/ulan/source/rev/>
+PREFIX ulan_term:       <http://vocab.getty.edu/ulan/term/>
+PREFIX unit:            <http://qudt.org/vocab/unit#>
+PREFIX vaem:            <http://www.linkedmodel.org/schema/vaem#>
+PREFIX vann:            <http://purl.org/vocab/vann/>
+PREFIX vcard:           <http://www.w3.org/2006/vcard/ns#>
+PREFIX vdpp:            <http://data.lirmm.fr/ontologies/vdpp#>
+PREFIX voaf:            <http://purl.org/vocommons/voaf#>
+PREFIX voag:            <http://voag.linkedmodel.org/voag#>
+PREFIX void:            <http://rdfs.org/ns/void#>
+PREFIX wdrs:            <http://www.w3.org/2007/05/powder-s#>
+PREFIX wgs:             <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX wv:              <http://vocab.org/waiver/terms/>
+PREFIX xl:              <http://www.w3.org/2008/05/skos-xl#>
+PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
+
 <http://jpgm.getty.edu/object/(ObjectID)!P102_has_title!(TitleIDclean)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}";
                         rr:termType  rr:IRI
-                      ] ;
+                      ];
         rr:predicate  crm:P102_has_title .
 
 <http://jpgm.getty.edu/object/(ObjectID)!label!(TitlePrimary)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{TitlePrimary}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{TitlePrimary}";
                         rr:termType  rr:Literal
-                      ] ;
+                      ];
         rr:predicate  rdfs:label .
 
+<http://jpgm.getty.edu/object/(ObjectID)!ltable>
+        rr:sqlQuery  "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n" .
+
 <http://jpgm.getty.edu/object/(ObjectID)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "\r\nselect *, \r\n  replace(',','',ObjectID) as ObjectIDclean\r\n  replace(',','',TitleID) as TitleIDclean\r\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\r\nfrom titles.csv\r\n" ] ;
-        rr:predicateObjectMap  <http://jpgm.getty.edu/object/(ObjectID)!label!(TitlePrimary)> , <http://jpgm.getty.edu/object/(ObjectID)!P102_has_title!(TitleIDclean)> ;
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/object/(ObjectID)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/object/(ObjectID)!P102_has_title!(TitleIDclean)> , <http://jpgm.getty.edu/object/(ObjectID)!label!(TitlePrimary)>;
         rr:subjectMap          <http://jpgm.getty.edu/object/(ObjectID)!subj> .
 
 <http://jpgm.getty.edu/object/(ObjectID)!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E22_Man-Made_Object ;
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E22_Man-Made_Object;
         rr:template  "http://jpgm.getty.edu/object/{ObjectID}" .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!P1_is_identified_by!id>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}/id" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}/id";
                         rr:termType  rr:IRI
-                      ] ;
+                      ];
         rr:predicate  crm:P1_is_identified_by .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!P2_has_type!(TitleTypeIDclean)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "http://jpgm.getty.edu/thesaurus/title/{TitleTypeIDclean}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/thesaurus/title/{TitleTypeIDclean}";
                         rr:termType  rr:IRI
-                      ] ;
+                      ];
         rr:predicate  crm:P2_has_type .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!display_order!(DisplayOrder)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:datatype  xsd:integer ;
-                        rr:template  "{DisplayOrder}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:integer;
+                        rr:template  "{DisplayOrder}";
                         rr:termType  rr:Literal
-                      ] ;
+                      ];
         rr:predicate  crmx:display_order .
 
+<http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!ltable>
+        rr:sqlQuery  "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n" .
+
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "\r\nselect *, \r\n  replace(',','',ObjectID) as ObjectIDclean\r\n  replace(',','',TitleID) as TitleIDclean\r\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\r\nfrom titles.csv\r\n" ] ;
-        rr:predicateObjectMap  <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!display_order!(DisplayOrder)> , <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!P2_has_type!(TitleTypeIDclean)> , <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!value!(Title)> , <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!P1_is_identified_by!id> ;
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!display_order!(DisplayOrder)> , <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!P2_has_type!(TitleTypeIDclean)> , <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!value!(Title)> , <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!P1_is_identified_by!id>;
         rr:subjectMap          <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!subj> .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E35_Title ;
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E35_Title;
         rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}" .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)!value!(Title)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{Title}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{Title}";
                         rr:termType  rr:Literal
-                      ] ;
+                      ];
         rr:predicate  rdf:value .
 
+<http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!ltable>
+        rr:sqlQuery  "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n" .
+
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "\r\nselect *, \r\n  replace(',','',ObjectID) as ObjectIDclean\r\n  replace(',','',TitleID) as TitleIDclean\r\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\r\nfrom titles.csv\r\n" ] ;
-        rr:predicateObjectMap  <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!value!(TitleIDclean)> ;
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!value!(TitleIDclean)>;
         rr:subjectMap          <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!subj> .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!subj>
-        a            rr:SubjectMap ;
-        rr:class     crm:E42_Identifier ;
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E42_Identifier;
         rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}/id" .
 
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!value!(TitleIDclean)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{TitleIDclean}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{TitleIDclean}";
                         rr:termType  rr:Literal
-                      ] ;
+                      ];
         rr:predicate  rdf:value .
 
 <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!exactMatch!SOMETHING>
-        a             rr:PredicateObjectMap ;
-        rr:object     aat:SOMETHING ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:object     aat:SOMETHING;
         rr:predicate  skos:exactMatch .
+
 <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!label!(TitleType)>
-        a             rr:PredicateObjectMap ;
-        rr:objectMap  [ a            rr:ObjectMap ;
-                        rr:template  "{TitleType}" ;
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{TitleType}";
                         rr:termType  rr:Literal
-                      ] ;
+                      ];
         rr:predicate  rdfs:label .
 
+<http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!ltable>
+        rr:sqlQuery  "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n" .
+
 <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!map>
-        a                      rr:TriplesMap ;
-        rr:logicalTable        [ rr:sqlQuery  "\r\nselect *, \r\n  replace(',','',ObjectID) as ObjectIDclean\r\n  replace(',','',TitleID) as TitleIDclean\r\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\r\nfrom titles.csv\r\n" ] ;
-        rr:predicateObjectMap  <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!label!(TitleType)> , <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!exactMatch!SOMETHING> ;
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!exactMatch!SOMETHING> , <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!label!(TitleType)>;
         rr:subjectMap          <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!subj> .
 
 <http://jpgm.getty.edu/thesaurus/title/(TitleTypeIDclean)!subj>
-        a            rr:SubjectMap ;
-        rr:class     skos:Concept ;
+        rdf:type     rr:SubjectMap;
+        rr:class     skos:Concept;
         rr:template  "http://jpgm.getty.edu/thesaurus/title/{TitleTypeIDclean}" .
 
-aat:SOMETHING  a  puml:Inline .
+aat:SOMETHING  rdf:type  puml:Inline .
+
 
 crm:E22_Man-Made_Object
-        a       puml:Inline .
+        rdf:type  puml:Inline .
 
-crm:E35_Title  a  puml:Inline .
+crm:E35_Title  rdf:type  puml:Inline .
 
-crm:E42_Identifier  a  puml:Inline .
+crm:E42_Identifier  rdf:type  puml:Inline .
 
-crm:P102_has_title  a  puml:Inline .
+crm:P102_has_title  rdf:type  puml:Inline .
 
 crm:P1_is_identified_by
-        a       puml:Inline .
+        rdf:type  puml:Inline .
 
-crm:P2_has_type  a  puml:Inline .
+crm:P2_has_type  rdf:type  puml:InlineProperty , puml:Inline .
 
-crmx:display_order  a  puml:Inline .
+crm:P91_has_unit  rdf:type  puml:InlineProperty .
 
-rdf:value  a    puml:Inline .
+crmx:P2_extent  rdf:type  puml:InlineProperty .
 
-rdfs:label  a   puml:Inline .
+crmx:display_order  rdf:type  puml:Inline .
 
-rr:IRI  a       puml:Inline .
+rdf:value  rdf:type  puml:Inline .
 
-rr:Literal  a   puml:Inline .
+rdfs:label  rdf:type  puml:Inline .
 
-skos:Concept  a  puml:Inline .
+rr:IRI  rdf:type  puml:Inline .
 
-skos:exactMatch  a  puml:Inline .
+rr:Literal  rdf:type  puml:Inline .
 
-xsd:integer  a  puml:Inline .
+rr:class  rdf:type  puml:InlineProperty .
 
+rr:constant  rdf:type  puml:InlineProperty .
+
+rr:datatype  rdf:type  puml:InlineProperty .
+
+rr:predicate  rdf:type  puml:InlineProperty .
+
+skos:Concept  rdf:type  puml:Inline .
+
+skos:exactMatch  rdf:type  puml:Inline .

@@ -16,11 +16,9 @@ use Attean::RDF qw(iri);
 use AtteanX::Parser::Turtle;
 use AtteanX::Parser::Trig; # package is Trig; the file is TriG.pm
 use AtteanX::Parser::SPARQL;
-use Attean::API::Store; # loads Attean::API::RDFStarStore, required by the Memory store
-use AtteanX::Store::DBI;
-use AtteanX::Store::Memory;
+use Attean::API::Store; # loads Attean::API::RDFStarStore, required by the Memory2 store
+use AtteanX::Store::Memory2;
 use Attean::QuadModel;
-use DBD::SQLite; # so PAR::Packer sees the DBI driver
 use Getopt::Long qw(:config no_ignore_case auto_abbrev);
 use FindBin;
 use lib "$FindBin::Bin/../lib"; # Curie is my own module, not yet on CPAN
@@ -128,9 +126,7 @@ binmode STDERR, ":encoding(UTF-8)";
 # Triples (Turtle, and the TriG default graph) are stored in this graph.
 # Named graphs keep the graph term from the parser.
 our $DEFAULT_GRAPH = iri('tag:rdf2rml:default');
-ensure_attean_share();
-our $model = AtteanX::Store::DBI->temporary_store() or die "can't create store: $!\n";
-$model->dbh->{sqlite_busy_timeout} = 2000;
+our $model = AtteanX::Store::Memory2->new();
 load_rdf($format, $turtle);
 my $map = RDF::Prefixes::Curie->new($turtle);
 open STDOUT, '>:unix:encoding(UTF-8)', "$fname1" or die "can't create $fname1: $!\n";
@@ -165,31 +161,6 @@ sub slurp {
   open my $fh, '<:encoding(UTF-8)', $file or die "Can't open $file: $!\n";
   local $/ = undef;
   <$fh>
-}
-
-# AtteanX::Store::DBI reads sqlite-create.sql from this directory.
-# A normal install finds it via File::ShareDir. The packed exe carries the
-# schema next to the script cache, so look there too.
-sub ensure_attean_share {
-  my $ok = sub {
-    my $dir = shift or return 0;
-    -r "$dir/database-schema/sqlite-create.sql" || -r "$dir\\database-schema\\sqlite-create.sql"
-  };
-  return if $ok->($ENV{ATTEAN_SHAREDIR});
-  eval {
-    require File::ShareDir;
-    my $dir = File::ShareDir::dist_dir('AtteanX-Store-DBI');
-    $ENV{ATTEAN_SHAREDIR} = $dir if $ok->($dir);
-  };
-  return if $ENV{ATTEAN_SHAREDIR};
-  return unless $ENV{PAR_TEMP};
-  require File::Find;
-  File::Find::find(sub {
-    return if $ENV{ATTEAN_SHAREDIR};
-    return unless $_ eq 'sqlite-create.sql';
-    (my $dir = $File::Find::dir) =~ s{[\\/]+database-schema\z}{};
-    $ENV{ATTEAN_SHAREDIR} = $dir;
-  }, $ENV{PAR_TEMP});
 }
 
 sub load_rdf {
@@ -476,17 +447,14 @@ sub replace_inline {
 sub reification {
   # Attean 0.041's planner does not finish the 11-arm UNION this used to be.
   # Each arm is the same shape and is independent, so run them one at a time.
-  # Copy into the memory store: DBI is fast to scan and slow to plan this query.
-  my $mem = AtteanX::Store::Memory->new();
   my (%seen, @graphs);
   for my $q (quads(undef, undef, undef, undef)) {
-    $mem->add_quad($q);
     my $k = $q->graph->as_string;
     next if $seen{$k}++;
     push @graphs, $q->graph;
   }
   @graphs = ($DEFAULT_GRAPH) unless @graphs;
-  my $qm = Attean::QuadModel->new(store => $mem);
+  my $qm = Attean::QuadModel->new(store => $model);
   my $parser = AtteanX::Parser::SPARQL->new();
   my %types = map { $_->object->as_string => 1 } quads(undef, iri_curie("rdf:type"), undef, undef);
   for my $pat (@RE) {
@@ -712,6 +680,11 @@ sub normalize_color {
   $c
 }
 
+sub is_black {
+  my $c = lc shift;
+  $c eq 'black' || $c eq '#000000' || $c eq '#000'
+}
+
 sub hsl_to_rgb {
   my ($h, $s, $l) = @_;
   my $c = (1 - abs(2 * $l - 1)) * $s;
@@ -755,7 +728,9 @@ sub generated_graph_color {
 # Black is not used automatically if there's a default graph, since that is shown in black.
 sub assign_graph_colors {
   my $n = shift;
-  my @colors = @user_graph_colors[0 .. ($n < @user_graph_colors ? $n : scalar @user_graph_colors) - 1];
+  # Default-graph statements are black, so no named graph may be black.
+  my @user = grep { !$has_default_graph || !is_black($_) } @user_graph_colors;
+  my @colors = @user[0 .. ($n < @user ? $n : scalar @user) - 1];
   my %used = map { lc($_) => 1 } @colors;
   $used{'black'} = $used{'#000000'} = 1 if $has_default_graph;
   for my $dc (@DEFAULT_GRAPH_COLORS) {

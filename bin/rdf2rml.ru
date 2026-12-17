@@ -2,13 +2,13 @@ prefix rr: <http://www.w3.org/ns/r2rml#>
 
 # SPARQL UPDATE script to convert RDF with embedded SQL & source fields to R2RML
 
-### If a node ?y has no SQL, is not Inlined, has some props, and a single incoming edge, then add its parent's SQL as default
+### If a node ?y has no SQL, is not Inlined, has some props, and a single incoming edge, then add its parent's SQL as default.
+### The edge may be a puml:InlineProperty: that only affects the diagram, and ?y's own props still need a TriplesMap
 insert {
   ?y puml:label ?sql
 }
 where {
   ?x ?p ?y; puml:label ?sql
-  filter not exists {?p a puml:InlineProperty}
   filter not exists {?y a puml:Inline}
   filter not exists {?y puml:label ?sql2}
   filter exists {?y ?p1 ?z}
@@ -21,7 +21,6 @@ insert {
 }
 where {
   ?x ?p ?y; puml:label ?sql
-  filter not exists {?p a puml:InlineProperty}
   filter not exists {?y a puml:Inline}
   filter not exists {?y puml:label ?sql2}
   filter exists {?y ?p1 ?z}
@@ -32,7 +31,6 @@ insert {
 }
 where {
   ?x ?p ?y; puml:label ?sql
-  filter not exists {?p a puml:InlineProperty}
   filter not exists {?y a puml:Inline}
   filter not exists {?y puml:label ?sql2}
   filter exists {?y ?p1 ?z}

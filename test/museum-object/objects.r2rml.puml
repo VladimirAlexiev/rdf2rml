@@ -2,4 +2,540 @@
 hide empty members
 hide circle
 skinparam classAttributeIconSize 0
+class __b7354e2cff9f611f1a69ed52fe5868651 as " "
+__b7354e2cff9f611f1a69ed52fe5868651 : {field} a rr:ObjectMap
+__b7354e2cff9f611f1a69ed52fe5868651 : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}/name"
+__b7354e2cff9f611f1a69ed52fe5868651 : {field} rr:termType rr:IRI
+class __b7355aef4f9f611f1a69e964515c2a416 as " "
+__b7355aef4f9f611f1a69e964515c2a416 : {field} a rr:ObjectMap
+__b7355aef4f9f611f1a69e964515c2a416 : {field} rr:template "{department}"
+__b7355aef4f9f611f1a69e964515c2a416 : {field} rr:termType rr:Literal
+class __b7356e039f9f611f1a69ecfdd910164fd as " "
+__b7356e039f9f611f1a69ecfdd910164fd : {field} a rr:ObjectMap
+__b7356e039f9f611f1a69ecfdd910164fd : {field} rr:template "{description}"
+__b7356e039f9f611f1a69ecfdd910164fd : {field} rr:termType rr:Literal
+class __b73572193f9f611f1a69eeb7eda64a9d5 as " "
+__b73572193f9f611f1a69eeb7eda64a9d5 : {field} a rr:ObjectMap
+__b73572193f9f611f1a69eeb7eda64a9d5 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production"
+__b73572193f9f611f1a69eeb7eda64a9d5 : {field} rr:termType rr:IRI
+class __b73574841f9f611f1a69eac9dc9fe894e as " "
+__b73574841f9f611f1a69eac9dc9fe894e : {field} a rr:ObjectMap
+__b73574841f9f611f1a69eac9dc9fe894e : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id/{altnumid}"
+__b73574841f9f611f1a69eac9dc9fe894e : {field} rr:termType rr:IRI
+class __b73576fddf9f611f1a69ed406be98b651 as " "
+__b73576fddf9f611f1a69ed406be98b651 : {field} a rr:ObjectMap
+__b73576fddf9f611f1a69ed406be98b651 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/number"
+__b73576fddf9f611f1a69ed406be98b651 : {field} rr:termType rr:IRI
+class __b7357976df9f611f1a69e94ef337fdc26 as " "
+__b7357976df9f611f1a69e94ef337fdc26 : {field} a rr:ObjectMap
+__b7357976df9f611f1a69e94ef337fdc26 : {field} rr:template "http://vocab.getty.edu/aat/{classification.aatid}"
+__b7357976df9f611f1a69e94ef337fdc26 : {field} rr:termType rr:IRI
+class __b7357c0b8f9f611f1a69e82bfc97a31bb as " "
+__b7357c0b8f9f611f1a69e82bfc97a31bb : {field} a rr:ObjectMap
+__b7357c0b8f9f611f1a69e82bfc97a31bb : {field} rr:template "http://jpgm.getty.edu/object/status/{objectstatusid}"
+__b7357c0b8f9f611f1a69e82bfc97a31bb : {field} rr:termType rr:IRI
+class __b7357f132f9f611f1a69e808970672134 as " "
+__b7357f132f9f611f1a69e808970672134 : {field} a rr:ObjectMap
+__b7357f132f9f611f1a69e808970672134 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/type"
+__b7357f132f9f611f1a69e808970672134 : {field} rr:termType rr:IRI
+class __b73582404f9f611f1a69efbf0118a2a2a as " "
+__b73582404f9f611f1a69efbf0118a2a2a : {field} a rr:ObjectMap
+__b73582404f9f611f1a69efbf0118a2a2a : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id"
+__b73582404f9f611f1a69efbf0118a2a2a : {field} rr:termType rr:IRI
+class __b73585105f9f611f1a69ed7284eeac9d6 as " "
+__b73585105f9f611f1a69ed7284eeac9d6 : {field} a rr:ObjectMap
+__b73585105f9f611f1a69ed7284eeac9d6 : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}"
+__b73585105f9f611f1a69ed7284eeac9d6 : {field} rr:termType rr:IRI
+class __b7358902ef9f611f1a69eb5c7799547e4 as " "
+__b7358902ef9f611f1a69eb5c7799547e4 : {field} a rr:ObjectMap
+__b7358902ef9f611f1a69eb5c7799547e4 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/inscription"
+__b7358902ef9f611f1a69eb5c7799547e4 : {field} rr:termType rr:IRI
+class __b7358bab7f9f611f1a69eccfba55b0cdc as " "
+__b7358bab7f9f611f1a69eccfba55b0cdc : {field} a rr:ObjectMap
+__b7358bab7f9f611f1a69eccfba55b0cdc : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/marking"
+__b7358bab7f9f611f1a69eccfba55b0cdc : {field} rr:termType rr:IRI
+class __b7358e236f9f611f1a69eb1490377c9ce as " "
+__b7358e236f9f611f1a69eb1490377c9ce : {field} a rr:ObjectMap
+__b7358e236f9f611f1a69eb1490377c9ce : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/signature"
+__b7358e236f9f611f1a69eb1490377c9ce : {field} rr:termType rr:IRI
+class __b735984def9f611f1a69eaf8e30c5ba5c as " "
+__b735984def9f611f1a69eaf8e30c5ba5c : {field} a rr:ObjectMap
+__b735984def9f611f1a69eaf8e30c5ba5c : {field} rr:datatype xsd:decimal
+__b735984def9f611f1a69eaf8e30c5ba5c : {field} rr:template "{sortnumber}"
+__b735984def9f611f1a69eaf8e30c5ba5c : {field} rr:termType rr:Literal
+class __b7359ca70f9f611f1a69eb21d3345acca as " "
+__b7359ca70f9f611f1a69eb21d3345acca : {field} a rr:ObjectMap
+__b7359ca70f9f611f1a69eb21d3345acca : {field} rr:template "{culture}"
+__b7359ca70f9f611f1a69eb21d3345acca : {field} rr:termType rr:Literal
+class __b735a5f4df9f611f1a69edf45aadb6315 as " "
+__b735a5f4df9f611f1a69edf45aadb6315 : {field} a rr:ObjectMap
+__b735a5f4df9f611f1a69edf45aadb6315 : {field} rr:template "{objectid}"
+__b735a5f4df9f611f1a69edf45aadb6315 : {field} rr:termType rr:Literal
+class __b735adc63f9f611f1a69eb5f5e5923ab0 as " "
+__b735adc63f9f611f1a69eb5f5e5923ab0 : {field} a rr:ObjectMap
+__b735adc63f9f611f1a69eb5f5e5923ab0 : {field} rr:template "http://jpgm.getty.edu/id/type/urlify{description}"
+__b735adc63f9f611f1a69eb5f5e5923ab0 : {field} rr:termType rr:IRI
+class __b735b0638f9f611f1a69ef8ce8689d0b7 as " "
+__b735b0638f9f611f1a69ef8ce8689d0b7 : {field} a rr:ObjectMap
+__b735b0638f9f611f1a69ef8ce8689d0b7 : {field} rr:template "{altnum}"
+__b735b0638f9f611f1a69ef8ce8689d0b7 : {field} rr:termType rr:Literal
+class __b735b976af9f611f1a69e838532db8d3e as " "
+__b735b976af9f611f1a69e838532db8d3e : {field} a rr:ObjectMap
+__b735b976af9f611f1a69e838532db8d3e : {field} rr:template "{inscribed}"
+__b735b976af9f611f1a69e838532db8d3e : {field} rr:termType rr:Literal
+class __b735c2733f9f611f1a69e94164427e508 as " "
+__b735c2733f9f611f1a69e94164427e508 : {field} a rr:ObjectMap
+__b735c2733f9f611f1a69e94164427e508 : {field} rr:template "{markings}"
+__b735c2733f9f611f1a69e94164427e508 : {field} rr:termType rr:Literal
+class __b735cb618f9f611f1a69ef54f9857d29a as " "
+__b735cb618f9f611f1a69ef54f9857d29a : {field} a rr:ObjectMap
+__b735cb618f9f611f1a69ef54f9857d29a : {field} rr:template "{objectnumber}"
+__b735cb618f9f611f1a69ef54f9857d29a : {field} rr:termType rr:Literal
+class __b735d3a66f9f611f1a69ee1a326c86519 as " "
+__b735d3a66f9f611f1a69ee1a326c86519 : {field} a rr:ObjectMap
+__b735d3a66f9f611f1a69ee1a326c86519 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/culture/{objcontextid}"
+__b735d3a66f9f611f1a69ee1a326c86519 : {field} rr:termType rr:IRI
+class __b735d61eef9f611f1a69e82b7c80156ea as " "
+__b735d61eef9f611f1a69e82b7c80156ea : {field} a rr:ObjectMap
+__b735d61eef9f611f1a69e82b7c80156ea : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production/date"
+__b735d61eef9f611f1a69e82b7c80156ea : {field} rr:termType rr:IRI
+class __b735dd79ff9f611f1a69ead6cca9d3a8b as " "
+__b735dd79ff9f611f1a69ead6cca9d3a8b : {field} a rr:ObjectMap
+__b735dd79ff9f611f1a69ead6cca9d3a8b : {field} rr:template "{dated}"
+__b735dd79ff9f611f1a69ead6cca9d3a8b : {field} rr:termType rr:Literal
+class __b735e0338f9f611f1a69eca11cd699e29 as " "
+__b735e0338f9f611f1a69eca11cd699e29 : {field} a rr:ObjectMap
+__b735e0338f9f611f1a69eca11cd699e29 : {field} rr:datatype xsd:gYear
+__b735e0338f9f611f1a69eca11cd699e29 : {field} rr:template "{datebegin}"
+__b735e0338f9f611f1a69eca11cd699e29 : {field} rr:termType rr:Literal
+class __b735e313cf9f611f1a69ecf8a7ccf29a0 as " "
+__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} a rr:ObjectMap
+__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} rr:datatype xsd:gYear
+__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} rr:template "{dateend}"
+__b735e313cf9f611f1a69ecf8a7ccf29a0 : {field} rr:termType rr:Literal
+class __b735ed1c7f9f611f1a69ec6b929892ca2 as " "
+__b735ed1c7f9f611f1a69ec6b929892ca2 : {field} a rr:ObjectMap
+__b735ed1c7f9f611f1a69ec6b929892ca2 : {field} rr:template "{signed}"
+__b735ed1c7f9f611f1a69ec6b929892ca2 : {field} rr:termType rr:Literal
+class __b735f6f8df9f611f1a69ea754c35228c2 as " "
+__b735f6f8df9f611f1a69ea754c35228c2 : {field} a rr:ObjectMap
+__b735f6f8df9f611f1a69ea754c35228c2 : {field} rr:template "{objectname}"
+__b735f6f8df9f611f1a69ea754c35228c2 : {field} rr:termType rr:Literal
+class __b736076b7f9f611f1a69eca52e3d09847 as " "
+__b736076b7f9f611f1a69eca52e3d09847 : {field} a rr:ObjectMap
+__b736076b7f9f611f1a69eca52e3d09847 : {field} rr:template "{objectstatus}"
+__b736076b7f9f611f1a69eca52e3d09847 : {field} rr:termType rr:Literal
+class __b7360e03af9f611f1a69ec3cfd31daf50 as " "
+__b7360e03af9f611f1a69ec3cfd31daf50 : {field} a rr:ObjectMap
+__b7360e03af9f611f1a69ec3cfd31daf50 : {field} rr:template "{classification}"
+__b7360e03af9f611f1a69ec3cfd31daf50 : {field} rr:termType rr:Literal
+class _department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ as "<department/(departmentid)!P107i_is_current_or_former_member_of!500115988_agent>"
+_department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : {field} a rr:PredicateObjectMap
+_department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : {field} rr:object ulan:500115988-agent
+_department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : {field} rr:predicate crm:P107i_is_current_or_former_member_of
+class _department_departmentid_P131_is_identified_by_name_ as "<department/(departmentid)!P131_is_identified_by!name>"
+_department_departmentid_P131_is_identified_by_name_ : {field} a rr:PredicateObjectMap
+_department_departmentid_P131_is_identified_by_name_ -down-> __b7354e2cff9f611f1a69ed52fe5868651 : rr:objectMap
+_department_departmentid_P131_is_identified_by_name_ : {field} rr:predicate crm:P131_is_identified_by
+class _department_departmentid_name_P3_has_note_department_ as "<department/(departmentid)/name!P3_has_note!(department)>"
+_department_departmentid_name_P3_has_note_department_ : {field} a rr:PredicateObjectMap
+_department_departmentid_name_P3_has_note_department_ -down-> __b7355aef4f9f611f1a69e964515c2a416 : rr:objectMap
+_department_departmentid_name_P3_has_note_department_ : {field} rr:predicate crm:P3_has_note
+class _id_type_label_Identifier_type_ as "<id/type/!label!Identifier_type>"
+_id_type_label_Identifier_type_ : {field} a rr:PredicateObjectMap
+_id_type_label_Identifier_type_ : {field} rr:object "Identifier type"
+_id_type_label_Identifier_type_ : {field} rr:predicate rdfs:label
+class _id_type_urlify_description_inScheme_ as "<id/type/urlify(description)!inScheme!>"
+_id_type_urlify_description_inScheme_ : {field} a rr:PredicateObjectMap
+_id_type_urlify_description_inScheme_ : {field} rr:object <id/type/>
+_id_type_urlify_description_inScheme_ : {field} rr:predicate skos:inScheme
+class _id_type_urlify_description_prefLabel_description_ as "<id/type/urlify(description)!prefLabel!(description)>"
+_id_type_urlify_description_prefLabel_description_ : {field} a rr:PredicateObjectMap
+_id_type_urlify_description_prefLabel_description_ -down-> __b7356e039f9f611f1a69ecfdd910164fd : rr:objectMap
+_id_type_urlify_description_prefLabel_description_ : {field} rr:predicate skos:prefLabel
+class _object_objectid_P108i_was_produced_by_production_ as "<object/(objectid)!P108i_was_produced_by!production>"
+_object_objectid_P108i_was_produced_by_production_ : {field} a rr:PredicateObjectMap
+_object_objectid_P108i_was_produced_by_production_ -down-> __b73572193f9f611f1a69eeb7eda64a9d5 : rr:objectMap
+_object_objectid_P108i_was_produced_by_production_ : {field} rr:predicate crm:P108i_was_produced_by
+class _object_objectid_P1_is_identified_by_altnumid_ as "<object/(objectid)!P1_is_identified_by!(altnumid)>"
+_object_objectid_P1_is_identified_by_altnumid_ : {field} a rr:PredicateObjectMap
+_object_objectid_P1_is_identified_by_altnumid_ -down-> __b73574841f9f611f1a69eac9dc9fe894e : rr:objectMap
+_object_objectid_P1_is_identified_by_altnumid_ : {field} rr:predicate crm:P1_is_identified_by
+class _object_objectid_P1_is_identified_by_number_ as "<object/(objectid)!P1_is_identified_by!number>"
+_object_objectid_P1_is_identified_by_number_ : {field} a rr:PredicateObjectMap
+_object_objectid_P1_is_identified_by_number_ -down-> __b73576fddf9f611f1a69ed406be98b651 : rr:objectMap
+_object_objectid_P1_is_identified_by_number_ : {field} rr:predicate crm:P1_is_identified_by
+class _object_objectid_P2_classification_classification_aatid_ as "<object/(objectid)!P2_classification!(classification.aatid)>"
+_object_objectid_P2_classification_classification_aatid_ : {field} a rr:PredicateObjectMap
+_object_objectid_P2_classification_classification_aatid_ -down-> __b7357976df9f611f1a69e94ef337fdc26 : rr:objectMap
+_object_objectid_P2_classification_classification_aatid_ : {field} rr:predicate crmx:P2_classification
+class _object_objectid_P2_status_objectstatusid_ as "<object/(objectid)!P2_status!(objectstatusid)>"
+_object_objectid_P2_status_objectstatusid_ : {field} a rr:PredicateObjectMap
+_object_objectid_P2_status_objectstatusid_ -down-> __b7357c0b8f9f611f1a69e82bfc97a31bb : rr:objectMap
+_object_objectid_P2_status_objectstatusid_ : {field} rr:predicate crmx:P2_status
+class _object_objectid_P2_type_type_ as "<object/(objectid)!P2_type!type>"
+_object_objectid_P2_type_type_ : {field} a rr:PredicateObjectMap
+_object_objectid_P2_type_type_ -down-> __b7357f132f9f611f1a69e808970672134 : rr:objectMap
+_object_objectid_P2_type_type_ : {field} rr:predicate crmx:P2_type
+class _object_objectid_P48_has_preferred_identifier_id_ as "<object/(objectid)!P48_has_preferred_identifier!id>"
+_object_objectid_P48_has_preferred_identifier_id_ : {field} a rr:PredicateObjectMap
+_object_objectid_P48_has_preferred_identifier_id_ -down-> __b73582404f9f611f1a69efbf0118a2a2a : rr:objectMap
+_object_objectid_P48_has_preferred_identifier_id_ : {field} rr:predicate crm:P48_has_preferred_identifier
+class _object_objectid_P50_has_current_keeper_departmentid_ as "<object/(objectid)!P50_has_current_keeper!(departmentid)>"
+_object_objectid_P50_has_current_keeper_departmentid_ : {field} a rr:PredicateObjectMap
+_object_objectid_P50_has_current_keeper_departmentid_ -down-> __b73585105f9f611f1a69ed7284eeac9d6 : rr:objectMap
+_object_objectid_P50_has_current_keeper_departmentid_ : {field} rr:predicate crm:P50_has_current_keeper
+class _object_objectid_P52_has_current_owner_500115988_agent_ as "<object/(objectid)!P52_has_current_owner!500115988_agent>"
+_object_objectid_P52_has_current_owner_500115988_agent_ : {field} a rr:PredicateObjectMap
+_object_objectid_P52_has_current_owner_500115988_agent_ : {field} rr:object ulan:500115988-agent
+_object_objectid_P52_has_current_owner_500115988_agent_ : {field} rr:predicate crm:P52_has_current_owner
+class _object_objectid_P65_shows_visual_item_inscription_ as "<object/(objectid)!P65_shows_visual_item!inscription>"
+_object_objectid_P65_shows_visual_item_inscription_ : {field} a rr:PredicateObjectMap
+_object_objectid_P65_shows_visual_item_inscription_ -down-> __b7358902ef9f611f1a69eb5c7799547e4 : rr:objectMap
+_object_objectid_P65_shows_visual_item_inscription_ : {field} rr:predicate crm:P65_shows_visual_item
+class _object_objectid_P65_shows_visual_item_marking_ as "<object/(objectid)!P65_shows_visual_item!marking>"
+_object_objectid_P65_shows_visual_item_marking_ : {field} a rr:PredicateObjectMap
+_object_objectid_P65_shows_visual_item_marking_ -down-> __b7358bab7f9f611f1a69eccfba55b0cdc : rr:objectMap
+_object_objectid_P65_shows_visual_item_marking_ : {field} rr:predicate crm:P65_shows_visual_item
+class _object_objectid_P65_shows_visual_item_signature_ as "<object/(objectid)!P65_shows_visual_item!signature>"
+_object_objectid_P65_shows_visual_item_signature_ : {field} a rr:PredicateObjectMap
+_object_objectid_P65_shows_visual_item_signature_ -down-> __b7358e236f9f611f1a69eb1490377c9ce : rr:objectMap
+_object_objectid_P65_shows_visual_item_signature_ : {field} rr:predicate crm:P65_shows_visual_item
+class _object_objectid_sort_order_sortnumber_ as "<object/(objectid)!sort_order!(sortnumber)>"
+_object_objectid_sort_order_sortnumber_ : {field} a rr:PredicateObjectMap
+_object_objectid_sort_order_sortnumber_ -down-> __b735984def9f611f1a69eaf8e30c5ba5c : rr:objectMap
+_object_objectid_sort_order_sortnumber_ : {field} rr:predicate crmx:sort_order
+class _object_objectid_culture_objcontextid_P3_has_note_culture_ as "<object/(objectid)/culture/(objcontextid)!P3_has_note!(culture)>"
+_object_objectid_culture_objcontextid_P3_has_note_culture_ : {field} a rr:PredicateObjectMap
+_object_objectid_culture_objcontextid_P3_has_note_culture_ -down-> __b7359ca70f9f611f1a69eb21d3345acca : rr:objectMap
+_object_objectid_culture_objcontextid_P3_has_note_culture_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_id_P2_has_type_300404012_ as "<object/(objectid)/id!P2_has_type!300404012>"
+_object_objectid_id_P2_has_type_300404012_ : {field} a rr:PredicateObjectMap
+class aat_300404012 as "aat:300404012"
+_object_objectid_id_P2_has_type_300404012_ -down-> aat_300404012 : rr:object
+_object_objectid_id_P2_has_type_300404012_ : {field} rr:predicate crm:P2_has_type
+class _object_objectid_id_P3_has_note_objectid_ as "<object/(objectid)/id!P3_has_note!(objectid)>"
+_object_objectid_id_P3_has_note_objectid_ : {field} a rr:PredicateObjectMap
+_object_objectid_id_P3_has_note_objectid_ -down-> __b735a5f4df9f611f1a69edf45aadb6315 : rr:objectMap
+_object_objectid_id_P3_has_note_objectid_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_id_altnumid_P2_has_type_urlify_description_ as "<object/(objectid)/id/(altnumid)!P2_has_type!urlify(description)>"
+_object_objectid_id_altnumid_P2_has_type_urlify_description_ : {field} a rr:PredicateObjectMap
+_object_objectid_id_altnumid_P2_has_type_urlify_description_ -down-> __b735adc63f9f611f1a69eb5f5e5923ab0 : rr:objectMap
+_object_objectid_id_altnumid_P2_has_type_urlify_description_ : {field} rr:predicate crm:P2_has_type
+class _object_objectid_id_altnumid_P3_has_note_altnum_ as "<object/(objectid)/id/(altnumid)!P3_has_note!(altnum)>"
+_object_objectid_id_altnumid_P3_has_note_altnum_ : {field} a rr:PredicateObjectMap
+_object_objectid_id_altnumid_P3_has_note_altnum_ -down-> __b735b0638f9f611f1a69ef8ce8689d0b7 : rr:objectMap
+_object_objectid_id_altnumid_P3_has_note_altnum_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_inscription_P2_has_type_300028702_ as "<object/(objectid)/inscription!P2_has_type!300028702>"
+_object_objectid_inscription_P2_has_type_300028702_ : {field} a rr:PredicateObjectMap
+class aat_300028702 as "aat:300028702"
+_object_objectid_inscription_P2_has_type_300028702_ -down-> aat_300028702 : rr:object
+_object_objectid_inscription_P2_has_type_300028702_ : {field} rr:predicate crm:P2_has_type
+class _object_objectid_inscription_P3_has_note_inscribed_ as "<object/(objectid)/inscription!P3_has_note!(inscribed)>"
+_object_objectid_inscription_P3_has_note_inscribed_ : {field} a rr:PredicateObjectMap
+_object_objectid_inscription_P3_has_note_inscribed_ -down-> __b735b976af9f611f1a69e838532db8d3e : rr:objectMap
+_object_objectid_inscription_P3_has_note_inscribed_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_marking_P2_has_type_300028744_ as "<object/(objectid)/marking!P2_has_type!300028744>"
+_object_objectid_marking_P2_has_type_300028744_ : {field} a rr:PredicateObjectMap
+class aat_300028744 as "aat:300028744"
+_object_objectid_marking_P2_has_type_300028744_ -down-> aat_300028744 : rr:object
+_object_objectid_marking_P2_has_type_300028744_ : {field} rr:predicate crm:P2_has_type
+class _object_objectid_marking_P3_has_note_markings_ as "<object/(objectid)/marking!P3_has_note!(markings)>"
+_object_objectid_marking_P3_has_note_markings_ : {field} a rr:PredicateObjectMap
+_object_objectid_marking_P3_has_note_markings_ -down-> __b735c2733f9f611f1a69e94164427e508 : rr:objectMap
+_object_objectid_marking_P3_has_note_markings_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_number_P2_has_type_300312355_ as "<object/(objectid)/number!P2_has_type!300312355>"
+_object_objectid_number_P2_has_type_300312355_ : {field} a rr:PredicateObjectMap
+class aat_300312355 as "aat:300312355"
+_object_objectid_number_P2_has_type_300312355_ -down-> aat_300312355 : rr:object
+_object_objectid_number_P2_has_type_300312355_ : {field} rr:predicate crm:P2_has_type
+class _object_objectid_number_P3_has_note_objectnumber_ as "<object/(objectid)/number!P3_has_note!(objectnumber)>"
+_object_objectid_number_P3_has_note_objectnumber_ : {field} a rr:PredicateObjectMap
+_object_objectid_number_P3_has_note_objectnumber_ -down-> __b735cb618f9f611f1a69ef54f9857d29a : rr:objectMap
+_object_objectid_number_P3_has_note_objectnumber_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_production_P10_falls_within_objcontextid_ as "<object/(objectid)/production!P10_falls_within!(objcontextid)>"
+_object_objectid_production_P10_falls_within_objcontextid_ : {field} a rr:PredicateObjectMap
+_object_objectid_production_P10_falls_within_objcontextid_ -down-> __b735d3a66f9f611f1a69ee1a326c86519 : rr:objectMap
+_object_objectid_production_P10_falls_within_objcontextid_ : {field} rr:predicate crm:P10_falls_within
+class _object_objectid_production_P4_has_time_span_date_ as "<object/(objectid)/production!P4_has_time-span!date>"
+_object_objectid_production_P4_has_time_span_date_ : {field} a rr:PredicateObjectMap
+_object_objectid_production_P4_has_time_span_date_ -down-> __b735d61eef9f611f1a69e82b7c80156ea : rr:objectMap
+_object_objectid_production_P4_has_time_span_date_ : {field} rr:predicate crm:P4_has_time-span
+class _object_objectid_production_date_P3_has_note_dated_ as "<object/(objectid)/production/date!P3_has_note!(dated)>"
+_object_objectid_production_date_P3_has_note_dated_ : {field} a rr:PredicateObjectMap
+_object_objectid_production_date_P3_has_note_dated_ -down-> __b735dd79ff9f611f1a69ead6cca9d3a8b : rr:objectMap
+_object_objectid_production_date_P3_has_note_dated_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ as "<object/(objectid)/production/date!P82a_begin_of_the_begin!(datebegin)>"
+_object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ : {field} a rr:PredicateObjectMap
+_object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ -down-> __b735e0338f9f611f1a69eca11cd699e29 : rr:objectMap
+_object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ : {field} rr:predicate crm:P82a_begin_of_the_begin
+class _object_objectid_production_date_P82b_end_of_the_end_dateend_ as "<object/(objectid)/production/date!P82b_end_of_the_end!(dateend)>"
+_object_objectid_production_date_P82b_end_of_the_end_dateend_ : {field} a rr:PredicateObjectMap
+_object_objectid_production_date_P82b_end_of_the_end_dateend_ -down-> __b735e313cf9f611f1a69ecf8a7ccf29a0 : rr:objectMap
+_object_objectid_production_date_P82b_end_of_the_end_dateend_ : {field} rr:predicate crm:P82b_end_of_the_end
+class _object_objectid_signature_P2_has_type_300028705_ as "<object/(objectid)/signature!P2_has_type!300028705>"
+_object_objectid_signature_P2_has_type_300028705_ : {field} a rr:PredicateObjectMap
+class aat_300028705 as "aat:300028705"
+_object_objectid_signature_P2_has_type_300028705_ -down-> aat_300028705 : rr:object
+_object_objectid_signature_P2_has_type_300028705_ : {field} rr:predicate crm:P2_has_type
+class _object_objectid_signature_P3_has_note_signed_ as "<object/(objectid)/signature!P3_has_note!(signed)>"
+_object_objectid_signature_P3_has_note_signed_ : {field} a rr:PredicateObjectMap
+_object_objectid_signature_P3_has_note_signed_ -down-> __b735ed1c7f9f611f1a69ec6b929892ca2 : rr:objectMap
+_object_objectid_signature_P3_has_note_signed_ : {field} rr:predicate crm:P3_has_note
+class _object_objectid_type_prefLabel_objectname_ as "<object/(objectid)/type!prefLabel!(objectname)>"
+_object_objectid_type_prefLabel_objectname_ : {field} a rr:PredicateObjectMap
+_object_objectid_type_prefLabel_objectname_ -down-> __b735f6f8df9f611f1a69ea754c35228c2 : rr:objectMap
+_object_objectid_type_prefLabel_objectname_ : {field} rr:predicate skos:prefLabel
+class _object_status_label_Object_status_ as "<object/status/!label!Object_status>"
+_object_status_label_Object_status_ : {field} a rr:PredicateObjectMap
+_object_status_label_Object_status_ : {field} rr:object "Object status"
+_object_status_label_Object_status_ : {field} rr:predicate rdfs:label
+class _object_status_objectstatusid_inScheme_ as "<object/status/(objectstatusid)!inScheme!>"
+_object_status_objectstatusid_inScheme_ : {field} a rr:PredicateObjectMap
+_object_status_objectstatusid_inScheme_ : {field} rr:object <object/status/>
+_object_status_objectstatusid_inScheme_ : {field} rr:predicate skos:inScheme
+class _object_status_objectstatusid_prefLabel_objectstatus_ as "<object/status/(objectstatusid)!prefLabel!(objectstatus)>"
+_object_status_objectstatusid_prefLabel_objectstatus_ : {field} a rr:PredicateObjectMap
+_object_status_objectstatusid_prefLabel_objectstatus_ -down-> __b736076b7f9f611f1a69eca52e3d09847 : rr:objectMap
+_object_status_objectstatusid_prefLabel_objectstatus_ : {field} rr:predicate skos:prefLabel
+class aat_classification_aatid_prefLabel_classification_ as "aat:(classification.aatid)!prefLabel!(classification)"
+aat_classification_aatid_prefLabel_classification_ : {field} a rr:PredicateObjectMap
+aat_classification_aatid_prefLabel_classification_ -down-> __b7360e03af9f611f1a69ec3cfd31daf50 : rr:objectMap
+aat_classification_aatid_prefLabel_classification_ : {field} rr:predicate skos:prefLabel
+class ulan_500115988_agent_label_JPGM as "ulan:500115988-agent!label!JPGM"
+ulan_500115988_agent_label_JPGM : {field} a rr:PredicateObjectMap
+ulan_500115988_agent_label_JPGM : {field} rr:object "JPGM"
+ulan_500115988_agent_label_JPGM : {field} rr:predicate rdfs:label
+class _department_departmentid_subj_ as "<department/(departmentid)!subj>"
+_department_departmentid_subj_ : {field} a rr:SubjectMap
+_department_departmentid_subj_ : {field} rr:class crm:E74_Group
+_department_departmentid_subj_ : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}"
+class _department_departmentid_name_subj_ as "<department/(departmentid)/name!subj>"
+_department_departmentid_name_subj_ : {field} a rr:SubjectMap
+_department_departmentid_name_subj_ : {field} rr:class crm:E82_Actor_Appellation
+_department_departmentid_name_subj_ : {field} rr:template "http://jpgm.getty.edu/department/{departmentid}/name"
+class _id_type_subj_ as "<id/type/!subj>"
+_id_type_subj_ : {field} a rr:SubjectMap
+_id_type_subj_ : {field} rr:class skos:ConceptScheme
+_id_type_subj_ : {field} rr:constant <id/type/>
+class _id_type_urlify_description_subj_ as "<id/type/urlify(description)!subj>"
+_id_type_urlify_description_subj_ : {field} a rr:SubjectMap
+_id_type_urlify_description_subj_ : {field} rr:class skos:Concept
+_id_type_urlify_description_subj_ : {field} rr:template "http://jpgm.getty.edu/id/type/urlify{description}"
+class _object_objectid_subj_ as "<object/(objectid)!subj>"
+_object_objectid_subj_ : {field} a rr:SubjectMap
+_object_objectid_subj_ : {field} rr:class crm:E19_Physical_Object
+_object_objectid_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}"
+class _object_objectid_culture_objcontextid_subj_ as "<object/(objectid)/culture/(objcontextid)!subj>"
+_object_objectid_culture_objcontextid_subj_ : {field} a rr:SubjectMap
+_object_objectid_culture_objcontextid_subj_ : {field} rr:class crm:E4_Period
+_object_objectid_culture_objcontextid_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/culture/{objcontextid}"
+class _object_objectid_id_subj_ as "<object/(objectid)/id!subj>"
+_object_objectid_id_subj_ : {field} a rr:SubjectMap
+_object_objectid_id_subj_ : {field} rr:class crm:E42_Identifier
+_object_objectid_id_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id"
+class _object_objectid_id_altnumid_subj_ as "<object/(objectid)/id/(altnumid)!subj>"
+_object_objectid_id_altnumid_subj_ : {field} a rr:SubjectMap
+_object_objectid_id_altnumid_subj_ : {field} rr:class crm:E42_Identifier
+_object_objectid_id_altnumid_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/id/{altnumid}"
+class _object_objectid_inscription_subj_ as "<object/(objectid)/inscription!subj>"
+_object_objectid_inscription_subj_ : {field} a rr:SubjectMap
+_object_objectid_inscription_subj_ : {field} rr:class crm:E34_Inscription
+_object_objectid_inscription_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/inscription"
+class _object_objectid_marking_subj_ as "<object/(objectid)/marking!subj>"
+_object_objectid_marking_subj_ : {field} a rr:SubjectMap
+_object_objectid_marking_subj_ : {field} rr:class crm:E37_Mark
+_object_objectid_marking_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/marking"
+class _object_objectid_number_subj_ as "<object/(objectid)/number!subj>"
+_object_objectid_number_subj_ : {field} a rr:SubjectMap
+_object_objectid_number_subj_ : {field} rr:class crm:E42_Identifier
+_object_objectid_number_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/number"
+class _object_objectid_production_subj_ as "<object/(objectid)/production!subj>"
+_object_objectid_production_subj_ : {field} a rr:SubjectMap
+_object_objectid_production_subj_ : {field} rr:class crm:E12_Production
+_object_objectid_production_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production"
+class _object_objectid_production_date_subj_ as "<object/(objectid)/production/date!subj>"
+_object_objectid_production_date_subj_ : {field} a rr:SubjectMap
+_object_objectid_production_date_subj_ : {field} rr:class crm:E52_Time-Span
+_object_objectid_production_date_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/production/date"
+class _object_objectid_signature_subj_ as "<object/(objectid)/signature!subj>"
+_object_objectid_signature_subj_ : {field} a rr:SubjectMap
+_object_objectid_signature_subj_ : {field} rr:class crm:E37_Mark
+_object_objectid_signature_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/signature"
+class _object_objectid_type_subj_ as "<object/(objectid)/type!subj>"
+_object_objectid_type_subj_ : {field} a rr:SubjectMap
+_object_objectid_type_subj_ : {field} rr:class skos:Concept
+_object_objectid_type_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{objectid}/type"
+class _object_status_subj_ as "<object/status/!subj>"
+_object_status_subj_ : {field} a rr:SubjectMap
+_object_status_subj_ : {field} rr:class skos:ConceptScheme
+_object_status_subj_ : {field} rr:constant <object/status/>
+class _object_status_objectstatusid_subj_ as "<object/status/(objectstatusid)!subj>"
+_object_status_objectstatusid_subj_ : {field} a rr:SubjectMap
+_object_status_objectstatusid_subj_ : {field} rr:class crm:E55_Type
+_object_status_objectstatusid_subj_ : {field} rr:template "http://jpgm.getty.edu/object/status/{objectstatusid}"
+class aat_classification_aatid_subj as "aat:(classification.aatid)!subj"
+aat_classification_aatid_subj : {field} a rr:SubjectMap
+aat_classification_aatid_subj : {field} rr:template "http://vocab.getty.edu/aat/{classification.aatid}"
+class ulan_500115988_agent_subj as "ulan:500115988-agent!subj"
+ulan_500115988_agent_subj : {field} a rr:SubjectMap
+ulan_500115988_agent_subj : {field} rr:class crm:E40_Legal_Body
+ulan_500115988_agent_subj : {field} rr:constant ulan:500115988-agent
+class _department_departmentid_map_ as "<department/(departmentid)!map>"
+_department_departmentid_map_ : {field} a rr:TriplesMap
+class _department_departmentid_ltable_ as "<department/(departmentid)!ltable>"
+_department_departmentid_map_ -down-> _department_departmentid_ltable_ : rr:logicalTable
+_department_departmentid_map_ -down-> _department_departmentid_P107i_is_current_or_former_member_of_500115988_agent_ : rr:predicateObjectMap
+_department_departmentid_map_ -down-> _department_departmentid_P131_is_identified_by_name_ : rr:predicateObjectMap
+_department_departmentid_map_ -down-> _department_departmentid_subj_ : rr:subjectMap
+class _department_departmentid_name_map_ as "<department/(departmentid)/name!map>"
+_department_departmentid_name_map_ : {field} a rr:TriplesMap
+class _department_departmentid_name_ltable_ as "<department/(departmentid)/name!ltable>"
+_department_departmentid_name_map_ -down-> _department_departmentid_name_ltable_ : rr:logicalTable
+_department_departmentid_name_map_ -down-> _department_departmentid_name_P3_has_note_department_ : rr:predicateObjectMap
+_department_departmentid_name_map_ -down-> _department_departmentid_name_subj_ : rr:subjectMap
+class _id_type_map_ as "<id/type/!map>"
+_id_type_map_ : {field} a rr:TriplesMap
+class _id_type_ltable_ as "<id/type/!ltable>"
+_id_type_map_ -down-> _id_type_ltable_ : rr:logicalTable
+_id_type_map_ -down-> _id_type_label_Identifier_type_ : rr:predicateObjectMap
+_id_type_map_ -down-> _id_type_subj_ : rr:subjectMap
+class _id_type_urlify_description_map_ as "<id/type/urlify(description)!map>"
+_id_type_urlify_description_map_ : {field} a rr:TriplesMap
+class _id_type_urlify_description_ltable_ as "<id/type/urlify(description)!ltable>"
+_id_type_urlify_description_map_ -down-> _id_type_urlify_description_ltable_ : rr:logicalTable
+_id_type_urlify_description_map_ -down-> _id_type_urlify_description_inScheme_ : rr:predicateObjectMap
+_id_type_urlify_description_map_ -down-> _id_type_urlify_description_prefLabel_description_ : rr:predicateObjectMap
+_id_type_urlify_description_map_ -down-> _id_type_urlify_description_subj_ : rr:subjectMap
+class _object_objectid_map_ as "<object/(objectid)!map>"
+_object_objectid_map_ : {field} a rr:TriplesMap
+class _object_objectid_ltable_ as "<object/(objectid)!ltable>"
+_object_objectid_map_ -down-> _object_objectid_ltable_ : rr:logicalTable
+_object_objectid_map_ -down-> _object_objectid_P108i_was_produced_by_production_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P1_is_identified_by_altnumid_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P1_is_identified_by_number_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P2_classification_classification_aatid_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P2_status_objectstatusid_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P2_type_type_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P48_has_preferred_identifier_id_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P50_has_current_keeper_departmentid_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P52_has_current_owner_500115988_agent_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P65_shows_visual_item_inscription_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P65_shows_visual_item_marking_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_P65_shows_visual_item_signature_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_sort_order_sortnumber_ : rr:predicateObjectMap
+_object_objectid_map_ -down-> _object_objectid_subj_ : rr:subjectMap
+class _object_objectid_culture_objcontextid_map_ as "<object/(objectid)/culture/(objcontextid)!map>"
+_object_objectid_culture_objcontextid_map_ : {field} a rr:TriplesMap
+class _object_objectid_culture_objcontextid_ltable_ as "<object/(objectid)/culture/(objcontextid)!ltable>"
+_object_objectid_culture_objcontextid_map_ -down-> _object_objectid_culture_objcontextid_ltable_ : rr:logicalTable
+_object_objectid_culture_objcontextid_map_ -down-> _object_objectid_culture_objcontextid_P3_has_note_culture_ : rr:predicateObjectMap
+_object_objectid_culture_objcontextid_map_ -down-> _object_objectid_culture_objcontextid_subj_ : rr:subjectMap
+class _object_objectid_id_map_ as "<object/(objectid)/id!map>"
+_object_objectid_id_map_ : {field} a rr:TriplesMap
+class _object_objectid_id_ltable_ as "<object/(objectid)/id!ltable>"
+_object_objectid_id_map_ -down-> _object_objectid_id_ltable_ : rr:logicalTable
+_object_objectid_id_map_ -down-> _object_objectid_id_P2_has_type_300404012_ : rr:predicateObjectMap
+_object_objectid_id_map_ -down-> _object_objectid_id_P3_has_note_objectid_ : rr:predicateObjectMap
+_object_objectid_id_map_ -down-> _object_objectid_id_subj_ : rr:subjectMap
+class _object_objectid_id_altnumid_map_ as "<object/(objectid)/id/(altnumid)!map>"
+_object_objectid_id_altnumid_map_ : {field} a rr:TriplesMap
+class _object_objectid_id_altnumid_ltable_ as "<object/(objectid)/id/(altnumid)!ltable>"
+_object_objectid_id_altnumid_map_ -down-> _object_objectid_id_altnumid_ltable_ : rr:logicalTable
+_object_objectid_id_altnumid_map_ -down-> _object_objectid_id_altnumid_P2_has_type_urlify_description_ : rr:predicateObjectMap
+_object_objectid_id_altnumid_map_ -down-> _object_objectid_id_altnumid_P3_has_note_altnum_ : rr:predicateObjectMap
+_object_objectid_id_altnumid_map_ -down-> _object_objectid_id_altnumid_subj_ : rr:subjectMap
+class _object_objectid_inscription_map_ as "<object/(objectid)/inscription!map>"
+_object_objectid_inscription_map_ : {field} a rr:TriplesMap
+class _object_objectid_inscription_ltable_ as "<object/(objectid)/inscription!ltable>"
+_object_objectid_inscription_map_ -down-> _object_objectid_inscription_ltable_ : rr:logicalTable
+_object_objectid_inscription_map_ -down-> _object_objectid_inscription_P2_has_type_300028702_ : rr:predicateObjectMap
+_object_objectid_inscription_map_ -down-> _object_objectid_inscription_P3_has_note_inscribed_ : rr:predicateObjectMap
+_object_objectid_inscription_map_ -down-> _object_objectid_inscription_subj_ : rr:subjectMap
+class _object_objectid_marking_map_ as "<object/(objectid)/marking!map>"
+_object_objectid_marking_map_ : {field} a rr:TriplesMap
+class _object_objectid_marking_ltable_ as "<object/(objectid)/marking!ltable>"
+_object_objectid_marking_map_ -down-> _object_objectid_marking_ltable_ : rr:logicalTable
+_object_objectid_marking_map_ -down-> _object_objectid_marking_P2_has_type_300028744_ : rr:predicateObjectMap
+_object_objectid_marking_map_ -down-> _object_objectid_marking_P3_has_note_markings_ : rr:predicateObjectMap
+_object_objectid_marking_map_ -down-> _object_objectid_marking_subj_ : rr:subjectMap
+class _object_objectid_number_map_ as "<object/(objectid)/number!map>"
+_object_objectid_number_map_ : {field} a rr:TriplesMap
+class _object_objectid_number_ltable_ as "<object/(objectid)/number!ltable>"
+_object_objectid_number_map_ -down-> _object_objectid_number_ltable_ : rr:logicalTable
+_object_objectid_number_map_ -down-> _object_objectid_number_P2_has_type_300312355_ : rr:predicateObjectMap
+_object_objectid_number_map_ -down-> _object_objectid_number_P3_has_note_objectnumber_ : rr:predicateObjectMap
+_object_objectid_number_map_ -down-> _object_objectid_number_subj_ : rr:subjectMap
+class _object_objectid_production_map_ as "<object/(objectid)/production!map>"
+_object_objectid_production_map_ : {field} a rr:TriplesMap
+class _object_objectid_production_ltable_ as "<object/(objectid)/production!ltable>"
+_object_objectid_production_map_ -down-> _object_objectid_production_ltable_ : rr:logicalTable
+_object_objectid_production_map_ -down-> _object_objectid_production_P10_falls_within_objcontextid_ : rr:predicateObjectMap
+_object_objectid_production_map_ -down-> _object_objectid_production_P4_has_time_span_date_ : rr:predicateObjectMap
+_object_objectid_production_map_ -down-> _object_objectid_production_subj_ : rr:subjectMap
+class _object_objectid_production_date_map_ as "<object/(objectid)/production/date!map>"
+_object_objectid_production_date_map_ : {field} a rr:TriplesMap
+class _object_objectid_production_date_ltable_ as "<object/(objectid)/production/date!ltable>"
+_object_objectid_production_date_map_ -down-> _object_objectid_production_date_ltable_ : rr:logicalTable
+_object_objectid_production_date_map_ -down-> _object_objectid_production_date_P3_has_note_dated_ : rr:predicateObjectMap
+_object_objectid_production_date_map_ -down-> _object_objectid_production_date_P82a_begin_of_the_begin_datebegin_ : rr:predicateObjectMap
+_object_objectid_production_date_map_ -down-> _object_objectid_production_date_P82b_end_of_the_end_dateend_ : rr:predicateObjectMap
+_object_objectid_production_date_map_ -down-> _object_objectid_production_date_subj_ : rr:subjectMap
+class _object_objectid_signature_map_ as "<object/(objectid)/signature!map>"
+_object_objectid_signature_map_ : {field} a rr:TriplesMap
+class _object_objectid_signature_ltable_ as "<object/(objectid)/signature!ltable>"
+_object_objectid_signature_map_ -down-> _object_objectid_signature_ltable_ : rr:logicalTable
+_object_objectid_signature_map_ -down-> _object_objectid_signature_P2_has_type_300028705_ : rr:predicateObjectMap
+_object_objectid_signature_map_ -down-> _object_objectid_signature_P3_has_note_signed_ : rr:predicateObjectMap
+_object_objectid_signature_map_ -down-> _object_objectid_signature_subj_ : rr:subjectMap
+class _object_objectid_type_map_ as "<object/(objectid)/type!map>"
+_object_objectid_type_map_ : {field} a rr:TriplesMap
+class _object_objectid_type_ltable_ as "<object/(objectid)/type!ltable>"
+_object_objectid_type_map_ -down-> _object_objectid_type_ltable_ : rr:logicalTable
+_object_objectid_type_map_ -down-> _object_objectid_type_prefLabel_objectname_ : rr:predicateObjectMap
+_object_objectid_type_map_ -down-> _object_objectid_type_subj_ : rr:subjectMap
+class _object_status_map_ as "<object/status/!map>"
+_object_status_map_ : {field} a rr:TriplesMap
+class _object_status_ltable_ as "<object/status/!ltable>"
+_object_status_map_ -down-> _object_status_ltable_ : rr:logicalTable
+_object_status_map_ -down-> _object_status_label_Object_status_ : rr:predicateObjectMap
+_object_status_map_ -down-> _object_status_subj_ : rr:subjectMap
+class _object_status_objectstatusid_map_ as "<object/status/(objectstatusid)!map>"
+_object_status_objectstatusid_map_ : {field} a rr:TriplesMap
+class _object_status_objectstatusid_ltable_ as "<object/status/(objectstatusid)!ltable>"
+_object_status_objectstatusid_map_ -down-> _object_status_objectstatusid_ltable_ : rr:logicalTable
+_object_status_objectstatusid_map_ -down-> _object_status_objectstatusid_inScheme_ : rr:predicateObjectMap
+_object_status_objectstatusid_map_ -down-> _object_status_objectstatusid_prefLabel_objectstatus_ : rr:predicateObjectMap
+_object_status_objectstatusid_map_ -down-> _object_status_objectstatusid_subj_ : rr:subjectMap
+class aat_classification_aatid_map as "aat:(classification.aatid)!map"
+aat_classification_aatid_map : {field} a rr:TriplesMap
+class aat_classification_aatid_ltable as "aat:(classification.aatid)!ltable"
+aat_classification_aatid_map -down-> aat_classification_aatid_ltable : rr:logicalTable
+aat_classification_aatid_map -down-> aat_classification_aatid_prefLabel_classification_ : rr:predicateObjectMap
+aat_classification_aatid_map -down-> aat_classification_aatid_subj : rr:subjectMap
+class ulan_500115988_agent_map as "ulan:500115988-agent!map"
+ulan_500115988_agent_map : {field} a rr:TriplesMap
+class ulan_500115988_agent_ltable as "ulan:500115988-agent!ltable"
+ulan_500115988_agent_map -down-> ulan_500115988_agent_ltable : rr:logicalTable
+ulan_500115988_agent_map -down-> ulan_500115988_agent_label_JPGM : rr:predicateObjectMap
+ulan_500115988_agent_map -down-> ulan_500115988_agent_subj : rr:subjectMap
+_object_objectid_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_object_objectid_id_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_object_objectid_inscription_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_object_objectid_marking_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_object_objectid_number_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_object_objectid_signature_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_object_objectid_type_ltable_ : {field} rr:sqlQuery "\n<objects> := objects where \n  departmentid in (1,2,3,4,5,6,12)\n  and objectstatus in (1) -- Permanent Collection; not Deaccessioned \n  and publicaccess=1\n  and exists (select * from -- Tombstone cataloging='Completed'\n    userfieldxrefs where id=objectid and contextid=1 and userfieldid=36 and fieldvalue='Completed')\n  -- and curatorapproved=0  \n"
+_id_type_ltable_ : {field} rr:sqlQuery "select * from \n<objects>, altnums\n where altnums.tableid=108\n  and objects.objectid=altnums.id\n-- TODO MUSLOD-9: \n-- map description to AAT or urlify it?\n-- ignore remarks?\n"
+_id_type_urlify_description_ltable_ : {field} rr:sqlQuery "select * from \n<objects>, altnums\n where altnums.tableid=108\n  and objects.objectid=altnums.id\n-- TODO MUSLOD-9: \n-- map description to AAT or urlify it?\n-- ignore remarks?\n"
+_object_objectid_id_altnumid_ltable_ : {field} rr:sqlQuery "select * from \n<objects>, altnums\n where altnums.tableid=108\n  and objects.objectid=altnums.id\n-- TODO MUSLOD-9: \n-- map description to AAT or urlify it?\n-- ignore remarks?\n"
+aat_classification_aatid_ltable : {field} rr:sqlQuery "select * from \n<objects>, classification\n where object.classificationid=classification.classificationid\n"
+_object_objectid_culture_objcontextid_ltable_ : {field} rr:sqlQuery "select * from \n<objects>, objcontext\n where objects.objectid=objcontext.objectid\n  and culture is not null\n"
+_object_objectid_production_ltable_ : {field} rr:sqlQuery "select * from \n<objects>\n where dated is not null or datebegin is not null or dateend is not null\n"
+_object_objectid_production_date_ltable_ : {field} rr:sqlQuery "select * from \n<objects>\n where dated is not null or datebegin is not null or dateend is not null\n"
+ulan_500115988_agent_ltable : {field} rr:sqlQuery "select * from \n<objects>\n where objectstatus=1 -- Permanent Collection\n"
+_department_departmentid_ltable_ : {field} rr:sqlQuery "select * from \ndepartments\n where maintableid=108\n  and departmentid in (1,2,3,4,5,6,12)\n"
+_department_departmentid_name_ltable_ : {field} rr:sqlQuery "select * from \ndepartments\n where maintableid=108\n  and departmentid in (1,2,3,4,5,6,12)\n"
+_object_status_ltable_ : {field} rr:sqlQuery "select * from \nobjectstatus\n where objectstatusid in (1,3)\n"
+_object_status_objectstatusid_ltable_ : {field} rr:sqlQuery "select * from \nobjectstatus\n where objectstatusid in (1,3)\n"
 @enduml

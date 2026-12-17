@@ -2,4 +2,318 @@
 hide empty members
 hide circle
 skinparam classAttributeIconSize 0
+class __b2f6730e0f9f711f1a942db231b2832da as " "
+__b2f6730e0f9f711f1a942db231b2832da : {field} a rr:ObjectMap
+__b2f6730e0f9f711f1a942db231b2832da : {field} rr:template "{address}"
+__b2f6730e0f9f711f1a942db231b2832da : {field} rr:termType rr:Literal
+class __b2f67ec38f9f711f1a942c4bb1cb352ac as " "
+__b2f67ec38f9f711f1a942c4bb1cb352ac : {field} a rr:ObjectMap
+__b2f67ec38f9f711f1a942c4bb1cb352ac : {field} rr:template "http://jpgm.getty.edu/agent/{constituentid}"
+__b2f67ec38f9f711f1a942c4bb1cb352ac : {field} rr:termType rr:IRI
+class __b2f6816aef9f711f1a942e07ea234641c as " "
+__b2f6816aef9f711f1a942e07ea234641c : {field} a rr:ObjectMap
+__b2f6816aef9f711f1a942e07ea234641c : {field} rr:template "http://jpgm.getty.edu/exhibition/{exhibitionid}/title"
+__b2f6816aef9f711f1a942e07ea234641c : {field} rr:termType rr:IRI
+class __b2f689386f9f711f1a942e143fdd713da as " "
+__b2f689386f9f711f1a942e143fdd713da : {field} a rr:ObjectMap
+__b2f689386f9f711f1a942e143fdd713da : {field} rr:template "http://jpgm.getty.edu/exhibition/{exhibitionid}/date"
+__b2f689386f9f711f1a942e143fdd713da : {field} rr:termType rr:IRI
+class __b2f69603ff9f711f1a942af23b0455437 as " "
+__b2f69603ff9f711f1a942af23b0455437 : {field} a rr:ObjectMap
+__b2f69603ff9f711f1a942af23b0455437 : {field} rr:template "{displaydate}"
+__b2f69603ff9f711f1a942af23b0455437 : {field} rr:termType rr:Literal
+class __b2f69907df9f711f1a942ce68b7a3579d as " "
+__b2f69907df9f711f1a942ce68b7a3579d : {field} a rr:ObjectMap
+__b2f69907df9f711f1a942ce68b7a3579d : {field} rr:datatype xsd:date
+__b2f69907df9f711f1a942ce68b7a3579d : {field} rr:template "{beginisodate}"
+__b2f69907df9f711f1a942ce68b7a3579d : {field} rr:termType rr:Literal
+class __b2f69c7e2f9f711f1a942d01d974055e1 as " "
+__b2f69c7e2f9f711f1a942d01d974055e1 : {field} a rr:ObjectMap
+__b2f69c7e2f9f711f1a942d01d974055e1 : {field} rr:datatype xsd:date
+__b2f69c7e2f9f711f1a942d01d974055e1 : {field} rr:template "{endisodate}"
+__b2f69c7e2f9f711f1a942d01d974055e1 : {field} rr:termType rr:Literal
+class __b2f6a4ccff9f711f1a9428457ad3db155 as " "
+__b2f6a4ccff9f711f1a9428457ad3db155 : {field} a rr:ObjectMap
+__b2f6a4ccff9f711f1a9428457ad3db155 : {field} rr:template "{exhtitle}"
+__b2f6a4ccff9f711f1a9428457ad3db155 : {field} rr:termType rr:Literal
+class __b2f6acc58f9f711f1a942f02e0860163e as " "
+__b2f6acc58f9f711f1a942f02e0860163e : {field} a rr:ObjectMap
+__b2f6acc58f9f711f1a942f02e0860163e : {field} rr:template "http://jpgm.getty.edu/agent/{constituentid}"
+__b2f6acc58f9f711f1a942f02e0860163e : {field} rr:termType rr:IRI
+class __b2f6b3405f9f711f1a942e52489dede83 as " "
+__b2f6b3405f9f711f1a942e52489dede83 : {field} a rr:ObjectMap
+__b2f6b3405f9f711f1a942e52489dede83 : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/date"
+__b2f6b3405f9f711f1a942e52489dede83 : {field} rr:termType rr:IRI
+class __b2f6b66aff9f711f1a942f1a0781d7575 as " "
+__b2f6b66aff9f711f1a942f1a0781d7575 : {field} a rr:ObjectMap
+__b2f6b66aff9f711f1a942f1a0781d7575 : {field} rr:template "http://jpgm.getty.edu/agent/address/{conaddressid}"
+__b2f6b66aff9f711f1a942f1a0781d7575 : {field} rr:termType rr:IRI
+class __b2f6b9585f9f711f1a942a248316bafbf as " "
+__b2f6b9585f9f711f1a942a248316bafbf : {field} a rr:ObjectMap
+__b2f6b9585f9f711f1a942a248316bafbf : {field} rr:template "http://jpgm.getty.edu/exhibition/{exhibitionid}"
+__b2f6b9585f9f711f1a942a248316bafbf : {field} rr:termType rr:IRI
+class __b2f6c1505f9f711f1a942a8ae2d1a961d as " "
+__b2f6c1505f9f711f1a942a8ae2d1a961d : {field} a rr:ObjectMap
+__b2f6c1505f9f711f1a942a8ae2d1a961d : {field} rr:template "{displayorder}"
+__b2f6c1505f9f711f1a942a8ae2d1a961d : {field} rr:termType rr:Literal
+class __b2f6c5e61f9f711f1a942df94487d11da as " "
+__b2f6c5e61f9f711f1a942df94487d11da : {field} a rr:ObjectMap
+__b2f6c5e61f9f711f1a942df94487d11da : {field} rr:datatype xsd:date
+__b2f6c5e61f9f711f1a942df94487d11da : {field} rr:template "{beginisodate}"
+__b2f6c5e61f9f711f1a942df94487d11da : {field} rr:termType rr:Literal
+class __b2f6c94a3f9f711f1a942d66e41e1b3c9 as " "
+__b2f6c94a3f9f711f1a942d66e41e1b3c9 : {field} a rr:ObjectMap
+__b2f6c94a3f9f711f1a942d66e41e1b3c9 : {field} rr:datatype xsd:date
+__b2f6c94a3f9f711f1a942d66e41e1b3c9 : {field} rr:template "{endisodate}"
+__b2f6c94a3f9f711f1a942d66e41e1b3c9 : {field} rr:termType rr:Literal
+class __b2f6d13cbf9f711f1a942bdfcc15c2de9 as " "
+__b2f6d13cbf9f711f1a942bdfcc15c2de9 : {field} a rr:ObjectMap
+__b2f6d13cbf9f711f1a942bdfcc15c2de9 : {field} rr:template "http://jpgm.getty.edu/object/{objectid}"
+__b2f6d13cbf9f711f1a942bdfcc15c2de9 : {field} rr:termType rr:IRI
+class __b2f6d3d4ff9f711f1a942bf52f7d74912 as " "
+__b2f6d3d4ff9f711f1a942bf52f7d74912 : {field} a rr:ObjectMap
+__b2f6d3d4ff9f711f1a942bf52f7d74912 : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/catalognumber"
+__b2f6d3d4ff9f711f1a942bf52f7d74912 : {field} rr:termType rr:IRI
+class __b2f6db01df9f711f1a94290fde553f9f3 as " "
+__b2f6db01df9f711f1a94290fde553f9f3 : {field} a rr:ObjectMap
+__b2f6db01df9f711f1a94290fde553f9f3 : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date"
+__b2f6db01df9f711f1a94290fde553f9f3 : {field} rr:termType rr:IRI
+class __b2f6de17ef9f711f1a94294939f728e96 as " "
+__b2f6de17ef9f711f1a94294939f728e96 : {field} a rr:ObjectMap
+__b2f6de17ef9f711f1a94294939f728e96 : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}"
+__b2f6de17ef9f711f1a94294939f728e96 : {field} rr:termType rr:IRI
+class __b2f6e9808f9f711f1a942a197649bba91 as " "
+__b2f6e9808f9f711f1a942a197649bba91 : {field} a rr:ObjectMap
+__b2f6e9808f9f711f1a942a197649bba91 : {field} rr:template "{catalognumber}"
+__b2f6e9808f9f711f1a942a197649bba91 : {field} rr:termType rr:Literal
+class __b2f6f152ff9f711f1a942dc2b1a3152ca as " "
+__b2f6f152ff9f711f1a942dc2b1a3152ca : {field} a rr:ObjectMap
+__b2f6f152ff9f711f1a942dc2b1a3152ca : {field} rr:datatype xsd:date
+__b2f6f152ff9f711f1a942dc2b1a3152ca : {field} rr:template "{begindispldateiso}"
+__b2f6f152ff9f711f1a942dc2b1a3152ca : {field} rr:termType rr:Literal
+class __b2f6f44e3f9f711f1a942e71ab4424919 as " "
+__b2f6f44e3f9f711f1a942e71ab4424919 : {field} a rr:ObjectMap
+__b2f6f44e3f9f711f1a942e71ab4424919 : {field} rr:datatype xsd:date
+__b2f6f44e3f9f711f1a942e71ab4424919 : {field} rr:template "{enddispldateiso}"
+__b2f6f44e3f9f711f1a942e71ab4424919 : {field} rr:termType rr:Literal
+class _agent_address_conaddressid_label_address_ as "<agent/address/(conaddressid)!label!(address)>"
+_agent_address_conaddressid_label_address_ : {field} a rr:PredicateObjectMap
+_agent_address_conaddressid_label_address_ -down-> __b2f6730e0f9f711f1a942db231b2832da : rr:objectMap
+_agent_address_conaddressid_label_address_ : {field} rr:predicate rdfs:label
+class _exhibition_exhibitionid_P14_carried_out_by_constituentid_ as "<exhibition/(exhibitionid)!P14_carried_out_by!(constituentid)>"
+_exhibition_exhibitionid_P14_carried_out_by_constituentid_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_P14_carried_out_by_constituentid_ -down-> __b2f67ec38f9f711f1a942c4bb1cb352ac : rr:objectMap
+_exhibition_exhibitionid_P14_carried_out_by_constituentid_ : {field} rr:predicate crm:P14_carried_out_by
+class _exhibition_exhibitionid_P1_is_identified_by_title_ as "<exhibition/(exhibitionid)!P1_is_identified_by!title>"
+_exhibition_exhibitionid_P1_is_identified_by_title_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_P1_is_identified_by_title_ -down-> __b2f6816aef9f711f1a942e07ea234641c : rr:objectMap
+_exhibition_exhibitionid_P1_is_identified_by_title_ : {field} rr:predicate crm:P1_is_identified_by
+class _exhibition_exhibitionid_P2_has_type_300054766_ as "<exhibition/(exhibitionid)!P2_has_type!300054766>"
+_exhibition_exhibitionid_P2_has_type_300054766_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_P2_has_type_300054766_ : {field} rr:object aat:300054766
+_exhibition_exhibitionid_P2_has_type_300054766_ : {field} rr:predicate crm:P2_has_type
+class _exhibition_exhibitionid_P4_has_time_span_date_ as "<exhibition/(exhibitionid)!P4_has_time-span!date>"
+_exhibition_exhibitionid_P4_has_time_span_date_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_P4_has_time_span_date_ -down-> __b2f689386f9f711f1a942e143fdd713da : rr:objectMap
+_exhibition_exhibitionid_P4_has_time_span_date_ : {field} rr:predicate crm:P4_has_time-span
+class _exhibition_exhibitionid_date_P3_has_note_displaydate_ as "<exhibition/(exhibitionid)/date!P3_has_note!(displaydate)>"
+_exhibition_exhibitionid_date_P3_has_note_displaydate_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_date_P3_has_note_displaydate_ -down-> __b2f69603ff9f711f1a942af23b0455437 : rr:objectMap
+_exhibition_exhibitionid_date_P3_has_note_displaydate_ : {field} rr:predicate crm:P3_has_note
+class _exhibition_exhibitionid_date_P82a_begin_of_the_begin_beginisodate_ as "<exhibition/(exhibitionid)/date!P82a_begin_of_the_begin!(beginisodate)>"
+_exhibition_exhibitionid_date_P82a_begin_of_the_begin_beginisodate_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_date_P82a_begin_of_the_begin_beginisodate_ -down-> __b2f69907df9f711f1a942ce68b7a3579d : rr:objectMap
+_exhibition_exhibitionid_date_P82a_begin_of_the_begin_beginisodate_ : {field} rr:predicate crm:P82a_begin_of_the_begin
+class _exhibition_exhibitionid_date_P82b_end_of_the_end_endisodate_ as "<exhibition/(exhibitionid)/date!P82b_end_of_the_end!(endisodate)>"
+_exhibition_exhibitionid_date_P82b_end_of_the_end_endisodate_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_date_P82b_end_of_the_end_endisodate_ -down-> __b2f69c7e2f9f711f1a942d01d974055e1 : rr:objectMap
+_exhibition_exhibitionid_date_P82b_end_of_the_end_endisodate_ : {field} rr:predicate crm:P82b_end_of_the_end
+class _exhibition_exhibitionid_title_P3_has_note_exhtitle_ as "<exhibition/(exhibitionid)/title!P3_has_note!(exhtitle)>"
+_exhibition_exhibitionid_title_P3_has_note_exhtitle_ : {field} a rr:PredicateObjectMap
+_exhibition_exhibitionid_title_P3_has_note_exhtitle_ -down-> __b2f6a4ccff9f711f1a9428457ad3db155 : rr:objectMap
+_exhibition_exhibitionid_title_P3_has_note_exhtitle_ : {field} rr:predicate crm:P3_has_note
+class _exhibitionVenue_exhvenuexrefid_P14_carried_out_by_constituentid_ as "<exhibitionVenue/(exhvenuexrefid)!P14_carried_out_by!(constituentid)>"
+_exhibitionVenue_exhvenuexrefid_P14_carried_out_by_constituentid_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_P14_carried_out_by_constituentid_ -down-> __b2f6acc58f9f711f1a942f02e0860163e : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_P14_carried_out_by_constituentid_ : {field} rr:predicate crm:P14_carried_out_by
+class _exhibitionVenue_exhvenuexrefid_P2_has_type_exhibition_at_venue_ as "<exhibitionVenue/(exhvenuexrefid)!P2_has_type!exhibition_at_venue>"
+_exhibitionVenue_exhvenuexrefid_P2_has_type_exhibition_at_venue_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_P2_has_type_exhibition_at_venue_ : {field} rr:object <event/exhibition-at-venue>
+_exhibitionVenue_exhvenuexrefid_P2_has_type_exhibition_at_venue_ : {field} rr:predicate crm:P2_has_type
+class _exhibitionVenue_exhvenuexrefid_P4_has_time_span_date_ as "<exhibitionVenue/(exhvenuexrefid)!P4_has_time-span!date>"
+_exhibitionVenue_exhvenuexrefid_P4_has_time_span_date_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_P4_has_time_span_date_ -down-> __b2f6b3405f9f711f1a942e52489dede83 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_P4_has_time_span_date_ : {field} rr:predicate crm:P4_has_time-span
+class _exhibitionVenue_exhvenuexrefid_P7_took_place_at_conaddressid_ as "<exhibitionVenue/(exhvenuexrefid)!P7_took_place_at!(conaddressid)>"
+_exhibitionVenue_exhvenuexrefid_P7_took_place_at_conaddressid_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_P7_took_place_at_conaddressid_ -down-> __b2f6b66aff9f711f1a942f1a0781d7575 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_P7_took_place_at_conaddressid_ : {field} rr:predicate crm:P7_took_place_at
+class _exhibitionVenue_exhvenuexrefid_P9i_forms_part_of_exhibitionid_ as "<exhibitionVenue/(exhvenuexrefid)!P9i_forms_part_of!(exhibitionid)>"
+_exhibitionVenue_exhvenuexrefid_P9i_forms_part_of_exhibitionid_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_P9i_forms_part_of_exhibitionid_ -down-> __b2f6b9585f9f711f1a942a248316bafbf : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_P9i_forms_part_of_exhibitionid_ : {field} rr:predicate crm:P9i_forms_part_of
+class _exhibitionVenue_exhvenuexrefid_sort_order_displayorder_ as "<exhibitionVenue/(exhvenuexrefid)!sort_order!(displayorder)>"
+_exhibitionVenue_exhvenuexrefid_sort_order_displayorder_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_sort_order_displayorder_ -down-> __b2f6c1505f9f711f1a942a8ae2d1a961d : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_sort_order_displayorder_ : {field} rr:predicate crmx:sort_order
+class _exhibitionVenue_exhvenuexrefid_date_P82a_begin_of_the_begin_beginisodate_ as "<exhibitionVenue/(exhvenuexrefid)/date!P82a_begin_of_the_begin!(beginisodate)>"
+_exhibitionVenue_exhvenuexrefid_date_P82a_begin_of_the_begin_beginisodate_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_date_P82a_begin_of_the_begin_beginisodate_ -down-> __b2f6c5e61f9f711f1a942df94487d11da : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_date_P82a_begin_of_the_begin_beginisodate_ : {field} rr:predicate crm:P82a_begin_of_the_begin
+class _exhibitionVenue_exhvenuexrefid_date_P82b_end_of_the_end_endisodate_ as "<exhibitionVenue/(exhvenuexrefid)/date!P82b_end_of_the_end!(endisodate)>"
+_exhibitionVenue_exhvenuexrefid_date_P82b_end_of_the_end_endisodate_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_date_P82b_end_of_the_end_endisodate_ -down-> __b2f6c94a3f9f711f1a942d66e41e1b3c9 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_date_P82b_end_of_the_end_endisodate_ : {field} rr:predicate crm:P82b_end_of_the_end
+class _exhibitionVenue_exhvenuexrefid_object_objectid_P12_occurred_in_the_presence_of_objectid_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P12_occurred_in_the_presence_of!(objectid)>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_P12_occurred_in_the_presence_of_objectid_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P12_occurred_in_the_presence_of_objectid_ -down-> __b2f6d13cbf9f711f1a942bdfcc15c2de9 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P12_occurred_in_the_presence_of_objectid_ : {field} rr:predicate crm:P12_occurred_in_the_presence_of
+class _exhibitionVenue_exhvenuexrefid_object_objectid_P1_is_identified_by_catalognumber_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P1_is_identified_by!catalognumber>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_P1_is_identified_by_catalognumber_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P1_is_identified_by_catalognumber_ -down-> __b2f6d3d4ff9f711f1a942bf52f7d74912 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P1_is_identified_by_catalognumber_ : {field} rr:predicate crm:P1_is_identified_by
+class _exhibitionVenue_exhvenuexrefid_object_objectid_P2_has_type_object_at_exhibition_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P2_has_type!object_at_exhibition>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_P2_has_type_object_at_exhibition_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P2_has_type_object_at_exhibition_ : {field} rr:object <event/object-at-exhibition>
+_exhibitionVenue_exhvenuexrefid_object_objectid_P2_has_type_object_at_exhibition_ : {field} rr:predicate crm:P2_has_type
+class _exhibitionVenue_exhvenuexrefid_object_objectid_P4_has_time_span_date_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P4_has_time-span!date>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_P4_has_time_span_date_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P4_has_time_span_date_ -down-> __b2f6db01df9f711f1a94290fde553f9f3 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P4_has_time_span_date_ : {field} rr:predicate crm:P4_has_time-span
+class _exhibitionVenue_exhvenuexrefid_object_objectid_P9i_forms_part_of_exhvenuexrefid_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P9i_forms_part_of!(exhvenuexrefid)>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_P9i_forms_part_of_exhvenuexrefid_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P9i_forms_part_of_exhvenuexrefid_ -down-> __b2f6de17ef9f711f1a94294939f728e96 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_P9i_forms_part_of_exhvenuexrefid_ : {field} rr:predicate crm:P9i_forms_part_of
+class _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P2_has_type_300404620_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P2_has_type!300404620>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P2_has_type_300404620_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P2_has_type_300404620_ : {field} rr:object aat:300404620
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P2_has_type_300404620_ : {field} rr:predicate crm:P2_has_type
+class _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P3_has_note_catalognumber_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P3_has_note!(catalognumber)>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P3_has_note_catalognumber_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P3_has_note_catalognumber_ -down-> __b2f6e9808f9f711f1a942a197649bba91 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P3_has_note_catalognumber_ : {field} rr:predicate crm:P3_has_note
+class _exhibitionVenue_exhvenuexrefid_object_objectid_date_P82a_begin_of_the_begin_begindispldateiso_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82a_begin_of_the_begin!(begindispldateiso)>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_P82a_begin_of_the_begin_begindispldateiso_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_P82a_begin_of_the_begin_begindispldateiso_ -down-> __b2f6f152ff9f711f1a942dc2b1a3152ca : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_P82a_begin_of_the_begin_begindispldateiso_ : {field} rr:predicate crm:P82a_begin_of_the_begin
+class _exhibitionVenue_exhvenuexrefid_object_objectid_date_P82b_end_of_the_end_enddispldateiso_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82b_end_of_the_end!(enddispldateiso)>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_P82b_end_of_the_end_enddispldateiso_ : {field} a rr:PredicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_P82b_end_of_the_end_enddispldateiso_ -down-> __b2f6f44e3f9f711f1a942e71ab4424919 : rr:objectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_P82b_end_of_the_end_enddispldateiso_ : {field} rr:predicate crm:P82b_end_of_the_end
+class _agent_address_conaddressid_subj_ as "<agent/address/(conaddressid)!subj>"
+_agent_address_conaddressid_subj_ : {field} a rr:SubjectMap
+_agent_address_conaddressid_subj_ : {field} rr:class crm:E53_Place
+_agent_address_conaddressid_subj_ : {field} rr:template "http://jpgm.getty.edu/agent/address/{conaddressid}"
+class _exhibition_exhibitionid_subj_ as "<exhibition/(exhibitionid)!subj>"
+_exhibition_exhibitionid_subj_ : {field} a rr:SubjectMap
+_exhibition_exhibitionid_subj_ : {field} rr:class crm:E7_Activity
+_exhibition_exhibitionid_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibition/{exhibitionid}"
+class _exhibition_exhibitionid_date_subj_ as "<exhibition/(exhibitionid)/date!subj>"
+_exhibition_exhibitionid_date_subj_ : {field} a rr:SubjectMap
+_exhibition_exhibitionid_date_subj_ : {field} rr:class crm:E52_Time-Span
+_exhibition_exhibitionid_date_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibition/{exhibitionid}/date"
+class _exhibition_exhibitionid_title_subj_ as "<exhibition/(exhibitionid)/title!subj>"
+_exhibition_exhibitionid_title_subj_ : {field} a rr:SubjectMap
+_exhibition_exhibitionid_title_subj_ : {field} rr:class crm:E41_Appellation
+_exhibition_exhibitionid_title_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibition/{exhibitionid}/title"
+class _exhibitionVenue_exhvenuexrefid_subj_ as "<exhibitionVenue/(exhvenuexrefid)!subj>"
+_exhibitionVenue_exhvenuexrefid_subj_ : {field} a rr:SubjectMap
+_exhibitionVenue_exhvenuexrefid_subj_ : {field} rr:class crm:E7_Activity
+_exhibitionVenue_exhvenuexrefid_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}"
+class _exhibitionVenue_exhvenuexrefid_date_subj_ as "<exhibitionVenue/(exhvenuexrefid)/date!subj>"
+_exhibitionVenue_exhvenuexrefid_date_subj_ : {field} a rr:SubjectMap
+_exhibitionVenue_exhvenuexrefid_date_subj_ : {field} rr:class crm:E52_Time-Span
+_exhibitionVenue_exhvenuexrefid_date_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/date"
+class _exhibitionVenue_exhvenuexrefid_object_objectid_subj_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!subj>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_subj_ : {field} a rr:SubjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_subj_ : {field} rr:class crm:E7_Activity
+_exhibitionVenue_exhvenuexrefid_object_objectid_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}"
+class _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_subj_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!subj>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_subj_ : {field} a rr:SubjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_subj_ : {field} rr:class crm:E42_Identifier
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/catalognumber"
+class _exhibitionVenue_exhvenuexrefid_object_objectid_date_subj_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!subj>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_subj_ : {field} a rr:SubjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_subj_ : {field} rr:class crm:E52_Time-Span
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_subj_ : {field} rr:template "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date"
+class _agent_address_conaddressid_map_ as "<agent/address/(conaddressid)!map>"
+_agent_address_conaddressid_map_ : {field} a rr:TriplesMap
+class _agent_address_conaddressid_ltable_ as "<agent/address/(conaddressid)!ltable>"
+_agent_address_conaddressid_map_ -down-> _agent_address_conaddressid_ltable_ : rr:logicalTable
+_agent_address_conaddressid_map_ -down-> _agent_address_conaddressid_label_address_ : rr:predicateObjectMap
+_agent_address_conaddressid_map_ -down-> _agent_address_conaddressid_subj_ : rr:subjectMap
+class _exhibition_exhibitionid_map_ as "<exhibition/(exhibitionid)!map>"
+_exhibition_exhibitionid_map_ : {field} a rr:TriplesMap
+class _exhibition_exhibitionid_ltable_ as "<exhibition/(exhibitionid)!ltable>"
+_exhibition_exhibitionid_map_ -down-> _exhibition_exhibitionid_ltable_ : rr:logicalTable
+_exhibition_exhibitionid_map_ -down-> _exhibition_exhibitionid_P14_carried_out_by_constituentid_ : rr:predicateObjectMap
+_exhibition_exhibitionid_map_ -down-> _exhibition_exhibitionid_P1_is_identified_by_title_ : rr:predicateObjectMap
+_exhibition_exhibitionid_map_ -down-> _exhibition_exhibitionid_P2_has_type_300054766_ : rr:predicateObjectMap
+_exhibition_exhibitionid_map_ -down-> _exhibition_exhibitionid_P4_has_time_span_date_ : rr:predicateObjectMap
+_exhibition_exhibitionid_map_ -down-> _exhibition_exhibitionid_subj_ : rr:subjectMap
+class _exhibition_exhibitionid_date_map_ as "<exhibition/(exhibitionid)/date!map>"
+_exhibition_exhibitionid_date_map_ : {field} a rr:TriplesMap
+class _exhibition_exhibitionid_date_ltable_ as "<exhibition/(exhibitionid)/date!ltable>"
+_exhibition_exhibitionid_date_map_ -down-> _exhibition_exhibitionid_date_ltable_ : rr:logicalTable
+_exhibition_exhibitionid_date_map_ -down-> _exhibition_exhibitionid_date_P3_has_note_displaydate_ : rr:predicateObjectMap
+_exhibition_exhibitionid_date_map_ -down-> _exhibition_exhibitionid_date_P82a_begin_of_the_begin_beginisodate_ : rr:predicateObjectMap
+_exhibition_exhibitionid_date_map_ -down-> _exhibition_exhibitionid_date_P82b_end_of_the_end_endisodate_ : rr:predicateObjectMap
+_exhibition_exhibitionid_date_map_ -down-> _exhibition_exhibitionid_date_subj_ : rr:subjectMap
+class _exhibition_exhibitionid_title_map_ as "<exhibition/(exhibitionid)/title!map>"
+_exhibition_exhibitionid_title_map_ : {field} a rr:TriplesMap
+class _exhibition_exhibitionid_title_ltable_ as "<exhibition/(exhibitionid)/title!ltable>"
+_exhibition_exhibitionid_title_map_ -down-> _exhibition_exhibitionid_title_ltable_ : rr:logicalTable
+_exhibition_exhibitionid_title_map_ -down-> _exhibition_exhibitionid_title_P3_has_note_exhtitle_ : rr:predicateObjectMap
+_exhibition_exhibitionid_title_map_ -down-> _exhibition_exhibitionid_title_subj_ : rr:subjectMap
+class _exhibitionVenue_exhvenuexrefid_map_ as "<exhibitionVenue/(exhvenuexrefid)!map>"
+_exhibitionVenue_exhvenuexrefid_map_ : {field} a rr:TriplesMap
+class _exhibitionVenue_exhvenuexrefid_ltable_ as "<exhibitionVenue/(exhvenuexrefid)!ltable>"
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_ltable_ : rr:logicalTable
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_P14_carried_out_by_constituentid_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_P2_has_type_exhibition_at_venue_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_P4_has_time_span_date_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_P7_took_place_at_conaddressid_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_P9i_forms_part_of_exhibitionid_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_sort_order_displayorder_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_map_ -down-> _exhibitionVenue_exhvenuexrefid_subj_ : rr:subjectMap
+class _exhibitionVenue_exhvenuexrefid_date_map_ as "<exhibitionVenue/(exhvenuexrefid)/date!map>"
+_exhibitionVenue_exhvenuexrefid_date_map_ : {field} a rr:TriplesMap
+class _exhibitionVenue_exhvenuexrefid_date_ltable_ as "<exhibitionVenue/(exhvenuexrefid)/date!ltable>"
+_exhibitionVenue_exhvenuexrefid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_date_ltable_ : rr:logicalTable
+_exhibitionVenue_exhvenuexrefid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_date_P82a_begin_of_the_begin_beginisodate_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_date_P82b_end_of_the_end_endisodate_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_date_subj_ : rr:subjectMap
+class _exhibitionVenue_exhvenuexrefid_object_objectid_map_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!map>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ : {field} a rr:TriplesMap
+class _exhibitionVenue_exhvenuexrefid_object_objectid_ltable_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)!ltable>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_ltable_ : rr:logicalTable
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_P12_occurred_in_the_presence_of_objectid_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_P1_is_identified_by_catalognumber_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_P2_has_type_object_at_exhibition_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_P4_has_time_span_date_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_P9i_forms_part_of_exhvenuexrefid_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_subj_ : rr:subjectMap
+class _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_map_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!map>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_map_ : {field} a rr:TriplesMap
+class _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ltable_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!ltable>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ltable_ : rr:logicalTable
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P2_has_type_300404620_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_P3_has_note_catalognumber_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_subj_ : rr:subjectMap
+class _exhibitionVenue_exhvenuexrefid_object_objectid_date_map_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!map>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_map_ : {field} a rr:TriplesMap
+class _exhibitionVenue_exhvenuexrefid_object_objectid_date_ltable_ as "<exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!ltable>"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_date_ltable_ : rr:logicalTable
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_date_P82a_begin_of_the_begin_begindispldateiso_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_date_P82b_end_of_the_end_enddispldateiso_ : rr:predicateObjectMap
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_map_ -down-> _exhibitionVenue_exhvenuexrefid_object_objectid_date_subj_ : rr:subjectMap
+_exhibition_exhibitionid_ltable_ : {field} rr:sqlQuery "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n"
+_exhibition_exhibitionid_date_ltable_ : {field} rr:sqlQuery "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n"
+_exhibition_exhibitionid_title_ltable_ : {field} rr:sqlQuery "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n"
+_agent_address_conaddressid_ltable_ : {field} rr:sqlQuery "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n"
+_exhibitionVenue_exhvenuexrefid_ltable_ : {field} rr:sqlQuery "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n"
+_exhibitionVenue_exhvenuexrefid_date_ltable_ : {field} rr:sqlQuery "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n"
+_exhibitionVenue_exhvenuexrefid_object_objectid_ltable_ : {field} rr:sqlQuery "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n"
+_exhibitionVenue_exhvenuexrefid_object_objectid_catalognumber_ltable_ : {field} rr:sqlQuery "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n"
+_exhibitionVenue_exhvenuexrefid_object_objectid_date_ltable_ : {field} rr:sqlQuery "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n"
 @enduml

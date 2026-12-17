@@ -1,0 +1,123 @@
+@startuml
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+class __be32599cef9f611f190dcffbc486f1ed2 as " "
+__be32599cef9f611f190dcffbc486f1ed2 : {field} a rr:ObjectMap
+__be32599cef9f611f190dcffbc486f1ed2 : {field} rr:template "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}"
+__be32599cef9f611f190dcffbc486f1ed2 : {field} rr:termType rr:IRI
+class __be325f607f9f611f190dc8340b71f6669 as " "
+__be325f607f9f611f190dc8340b71f6669 : {field} a rr:ObjectMap
+__be325f607f9f611f190dc8340b71f6669 : {field} rr:template "{TitlePrimary}"
+__be325f607f9f611f190dc8340b71f6669 : {field} rr:termType rr:Literal
+class __be3266c14f9f611f190dcece723719595 as " "
+__be3266c14f9f611f190dcece723719595 : {field} a rr:ObjectMap
+__be3266c14f9f611f190dcece723719595 : {field} rr:template "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}/id"
+__be3266c14f9f611f190dcece723719595 : {field} rr:termType rr:IRI
+class __be32694b4f9f611f190dcd04291f78933 as " "
+__be32694b4f9f611f190dcd04291f78933 : {field} a rr:ObjectMap
+__be32694b4f9f611f190dcd04291f78933 : {field} rr:template "http://jpgm.getty.edu/thesaurus/title/{TitleTypeIDclean}"
+__be32694b4f9f611f190dcd04291f78933 : {field} rr:termType rr:IRI
+class __be326bc63f9f611f190dc906bf9b51f68 as " "
+__be326bc63f9f611f190dc906bf9b51f68 : {field} a rr:ObjectMap
+__be326bc63f9f611f190dc906bf9b51f68 : {field} rr:datatype xsd:integer
+__be326bc63f9f611f190dc906bf9b51f68 : {field} rr:template "{DisplayOrder}"
+__be326bc63f9f611f190dc906bf9b51f68 : {field} rr:termType rr:Literal
+class __be3276df7f9f611f190dc8752e36d83fa as " "
+__be3276df7f9f611f190dc8752e36d83fa : {field} a rr:ObjectMap
+__be3276df7f9f611f190dc8752e36d83fa : {field} rr:template "{Title}"
+__be3276df7f9f611f190dc8752e36d83fa : {field} rr:termType rr:Literal
+class __be327e381f9f611f190dcb3ae45fd6284 as " "
+__be327e381f9f611f190dcb3ae45fd6284 : {field} a rr:ObjectMap
+__be327e381f9f611f190dcb3ae45fd6284 : {field} rr:template "{TitleIDclean}"
+__be327e381f9f611f190dcb3ae45fd6284 : {field} rr:termType rr:Literal
+class __be3282734f9f611f190dceea893d168b4 as " "
+__be3282734f9f611f190dceea893d168b4 : {field} a rr:ObjectMap
+__be3282734f9f611f190dceea893d168b4 : {field} rr:template "{TitleType}"
+__be3282734f9f611f190dceea893d168b4 : {field} rr:termType rr:Literal
+class _object_ObjectID_P102_has_title_TitleIDclean_ as "<object/(ObjectID)!P102_has_title!(TitleIDclean)>"
+_object_ObjectID_P102_has_title_TitleIDclean_ : {field} a rr:PredicateObjectMap
+_object_ObjectID_P102_has_title_TitleIDclean_ -down-> __be32599cef9f611f190dcffbc486f1ed2 : rr:objectMap
+_object_ObjectID_P102_has_title_TitleIDclean_ : {field} rr:predicate crm:P102_has_title
+class _object_ObjectID_label_TitlePrimary_ as "<object/(ObjectID)!label!(TitlePrimary)>"
+_object_ObjectID_label_TitlePrimary_ : {field} a rr:PredicateObjectMap
+_object_ObjectID_label_TitlePrimary_ -down-> __be325f607f9f611f190dc8340b71f6669 : rr:objectMap
+_object_ObjectID_label_TitlePrimary_ : {field} rr:predicate rdfs:label
+class _object_ObjectIDclean_title_TitleIDclean_P1_is_identified_by_id_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!P1_is_identified_by!id>"
+_object_ObjectIDclean_title_TitleIDclean_P1_is_identified_by_id_ : {field} a rr:PredicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_P1_is_identified_by_id_ -down-> __be3266c14f9f611f190dcece723719595 : rr:objectMap
+_object_ObjectIDclean_title_TitleIDclean_P1_is_identified_by_id_ : {field} rr:predicate crm:P1_is_identified_by
+class _object_ObjectIDclean_title_TitleIDclean_P2_has_type_TitleTypeIDclean_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!P2_has_type!(TitleTypeIDclean)>"
+_object_ObjectIDclean_title_TitleIDclean_P2_has_type_TitleTypeIDclean_ : {field} a rr:PredicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_P2_has_type_TitleTypeIDclean_ -down-> __be32694b4f9f611f190dcd04291f78933 : rr:objectMap
+_object_ObjectIDclean_title_TitleIDclean_P2_has_type_TitleTypeIDclean_ : {field} rr:predicate crm:P2_has_type
+class _object_ObjectIDclean_title_TitleIDclean_display_order_DisplayOrder_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!display_order!(DisplayOrder)>"
+_object_ObjectIDclean_title_TitleIDclean_display_order_DisplayOrder_ : {field} a rr:PredicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_display_order_DisplayOrder_ -down-> __be326bc63f9f611f190dc906bf9b51f68 : rr:objectMap
+_object_ObjectIDclean_title_TitleIDclean_display_order_DisplayOrder_ : {field} rr:predicate crmx:display_order
+class _object_ObjectIDclean_title_TitleIDclean_value_Title_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!value!(Title)>"
+_object_ObjectIDclean_title_TitleIDclean_value_Title_ : {field} a rr:PredicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_value_Title_ -down-> __be3276df7f9f611f190dc8752e36d83fa : rr:objectMap
+_object_ObjectIDclean_title_TitleIDclean_value_Title_ : {field} rr:predicate rdf:value
+class _object_ObjectIDclean_title_TitleIDclean_id_value_TitleIDclean_ as "<object/(ObjectIDclean)/title/(TitleIDclean)/id!value!(TitleIDclean)>"
+_object_ObjectIDclean_title_TitleIDclean_id_value_TitleIDclean_ : {field} a rr:PredicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_id_value_TitleIDclean_ -down-> __be327e381f9f611f190dcb3ae45fd6284 : rr:objectMap
+_object_ObjectIDclean_title_TitleIDclean_id_value_TitleIDclean_ : {field} rr:predicate rdf:value
+class _thesaurus_title_TitleTypeIDclean_exactMatch_SOMETHING_ as "<thesaurus/title/(TitleTypeIDclean)!exactMatch!SOMETHING>"
+_thesaurus_title_TitleTypeIDclean_exactMatch_SOMETHING_ : {field} a rr:PredicateObjectMap
+_thesaurus_title_TitleTypeIDclean_exactMatch_SOMETHING_ : {field} rr:object aat:SOMETHING
+_thesaurus_title_TitleTypeIDclean_exactMatch_SOMETHING_ : {field} rr:predicate skos:exactMatch
+class _thesaurus_title_TitleTypeIDclean_label_TitleType_ as "<thesaurus/title/(TitleTypeIDclean)!label!(TitleType)>"
+_thesaurus_title_TitleTypeIDclean_label_TitleType_ : {field} a rr:PredicateObjectMap
+_thesaurus_title_TitleTypeIDclean_label_TitleType_ -down-> __be3282734f9f611f190dceea893d168b4 : rr:objectMap
+_thesaurus_title_TitleTypeIDclean_label_TitleType_ : {field} rr:predicate rdfs:label
+class _object_ObjectID_subj_ as "<object/(ObjectID)!subj>"
+_object_ObjectID_subj_ : {field} a rr:SubjectMap
+_object_ObjectID_subj_ : {field} rr:class crm:E22_Man-Made_Object
+_object_ObjectID_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{ObjectID}"
+class _object_ObjectIDclean_title_TitleIDclean_subj_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!subj>"
+_object_ObjectIDclean_title_TitleIDclean_subj_ : {field} a rr:SubjectMap
+_object_ObjectIDclean_title_TitleIDclean_subj_ : {field} rr:class crm:E35_Title
+_object_ObjectIDclean_title_TitleIDclean_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}"
+class _object_ObjectIDclean_title_TitleIDclean_id_subj_ as "<object/(ObjectIDclean)/title/(TitleIDclean)/id!subj>"
+_object_ObjectIDclean_title_TitleIDclean_id_subj_ : {field} a rr:SubjectMap
+_object_ObjectIDclean_title_TitleIDclean_id_subj_ : {field} rr:class crm:E42_Identifier
+_object_ObjectIDclean_title_TitleIDclean_id_subj_ : {field} rr:template "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}/id"
+class _thesaurus_title_TitleTypeIDclean_subj_ as "<thesaurus/title/(TitleTypeIDclean)!subj>"
+_thesaurus_title_TitleTypeIDclean_subj_ : {field} a rr:SubjectMap
+_thesaurus_title_TitleTypeIDclean_subj_ : {field} rr:class skos:Concept
+_thesaurus_title_TitleTypeIDclean_subj_ : {field} rr:template "http://jpgm.getty.edu/thesaurus/title/{TitleTypeIDclean}"
+class _object_ObjectID_map_ as "<object/(ObjectID)!map>"
+_object_ObjectID_map_ : {field} a rr:TriplesMap
+class _object_ObjectID_ltable_ as "<object/(ObjectID)!ltable>"
+_object_ObjectID_map_ -down-> _object_ObjectID_ltable_ : rr:logicalTable
+_object_ObjectID_map_ -down-> _object_ObjectID_P102_has_title_TitleIDclean_ : rr:predicateObjectMap
+_object_ObjectID_map_ -down-> _object_ObjectID_label_TitlePrimary_ : rr:predicateObjectMap
+_object_ObjectID_map_ -down-> _object_ObjectID_subj_ : rr:subjectMap
+class _object_ObjectIDclean_title_TitleIDclean_map_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!map>"
+_object_ObjectIDclean_title_TitleIDclean_map_ : {field} a rr:TriplesMap
+class _object_ObjectIDclean_title_TitleIDclean_ltable_ as "<object/(ObjectIDclean)/title/(TitleIDclean)!ltable>"
+_object_ObjectIDclean_title_TitleIDclean_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_ltable_ : rr:logicalTable
+_object_ObjectIDclean_title_TitleIDclean_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_P1_is_identified_by_id_ : rr:predicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_P2_has_type_TitleTypeIDclean_ : rr:predicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_display_order_DisplayOrder_ : rr:predicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_value_Title_ : rr:predicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_subj_ : rr:subjectMap
+class _object_ObjectIDclean_title_TitleIDclean_id_map_ as "<object/(ObjectIDclean)/title/(TitleIDclean)/id!map>"
+_object_ObjectIDclean_title_TitleIDclean_id_map_ : {field} a rr:TriplesMap
+class _object_ObjectIDclean_title_TitleIDclean_id_ltable_ as "<object/(ObjectIDclean)/title/(TitleIDclean)/id!ltable>"
+_object_ObjectIDclean_title_TitleIDclean_id_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_id_ltable_ : rr:logicalTable
+_object_ObjectIDclean_title_TitleIDclean_id_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_id_value_TitleIDclean_ : rr:predicateObjectMap
+_object_ObjectIDclean_title_TitleIDclean_id_map_ -down-> _object_ObjectIDclean_title_TitleIDclean_id_subj_ : rr:subjectMap
+class _thesaurus_title_TitleTypeIDclean_map_ as "<thesaurus/title/(TitleTypeIDclean)!map>"
+_thesaurus_title_TitleTypeIDclean_map_ : {field} a rr:TriplesMap
+class _thesaurus_title_TitleTypeIDclean_ltable_ as "<thesaurus/title/(TitleTypeIDclean)!ltable>"
+_thesaurus_title_TitleTypeIDclean_map_ -down-> _thesaurus_title_TitleTypeIDclean_ltable_ : rr:logicalTable
+_thesaurus_title_TitleTypeIDclean_map_ -down-> _thesaurus_title_TitleTypeIDclean_exactMatch_SOMETHING_ : rr:predicateObjectMap
+_thesaurus_title_TitleTypeIDclean_map_ -down-> _thesaurus_title_TitleTypeIDclean_label_TitleType_ : rr:predicateObjectMap
+_thesaurus_title_TitleTypeIDclean_map_ -down-> _thesaurus_title_TitleTypeIDclean_subj_ : rr:subjectMap
+_object_ObjectID_ltable_ : {field} rr:sqlQuery "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n"
+_object_ObjectIDclean_title_TitleIDclean_ltable_ : {field} rr:sqlQuery "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n"
+_object_ObjectIDclean_title_TitleIDclean_id_ltable_ : {field} rr:sqlQuery "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n"
+_thesaurus_title_TitleTypeIDclean_ltable_ : {field} rr:sqlQuery "\nselect *, \n  replace(',','',ObjectID) as ObjectIDclean\n  replace(',','',TitleID) as TitleIDclean\n  (case TitleType of 'Primary Title' then Title else null end) as TitlePrimary\nfrom titles.csv\n"
+@enduml

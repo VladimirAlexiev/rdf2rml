@@ -1,8 +1,7 @@
-IGNORE = prefixes.ttl title.r2rml.ttl
-TTL    = $(filter-out $(IGNORE), $(wildcard *.ttl))
-PUML   = $(patsubst %.ttl, %.puml, $(TTL))
-PNG    = $(patsubst %.ttl, %.png, $(TTL))
-R2RML  = objects.r2rml.ttl
+TTL    = $(filter-out prefixes.ttl, $(wildcard *.ttl))
+PUML   = $(patsubst %.ttl, %.puml, $(TTL))  # $(filter-out title.r2rml.puml, 
+PNG    = $(patsubst %.puml, %.png, $(PUML))
+R2RML  = objects.r2rml.ttl title.r2rml.ttl
 
 all : $(PUML) $(PNG) $(R2RML)
 

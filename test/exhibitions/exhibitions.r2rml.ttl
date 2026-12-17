@@ -87,6 +87,334 @@ PREFIX wv:              <http://vocab.org/waiver/terms/>
 PREFIX xl:              <http://www.w3.org/2008/05/skos-xl#>
 PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
 
+<http://jpgm.getty.edu/agent/address/(conaddressid)!label!(address)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{address}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  rdfs:label .
+
+<http://jpgm.getty.edu/agent/address/(conaddressid)!ltable>
+        rr:sqlQuery  "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n" .
+
+<http://jpgm.getty.edu/agent/address/(conaddressid)!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/agent/address/(conaddressid)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/agent/address/(conaddressid)!label!(address)>;
+        rr:subjectMap          <http://jpgm.getty.edu/agent/address/(conaddressid)!subj> .
+
+<http://jpgm.getty.edu/agent/address/(conaddressid)!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E53_Place;
+        rr:template  "http://jpgm.getty.edu/agent/address/{conaddressid}" .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!P14_carried_out_by!(constituentid)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/agent/{constituentid}";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P14_carried_out_by .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!P1_is_identified_by!title>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibition/{exhibitionid}/title";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P1_is_identified_by .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!P2_has_type!300054766>
+        rdf:type      rr:PredicateObjectMap;
+        rr:object     aat:300054766;
+        rr:predicate  crm:P2_has_type .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!P4_has_time-span!date>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibition/{exhibitionid}/date";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P4_has_time-span .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!ltable>
+        rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibition/(exhibitionid)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibition/(exhibitionid)!P14_carried_out_by!(constituentid)> , <http://jpgm.getty.edu/exhibition/(exhibitionid)!P4_has_time-span!date> , <http://jpgm.getty.edu/exhibition/(exhibitionid)!P1_is_identified_by!title> , <http://jpgm.getty.edu/exhibition/(exhibitionid)!P2_has_type!300054766>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibition/(exhibitionid)!subj> .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E7_Activity;
+        rr:template  "http://jpgm.getty.edu/exhibition/{exhibitionid}" .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/date!P3_has_note!(displaydate)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{displaydate}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P3_has_note .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/date!P82a_begin_of_the_begin!(beginisodate)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:date;
+                        rr:template  "{beginisodate}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P82a_begin_of_the_begin .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/date!P82b_end_of_the_end!(endisodate)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:date;
+                        rr:template  "{endisodate}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P82b_end_of_the_end .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/date!ltable>
+        rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/date!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibition/(exhibitionid)/date!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibition/(exhibitionid)/date!P3_has_note!(displaydate)> , <http://jpgm.getty.edu/exhibition/(exhibitionid)/date!P82a_begin_of_the_begin!(beginisodate)> , <http://jpgm.getty.edu/exhibition/(exhibitionid)/date!P82b_end_of_the_end!(endisodate)>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibition/(exhibitionid)/date!subj> .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/date!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E52_Time-Span;
+        rr:template  "http://jpgm.getty.edu/exhibition/{exhibitionid}/date" .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/title!P3_has_note!(exhtitle)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{exhtitle}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P3_has_note .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/title!ltable>
+        rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/title!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibition/(exhibitionid)/title!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibition/(exhibitionid)/title!P3_has_note!(exhtitle)>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibition/(exhibitionid)/title!subj> .
+
+<http://jpgm.getty.edu/exhibition/(exhibitionid)/title!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E41_Appellation;
+        rr:template  "http://jpgm.getty.edu/exhibition/{exhibitionid}/title" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P14_carried_out_by!(constituentid)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/agent/{constituentid}";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P14_carried_out_by .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P2_has_type!exhibition_at_venue>
+        rdf:type      rr:PredicateObjectMap;
+        rr:object     <http://jpgm.getty.edu/event/exhibition-at-venue>;
+        rr:predicate  crm:P2_has_type .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P4_has_time-span!date>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/date";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P4_has_time-span .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P7_took_place_at!(conaddressid)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/agent/address/{conaddressid}";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P7_took_place_at .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P9i_forms_part_of!(exhibitionid)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibition/{exhibitionid}";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P9i_forms_part_of .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!ltable>
+        rr:sqlQuery  "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P14_carried_out_by!(constituentid)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P4_has_time-span!date> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!sort_order!(displayorder)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P9i_forms_part_of!(exhibitionid)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P7_took_place_at!(conaddressid)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!P2_has_type!exhibition_at_venue>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!subj> .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!sort_order!(displayorder)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{displayorder}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crmx:sort_order .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E7_Activity;
+        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!P82a_begin_of_the_begin!(beginisodate)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:date;
+                        rr:template  "{beginisodate}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P82a_begin_of_the_begin .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!P82b_end_of_the_end!(endisodate)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:date;
+                        rr:template  "{endisodate}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P82b_end_of_the_end .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!ltable>
+        rr:sqlQuery  "select * from \nexhvenuesxrefs left join conaddress \n on exhvenuesxrefs.constituentid=conaddress.constituentid  \n where exhvenuesxrefs.approved=1\n" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!P82a_begin_of_the_begin!(beginisodate)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!P82b_end_of_the_end!(endisodate)>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!subj> .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/date!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E52_Time-Span;
+        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/date" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P12_occurred_in_the_presence_of!(objectid)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/object/{objectid}";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P12_occurred_in_the_presence_of .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P1_is_identified_by!catalognumber>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/catalognumber";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P1_is_identified_by .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P2_has_type!object_at_exhibition>
+        rdf:type      rr:PredicateObjectMap;
+        rr:object     <http://jpgm.getty.edu/event/object-at-exhibition>;
+        rr:predicate  crm:P2_has_type .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P4_has_time-span!date>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P4_has_time-span .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P9i_forms_part_of!(exhvenuexrefid)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}";
+                        rr:termType  rr:IRI
+                      ];
+        rr:predicate  crm:P9i_forms_part_of .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!ltable>
+        rr:sqlQuery  "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P9i_forms_part_of!(exhvenuexrefid)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P4_has_time-span!date> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P1_is_identified_by!catalognumber> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P2_has_type!object_at_exhibition> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!P12_occurred_in_the_presence_of!(objectid)>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!subj> .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E7_Activity;
+        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P2_has_type!300404620>
+        rdf:type      rr:PredicateObjectMap;
+        rr:object     aat:300404620;
+        rr:predicate  crm:P2_has_type .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P3_has_note!(catalognumber)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:template  "{catalognumber}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P3_has_note .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!ltable>
+        rr:sqlQuery  "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P3_has_note!(catalognumber)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!P2_has_type!300404620>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!subj> .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/catalognumber!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E42_Identifier;
+        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/catalognumber" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82a_begin_of_the_begin!(begindispldateiso)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:date;
+                        rr:template  "{begindispldateiso}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P82a_begin_of_the_begin .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82b_end_of_the_end!(enddispldateiso)>
+        rdf:type      rr:PredicateObjectMap;
+        rr:objectMap  [ rdf:type     rr:ObjectMap;
+                        rr:datatype  xsd:date;
+                        rr:template  "{enddispldateiso}";
+                        rr:termType  rr:Literal
+                      ];
+        rr:predicate  crm:P82b_end_of_the_end .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!ltable>
+        rr:sqlQuery  "select * from \nexhvenuesxrefs, exhvenobjxrefs\n where exhvenuesxrefs.exhvenuexrefid=exhvenobjxrefs.exhvenuexrefid\n  and exhvenuesxrefs.approved=1 and exhvenobjxrefs.displayed=1\n" .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!map>
+        rdf:type               rr:TriplesMap;
+        rr:logicalTable        <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!ltable>;
+        rr:predicateObjectMap  <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82b_end_of_the_end!(enddispldateiso)> , <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!P82a_begin_of_the_begin!(begindispldateiso)>;
+        rr:subjectMap          <http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!subj> .
+
+<http://jpgm.getty.edu/exhibitionVenue/(exhvenuexrefid)/object/(objectid)/date!subj>
+        rdf:type     rr:SubjectMap;
+        rr:class     crm:E52_Time-Span;
+        rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date" .
+
 rr:class  rdf:type  puml:InlineProperty .
 
 rr:constant  rdf:type  puml:InlineProperty .
