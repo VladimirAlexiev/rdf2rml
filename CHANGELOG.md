@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 rdf2rml: omit `puml` triples
+
+- Fix https://github.com/VladimirAlexiev/rdf2rml/issues/61
+- `rdf2rml.sh` took all of `prefixes.ttl` to format the output, so the diagram directives kept there (`puml:Inline`, `puml:InlineProperty`) ended up in the R2RML. It now takes only the `@prefix`/`@base` (and `PREFIX`/`BASE`) lines
+- Regenerate `test/museum-object/title.r2rml.ttl` (21 `puml` triples fewer), `test/museum-object/objects.r2rml.ttl` (21) and `test/exhibitions/exhibitions.r2rml.ttl` (7). The R2RML triples are unchanged apart from blank node labels
+
 ## 2026-12-17 rdf2rml: Jena 5; `puml:InlineProperty`
 
 - Fix https://github.com/VladimirAlexiev/rdf2rml/issues/60

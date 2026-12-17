@@ -203,6 +203,7 @@ PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
 <http://jpgm.getty.edu/exhibition/(exhibitionid)/title!ltable>
         rr:sqlQuery  "select * from \nexhibitions left join conxrefs \n on id=exhibitionid\n where tableid=47\n  and roleid=286  \n  and exhdepartment in (53,54)\n" .
 
+
 <http://jpgm.getty.edu/exhibition/(exhibitionid)/title!map>
         rdf:type               rr:TriplesMap;
         rr:logicalTable        <http://jpgm.getty.edu/exhibition/(exhibitionid)/title!ltable>;
@@ -414,18 +415,3 @@ PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdf:type     rr:SubjectMap;
         rr:class     crm:E52_Time-Span;
         rr:template  "http://jpgm.getty.edu/exhibitionVenue/{exhvenuexrefid}/object/{objectid}/date" .
-
-rr:class  rdf:type  puml:InlineProperty .
-
-rr:constant  rdf:type  puml:InlineProperty .
-
-rr:datatype  rdf:type  puml:InlineProperty .
-
-rr:object  rdf:type  puml:InlineProperty .
-
-rr:predicate  rdf:type  puml:InlineProperty .
-
-rr:subject  rdf:type  puml:InlineProperty .
-
-
-rr:termType  rdf:type  puml:InlineProperty .

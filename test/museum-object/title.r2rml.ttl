@@ -178,6 +178,7 @@ PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
         rr:class     crm:E42_Identifier;
         rr:template  "http://jpgm.getty.edu/object/{ObjectIDclean}/title/{TitleIDclean}/id" .
 
+
 <http://jpgm.getty.edu/object/(ObjectIDclean)/title/(TitleIDclean)/id!value!(TitleIDclean)>
         rdf:type      rr:PredicateObjectMap;
         rr:objectMap  [ rdf:type     rr:ObjectMap;
@@ -212,46 +213,3 @@ PREFIX xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdf:type     rr:SubjectMap;
         rr:class     skos:Concept;
         rr:template  "http://jpgm.getty.edu/thesaurus/title/{TitleTypeIDclean}" .
-
-aat:SOMETHING  rdf:type  puml:Inline .
-
-
-crm:E22_Man-Made_Object
-        rdf:type  puml:Inline .
-
-crm:E35_Title  rdf:type  puml:Inline .
-
-crm:E42_Identifier  rdf:type  puml:Inline .
-
-crm:P102_has_title  rdf:type  puml:Inline .
-
-crm:P1_is_identified_by
-        rdf:type  puml:Inline .
-
-crm:P2_has_type  rdf:type  puml:InlineProperty , puml:Inline .
-
-crm:P91_has_unit  rdf:type  puml:InlineProperty .
-
-crmx:P2_extent  rdf:type  puml:InlineProperty .
-
-crmx:display_order  rdf:type  puml:Inline .
-
-rdf:value  rdf:type  puml:Inline .
-
-rdfs:label  rdf:type  puml:Inline .
-
-rr:IRI  rdf:type  puml:Inline .
-
-rr:Literal  rdf:type  puml:Inline .
-
-rr:class  rdf:type  puml:InlineProperty .
-
-rr:constant  rdf:type  puml:InlineProperty .
-
-rr:datatype  rdf:type  puml:InlineProperty .
-
-rr:predicate  rdf:type  puml:InlineProperty .
-
-skos:Concept  rdf:type  puml:Inline .
-
-skos:exactMatch  rdf:type  puml:Inline .

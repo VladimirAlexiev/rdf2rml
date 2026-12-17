@@ -17,11 +17,11 @@ cat prefixes.ttl $1 > $TMP/rdf2rml-$$.ttl
 set -o pipefail
 
 # Run jena SPARQL "update", dump the dataset (TriG in Jena 5+, N-Quads in older Jena) and normalize to nquads,
-# strip rr:graph name, prepend prefixes, convert to turtle, sort by "paragraph" (turtle subject block) keeping prefixes first
+# strip rr:graph name, prepend prefixes (only prefix/base lines: prefixes.ttl may also hold puml directives, #61), convert to turtle, sort by "paragraph" (turtle subject block) keeping prefixes first
 update$EXT --data=$TMP/rdf2rml-$$.ttl --update=$TMP/rdf2rml.ru --dump 2>$TMP/rdf2rml-$$.err | \
   riot$EXT --syntax=trig --output=nquads - | \
   perl -pe 'BEGIN {print qq{\@prefix rr: <http://www.w3.org/ns/r2rml#>.\n\n}}; s{ <http://www.w3.org/ns/r2rml#graph>}{}' | \
-  cat prefixes.ttl - | \
+  { perl -ne 'print if m{^\s*(\@prefix|\@base|PREFIX|BASE)\b}i' prefixes.ttl; cat; } | \
   riot$EXT --syntax=turtle --formatted=turtle - | \
   perl -e 'print while ($_=<>) =~ m{^\s*(\@|PREFIX\b|BASE\b|$)}i; $/=undef; $_ = $_.<>; print join "\n\n", sort split /\n\n/, $_'
 
